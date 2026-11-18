@@ -15,6 +15,7 @@ import { Button } from '@gitroom/react/form/button';
 import { useHotkeys } from 'react-hotkeys-hook';
 import clsx from 'clsx';
 import { EventEmitter } from 'events';
+import { useT } from '@gitroom/react/translation/get.transation.service.client';
 
 interface OpenModalInterface {
   title?: any;
@@ -102,6 +103,8 @@ export const Component: FC<{
   isLast: boolean;
   modal: { id: string } & OpenModalInterface;
 }> = memo(({ isLast, modal, closeModal, zIndex }) => {
+  const t = useT();
+  const titleId = `modal-title-${modal.id}`;
   const decision = useDecisionModal();
   const closeModalFunction = useCallback(async () => {
     if (modal.askClose) {
@@ -218,10 +221,16 @@ export const Component: FC<{
                   ...(modal.maxSize ? { maxWidth: modal.maxSize } : {}),
                 },
               })}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={modal.title ? titleId : undefined}
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center">
-                <div className="text-[24px] mobile:text-[20px] mobile:pe-[28px] font-[600] flex-1">
+                <div
+                  id={titleId}
+                  className="text-[24px] mobile:text-[20px] mobile:pe-[28px] font-[600] flex-1"
+                >
                   {modal.title}
                 </div>
                 {typeof modal.withCloseButton === 'undefined' ||
@@ -230,9 +239,11 @@ export const Component: FC<{
                     <button
                       className="outline-none absolute end-[20px] top-[20px] mobile:end-[12px] mobile:top-[12px] mantine-UnstyledButton-root mantine-ActionIcon-root hover:bg-tableBorder cursor-pointer mantine-Modal-close mantine-1dcetaa"
                       type="button"
+                      aria-label={t('close', 'Kapat')}
                       onClick={closeModalFunction}
                     >
                       <svg
+                        aria-hidden="true"
                         viewBox="0 0 15 15"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
