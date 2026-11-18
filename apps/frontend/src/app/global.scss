@@ -17,8 +17,40 @@ body {
   color: var(--new-btn-text);
 }
 
-body * {
+// Klavye ile gezenler için görünür odak çerçevesi (yalnızca klavye odağında çıkar).
+// Metin alanları kendi sarmalayıcısında odak rengini gösterir; editör ve Mantine hariç tutulur.
+body *:focus {
+  outline: none;
+}
+// Polotno (tasarım editörü) kendi :focus çerçevesini çizer; eskiden olduğu gibi bastırılır.
+.polonto *:focus {
   outline: none !important;
+}
+body
+  :is(
+    button,
+    a[href],
+    summary,
+    select,
+    [role='button'],
+    [role='checkbox'],
+    [role='tab'],
+    [tabindex]:not([tabindex='-1'])
+  ):focus-visible:not(.ProseMirror) {
+  outline: 2px solid var(--new-btn-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  // Yükleniyor çarkı (keep-motion) çalışmaya devam eder; durumu bildiren tek harekettir.
+  *:not(.keep-motion):not(.animate-spin):not(.animate-pulse):not(.loading-shimmer),
+  *:not(.keep-motion):not(.animate-spin):not(.animate-pulse):not(.loading-shimmer)::before,
+  *:not(.keep-motion):not(.animate-spin):not(.animate-pulse):not(.loading-shimmer)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 .box {

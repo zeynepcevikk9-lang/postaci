@@ -13,6 +13,7 @@ const Spinner: FC<{
 
   return (
     <div
+      className="keep-motion"
       style={{
         width: size,
         height: size,
