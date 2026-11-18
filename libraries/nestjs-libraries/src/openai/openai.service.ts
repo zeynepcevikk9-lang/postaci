@@ -8,6 +8,15 @@ const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY || 'sk-proj-',
 });
 
+// Maliyet: metin işleri varsayılan olarak küçük modelle yapılır (yaklaşık 5 kat ucuz).
+// Klip seçimi gibi dikkat isteyen iş ayrı ve daha güçlü modelde kalır. İkisi de .env ile değiştirilebilir.
+const TEXT_MODEL = process.env.OPENAI_TEXT_MODEL || 'gpt-4.1-mini';
+const SMART_MODEL = process.env.OPENAI_SMART_MODEL || 'gpt-4.1';
+// "Metin önerisi" isteği başına kaç seçenek üretilsin (her seçenek ayrı jeton harcar; her istek iki çağrı yapar).
+const POST_OPTIONS = Math.min(Math.max(parseInt(process.env.OPENAI_POST_OPTIONS || '2', 10) || 2, 1), 5);
+// Çok uzun girdi jeton yakmasın.
+const clip = (text: string, max: number) => (text.length > max ? text.slice(0, max) : text);
+
 const PicturePrompt = z.object({
   prompt: z.string(),
 });
@@ -42,7 +51,7 @@ export class OpenaiService {
     const { clips } = (
       await openai.chat.completions.parse(
         {
-          model: 'gpt-4.1',
+          model: SMART_MODEL,
           messages: [
             {
               role: 'system',
@@ -78,13 +87,23 @@ Clips must not overlap. Write the title and the post in this language, whatever 
   async generateImage(prompt: string, isVertical = false) {
     // gpt-image models always return base64 (b64_json) and do not accept the
     // `response_format` parameter, unlike the deprecated dall-e-3.
-    const generate = (
-      await openai.images.generate({
-        prompt,
-        model: 'chatgpt-image-latest',
-        size: isVertical ? '1024x1536' : '1024x1024',
-      })
-    ).data[0];
+    // Kalite varsayılan olarak "medium": "high" yaklaşık 4 kat pahalıdır.
+    // Model "quality" parametresini kabul etmezse (400) parametresiz yeniden denenir.
+    const base = {
+      prompt,
+      model: 'chatgpt-image-latest',
+      size: isVertical ? ('1024x1536' as const) : ('1024x1024' as const),
+    };
+    const quality = (process.env.OPENAI_IMAGE_QUALITY || 'medium') as 'low' | 'medium' | 'high' | 'auto';
+    let generate;
+    try {
+      generate = (await openai.images.generate({ ...base, quality })).data[0];
+    } catch (err: any) {
+      if (err?.status !== 400) {
+        throw err;
+      }
+      generate = (await openai.images.generate(base)).data[0];
+    }
 
     return generate.b64_json;
   }
@@ -93,11 +112,11 @@ Clips must not overlap. Write the title and the post in this language, whatever 
     return (
       (
         await openai.chat.completions.parse({
-          model: 'gpt-4.1',
+          model: TEXT_MODEL,
           messages: [
             {
               role: 'system',
-              content: `You are an assistant that take a description and style and generate a prompt that will be used later to generate images, make it a very long and descriptive explanation, and write a lot of things for the renderer like, if it${"'"}s realistic describe the camera`,
+              content: `You are an assistant that take a description and style and generate a prompt that will be used later to generate images, make it concise: one dense paragraph of at most 60 words with subject, style, lighting and composition, and if it${"'"}s realistic describe the camera`,
             },
             {
               role: 'user',
@@ -114,7 +133,7 @@ Clips must not overlap. Write the title and the post in this language, whatever 
     return (
       (
         await openai.chat.completions.parse({
-          model: 'gpt-4.1',
+          model: TEXT_MODEL,
           messages: [
             {
               role: 'system',
@@ -146,9 +165,9 @@ Clips must not overlap. Write the title and the post in this language, whatever 
               content: content!,
             },
           ],
-          n: 5,
+          n: POST_OPTIONS,
           temperature: 1,
-          model: 'gpt-4.1',
+          model: TEXT_MODEL,
         }),
         openai.chat.completions.create({
           messages: [
@@ -162,9 +181,9 @@ Clips must not overlap. Write the title and the post in this language, whatever 
               content: content!,
             },
           ],
-          n: 5,
+          n: POST_OPTIONS,
           temperature: 1,
-          model: 'gpt-4.1',
+          model: TEXT_MODEL,
         }),
       ])
     ).flatMap((p) => p.choices);
@@ -202,7 +221,7 @@ Clips must not overlap. Write the title and the post in this language, whatever 
           content,
         },
       ],
-      model: 'gpt-4.1',
+      model: TEXT_MODEL,
     });
 
     const { content: articleContent } = websiteContent.choices[0].message;
@@ -222,7 +241,7 @@ Clips must not overlap. Write the title and the post in this language, whatever 
     const posts =
       (
         await openai.chat.completions.parse({
-          model: 'gpt-4.1',
+          model: TEXT_MODEL,
           messages: [
             {
               role: 'system',
@@ -255,7 +274,7 @@ Clips must not overlap. Write the title and the post in this language, whatever 
               return (
                 (
                   await openai.chat.completions.parse({
-                    model: 'gpt-4.1',
+                    model: TEXT_MODEL,
                     messages: [
                       {
                         role: 'system',
@@ -291,7 +310,7 @@ Clips must not overlap. Write the title and the post in this language, whatever 
         const parse =
           (
             await openai.chat.completions.parse({
-              model: 'gpt-4.1',
+              model: TEXT_MODEL,
               messages: [
                 {
                   role: 'system',
