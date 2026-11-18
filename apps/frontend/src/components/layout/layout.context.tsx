@@ -6,6 +6,7 @@ import { deleteDialog } from '@gitroom/react/helpers/delete.dialog';
 import { useDecisionModal } from '@gitroom/frontend/components/layout/new-modal';
 import { useReturnUrl } from '@gitroom/frontend/app/(app)/auth/return.url.component';
 import { useVariables } from '@gitroom/react/helpers/variable.context';
+import { useT } from '@gitroom/react/translation/get.transation.service.client';
 export default function LayoutContext(params: { children: ReactNode }) {
   if (params?.children) {
     // eslint-disable-next-line react/no-children-prop
@@ -26,6 +27,7 @@ function LayoutContextInner(params: { children: ReactNode }) {
   const returnUrl = useReturnUrl();
   const { backendUrl, isGeneral, isSecured } = useVariables();
   const decision = useDecisionModal();
+  const t = useT();
   const afterRequest = useCallback(
     async (url: string, options: RequestInit, response: Response) => {
       if (
@@ -93,10 +95,12 @@ function LayoutContextInner(params: { children: ReactNode }) {
       if (response.status === 406) {
         if (
           await deleteDialog(
-            "This feature is not available during the trial. You can end the trial now: your plan's first payment is charged today instead of at the end of the trial. Only an admin or the super admin of the organization can end the trial and pay.",
-            'End trial and pay now',
-            'Trial',
-
+            t(
+              'trial_feature_blocked',
+              'Bu özellik deneme süresinde kullanılamaz. Denemeyi şimdi bitirebilirsiniz: planınızın ilk ödemesi deneme sonunda değil bugün alınır. Denemeyi yalnızca kurumun yöneticisi ya da süper yöneticisi bitirip ödeme yapabilir.'
+            ),
+            t('end_trial_pay_now', 'Denemeyi bitir ve şimdi öde'),
+            t('trial', 'Deneme')
           )
         ) {
           window.open('/billing?finishTrial=true', '_blank');
@@ -112,14 +116,21 @@ function LayoutContextInner(params: { children: ReactNode }) {
           .catch(() => ({}));
         if (canManageBillingUi === false) {
           await decision.open({
-            title: 'Payment Required',
+            title: t('payment_required', 'Ödeme gerekli'),
             onlyApprove: true,
-            approveLabel: 'OK',
-            description: `${message} Please ask an admin of your organization.`,
+            approveLabel: t('ok', 'Tamam'),
+            description: `${message} ${t(
+              'ask_org_admin',
+              'Lütfen kurumunuzun yöneticisine başvurun.'
+            )}`,
           });
           return true;
         }
-        if (await deleteDialog(message, 'Move to billing', 'Payment Required')) {
+        if (await deleteDialog(
+            message,
+            t('move_to_billing', 'Ödemeye git'),
+            t('payment_required', 'Ödeme gerekli')
+          )) {
           window.open('/billing', '_blank');
           return false;
         }
@@ -127,7 +138,7 @@ function LayoutContextInner(params: { children: ReactNode }) {
       }
       return true;
     },
-    []
+    [t]
   );
   return (
     <FetchWrapperComponent baseUrl={backendUrl} afterRequest={afterRequest}>

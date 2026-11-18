@@ -195,16 +195,18 @@ export const DeveloperComponent: FC = () => {
 
   const deleteApp = useCallback(async () => {
     const approved = await decision.open({
-      title: 'Delete OAuth App?',
-      description:
-        'This will delete the OAuth application and revoke all user authorizations. This action cannot be undone.',
-      approveLabel: 'Delete',
-      cancelLabel: 'Cancel',
+      title: t('delete_oauth_app_title', 'OAuth uygulaması silinsin mi?'),
+      description: t(
+        'delete_oauth_app_description',
+        'OAuth uygulaması silinir ve tüm kullanıcı yetkileri iptal edilir. Bu işlem geri alınamaz.'
+      ),
+      approveLabel: t('delete', 'Sil'),
+      cancelLabel: t('cancel', 'İptal'),
     });
     if (!approved) return;
     try {
       await fetch('/user/oauth-app', { method: 'DELETE' });
-      toaster.show('OAuth app deleted', 'success');
+      toaster.show(t('oauth_app_deleted', 'OAuth uygulaması silindi'), 'success');
       setPlaintextSecret(null);
       mutate();
     } catch {

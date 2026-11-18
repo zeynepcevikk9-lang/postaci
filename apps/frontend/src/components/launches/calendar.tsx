@@ -1286,7 +1286,7 @@ const CalendarItem: FC<{
           )}
           data-tooltip-id="tooltip"
           data-tooltip-class-name="!max-w-[400px] break-words"
-          data-tooltip-content={post.error || 'An error occurred while publishing this post'}
+          data-tooltip-content={post.error || t('post_publish_error', 'Bu gönderi yayınlanırken bir hata oluştu')}
         >
           !
         </div>
