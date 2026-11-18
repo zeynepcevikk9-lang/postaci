@@ -14,6 +14,8 @@ const ReactLoading = ({ color = '#fff', width = 20, height = 20 }: { type?: stri
   const borderWidth = Math.max(2, Math.round(size / 8));
   return (
     <div
+      className="keep-motion"
+      aria-hidden="true"
       style={{
         width: size,
         height: size,
@@ -45,6 +47,8 @@ export const Button: FC<
       {...props}
       type={props.type || 'button'}
       ref={ref}
+      disabled={props.disabled || loading}
+      aria-busy={loading || undefined}
       className={clsx(
         (props.disabled || loading) && 'opacity-50 pointer-events-none',
         `${

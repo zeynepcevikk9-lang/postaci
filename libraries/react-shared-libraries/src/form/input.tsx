@@ -6,6 +6,7 @@ import {
   InputHTMLAttributes,
   ReactNode,
   useEffect,
+  useId,
   useMemo,
 } from 'react';
 import { clsx } from 'clsx';
@@ -38,6 +39,9 @@ export const Input: FC<
     ...rest
   } = props;
   const form = useFormContext();
+  const autoId = useId();
+  const id = props.id || autoId;
+  const errorId = `${id}-error`;
   const err = useMemo(() => {
     if (error) return error;
     if (!form || !form.formState.errors[props?.name!]) return;
@@ -52,22 +56,25 @@ export const Input: FC<
   return (
     <div className="flex flex-col gap-[6px]">
       {!!label && (
-        <div className={`text-[14px]`}>
+        <label htmlFor={id} className={`text-[14px]`}>
           <TranslatedLabel
             label={label}
             translationKey={translationKey}
             translationParams={translationParams}
           />
-        </div>
+        </label>
       )}
       <div
         className={clsx(
-          'bg-newBgColorInner h-[42px] border-newTableBorder border rounded-[8px] text-textColor placeholder-textColor flex items-center justify-center',
+          'bg-newBgColorInner h-[42px] border-newTableBorder border rounded-[8px] text-textColor placeholder-textColor flex items-center justify-center focus-within:border-btnPrimary',
           className
         )}
       >
         {icon && <div className="ps-[16px]">{icon}</div>}
         <input
+          id={id}
+          aria-invalid={err ? true : undefined}
+          aria-describedby={err && !removeError ? errorId : undefined}
           className={clsx(
             'h-full bg-transparent outline-none flex-1 text-[14px] text-textColor',
             icon ? 'pl-[8px] pe-[16px]' : 'px-[16px]'
@@ -77,7 +84,9 @@ export const Input: FC<
         />
       </div>
       {!removeError && (
-        <div className="text-red-400 text-[12px]">{err || <>&nbsp;</>}</div>
+        <div id={errorId} role={err ? 'alert' : undefined} className="text-red-400 text-[12px]">
+          {err || <>&nbsp;</>}
+        </div>
       )}
     </div>
   );
