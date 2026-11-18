@@ -1,0 +1,98 @@
+---
+// Ana platformların kendi sayfası. Tek şablondan üretilir; içerik uygulamanın gerçek kabiliyetleriyle sınırlıdır.
+import Layout from '~/layouts/PageLayout.astro';
+import PageHead from '~/components/PageHead.astro';
+import Closing from '~/components/Closing.astro';
+import { channels } from '~/channels';
+import { allIntegrations } from '~/integrations';
+import { APP_URL } from '~/navigation';
+
+export function getStaticPaths() {
+  return allIntegrations.filter((i) => i.page).map((i) => ({ params: { slug: i.slug }, props: { item: i } }));
+}
+
+const { item } = Astro.props;
+const svg = channels.find((c) => c.n === item.n)?.svg;
+const others = allIntegrations.filter((i) => i.page && i.slug !== item.slug).slice(0, 6);
+
+const metadata = {
+  title: `${item.n} entegrasyonu`,
+  description: `${item.n} hesabınızı Postacı’ya bağlayın: gönderileri takvimde planlayın, müşteri onayına sunun ve rapor alın.`,
+};
+
+const doing = [
+  ['Planlayın', `${item.n} gönderilerinizi takvimde görün, tarih ve saat vererek zamanlayın.`],
+  ['Onaya sunun', 'Planı müşterinize bağlantıyla gönderin; müşteri onaylar ya da düzeltme ister.'],
+  ['Raporlayın', 'Ay sonunda yayımlanan gönderileri ve kanal rakamlarını rapor sayfasında toplayın.'],
+];
+
+const faq: [string, string][] = [
+  [`${item.n} hesabımı nasıl bağlarım?`, `Panelde “kanal ekle” deyip ${item.n}’i seçersiniz; platformun kendi yetkilendirme ekranı açılır. Orada izin verirsiniz. Şifreniz Postacı’ya ulaşmaz.`],
+  ['Müşterimin hesabını bağlamak için şifresini almam gerekir mi?', 'Hayır. Müşteriniz yetkilendirme ekranında kendisi izin verebilir ya da hesabı yönetme yetkiniz varsa siz izin verirsiniz.'],
+  ['Yayın zamanı gelince gönderi kendiliğinden mi yayımlanır?', 'Evet. Planladığınız tarih ve saatte Postacı gönderiyi yayımlar. Yayımlanamayan bir gönderi olursa size bildirim gönderilir.'],
+  [`${item.n} kısıtlamaları bende de geçerli mi?`, 'Evet. Gönderi biçimleri, sınırlar ve izinler platformun kendi kurallarına bağlıdır; platform bir kuralı değiştirirse davranış değişebilir.'],
+];
+---
+
+<Layout metadata={metadata}>
+  <PageHead kicker="Entegrasyon" title={`${item.n} entegrasyonu`} sub={item.desc} />
+
+  <section class="ig not-prose">
+    <div class="wrap">
+      <div class="ig-hero">
+        {svg && <span class="ig-ic" set:html={svg} />}
+        <div>
+          <b>{item.n}</b>
+          <span>Postacı ile tek ekrandan yönetin</span>
+        </div>
+        <a class="ig-btn" href={`${APP_URL}/auth`}>Ücretsiz başlayın</a>
+      </div>
+
+      <h2>{item.n} ile neler yapabilirsiniz?</h2>
+      <div class="ig-doing">
+        {doing.map(([t, d]) => <div><b>{t}</b><span>{d}</span></div>)}
+      </div>
+
+      <h2>Sık sorulan sorular</h2>
+      <div class="ig-faq">
+        {faq.map(([q, a]) => (
+          <details><summary>{q}</summary><p>{a}</p></details>
+        ))}
+      </div>
+
+      <h2>Diğer entegrasyonlar</h2>
+      <div class="ig-more">
+        {others.map((o) => <a href={`/entegrasyonlar/${o.slug}`}>{o.n}</a>)}
+        <a class="all" href="/entegrasyonlar">Tümünü gör →</a>
+      </div>
+    </div>
+  </section>
+  <Closing />
+</Layout>
+
+<style is:global>
+  .ig { background: #fff; padding: 8px 0 72px; }
+  .ig h2 { font-size: 1.3rem; font-weight: 800; color: #14172b; margin: 44px 0 16px; }
+  .ig .ig-hero { display: flex; align-items: center; gap: 16px; background: #f3fbf6; border: 1px solid #d6f0df; border-radius: 22px; padding: 22px 24px; flex-wrap: wrap; }
+  .ig .ig-ic { width: 52px; height: 52px; display: block; flex: none; }
+  .ig .ig-ic svg { width: 52px; height: 52px; display: block; }
+  .ig .ig-hero > div { display: grid; flex: 1; min-width: 180px; }
+  .ig .ig-hero b { font-size: 1.15rem; color: #14172b; }
+  .ig .ig-hero span { font-size: .88rem; color: rgb(42 45 68 / 68%); }
+  .ig .ig-btn { background: #14172b; color: #fff; font-weight: 700; font-size: .9rem; padding: 10px 20px; border-radius: 999px; }
+  .ig .ig-doing { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .ig .ig-doing div { display: grid; gap: 6px; background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 20px; }
+  .ig .ig-doing b { font-size: 1rem; color: #14172b; }
+  .ig .ig-doing span { font-size: .9rem; color: rgb(42 45 68 / 72%); }
+  .ig .ig-faq { display: grid; gap: 10px; max-width: 820px; }
+  .ig .ig-faq details { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 14px 18px; }
+  .ig .ig-faq summary { cursor: pointer; font-weight: 700; font-size: .92rem; color: #14172b; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  .ig .ig-faq summary::-webkit-details-marker { display: none; }
+  .ig .ig-faq summary::after { content: '+'; font-size: 1.2rem; line-height: 1; color: #0b7a75; }
+  .ig .ig-faq details[open] summary::after { content: '–'; }
+  .ig .ig-faq p { color: rgb(42 45 68 / 74%); font-size: .9rem; margin: 10px 0 0; }
+  .ig .ig-more { display: flex; flex-wrap: wrap; gap: 10px; }
+  .ig .ig-more a { font-size: .88rem; font-weight: 700; color: #14172b; border: 1px solid #e5e7eb; border-radius: 999px; padding: 8px 16px; }
+  .ig .ig-more a:hover { border-color: #16a34a; background: #f3fbf6; }
+  .ig .ig-more a.all { color: #0b7a75; border-color: transparent; }
+</style>

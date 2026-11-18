@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Postacı">
+  <rect x="3" y="11" width="42" height="29" rx="9" fill="#e5502f"/>
+  <path d="M8.500 17.500L24 29.500 39.500 17.500" fill="none" stroke="#fff" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="37" cy="12" r="9.500" fill="#14172b" stroke="#fff" stroke-width="2.500"/>
+  <path d="M32.500 12.200l3 3 5.500-6" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

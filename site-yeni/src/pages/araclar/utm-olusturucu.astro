@@ -1,0 +1,131 @@
+---
+import ToolLayout from '~/layouts/ToolLayout.astro';
+
+const faq: [string, string][] = [
+  ['UTM bağlantısı nedir?', 'Bağlantının sonuna eklenen küçük etiketlerdir (utm_source, utm_medium, utm_campaign gibi). Web sitenizi ziyaret edenin hangi paylaşımdan, hangi kanaldan geldiğini analiz aracınızda görmenizi sağlar.'],
+  ['Hangi alanlar zorunlu?', 'Web sitesi adresi, kaynak (utm_source), mecra (utm_medium) ve kampanya adı (utm_campaign). Terim ve içerik alanları isteğe bağlıdır.'],
+  ['Kaynak ve mecra için ne yazmalıyım?', 'Kaynak, trafiğin geldiği yerdir: instagram, facebook, bulten gibi. Mecra, yolun türüdür: social, email, cpc gibi. Hepsini küçük harfle ve aynı yazımla kullanın; “Instagram” ile “instagram” raporlarda ayrı satır olur.'],
+  ['Bağlantım zaten ? içeriyorsa ne olur?', 'Mevcut parametreleriniz korunur, UTM etiketleri onların yanına eklenir. Aynı etiket daha önce varsa yenisiyle değiştirilir.'],
+  ['Yazdığım bilgiler saklanıyor mu?', 'Hayır. Bağlantı tarayıcınızda oluşturulur; girdiğiniz bilgiler sunucuya gönderilmez.'],
+];
+
+const presets = ['instagram', 'facebook', 'linkedin', 'x', 'tiktok', 'youtube', 'pinterest', 'bulten'];
+---
+
+<ToolLayout
+  slug="utm-olusturucu"
+  title="UTM bağlantı oluşturucu"
+  description="Kampanya bağlantılarınıza utm_source, utm_medium ve utm_campaign ekleyin; hangi paylaşımın ziyaretçi getirdiğini görün. Ücretsiz."
+  sub="Bağlantınıza kaynak, mecra ve kampanya adı ekleyin; hangi paylaşımın ziyaretçi getirdiğini analiz aracınızda görün."
+  faq={faq}
+>
+  <form id="utm" novalidate>
+    <div class="grid">
+      <div class="full">
+        <label for="u-url">Web sitesi adresi *</label>
+        <input id="u-url" type="url" placeholder="https://www.ornek.com/kampanya" autocomplete="off" />
+      </div>
+      <div>
+        <label for="u-source">Kaynak (utm_source) *</label>
+        <input id="u-source" type="text" placeholder="instagram" autocomplete="off" list="u-sources" />
+        <datalist id="u-sources">{presets.map((p) => <option value={p} />)}</datalist>
+      </div>
+      <div>
+        <label for="u-medium">Mecra (utm_medium) *</label>
+        <input id="u-medium" type="text" placeholder="social" autocomplete="off" />
+      </div>
+      <div class="full">
+        <label for="u-campaign">Kampanya adı (utm_campaign) *</label>
+        <input id="u-campaign" type="text" placeholder="yaz-indirimi" autocomplete="off" />
+      </div>
+      <div>
+        <label for="u-term">Terim (utm_term)</label>
+        <input id="u-term" type="text" placeholder="isteğe bağlı" autocomplete="off" />
+      </div>
+      <div>
+        <label for="u-content">İçerik (utm_content)</label>
+        <input id="u-content" type="text" placeholder="isteğe bağlı" autocomplete="off" />
+      </div>
+    </div>
+  </form>
+
+  <div class="out">
+    <label for="u-out">Oluşan bağlantı</label>
+    <textarea id="u-out" rows="3" readonly placeholder="Alanları doldurdukça bağlantı burada oluşur."></textarea>
+    <p id="u-msg" class="msg" role="status"></p>
+    <div class="acts">
+      <button type="button" class="btn" id="u-copy" disabled>Bağlantıyı kopyala</button>
+      <button type="button" class="btn alt" id="u-clear">Temizle</button>
+    </div>
+  </div>
+</ToolLayout>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const fields = ['u-url', 'u-source', 'u-medium', 'u-campaign', 'u-term', 'u-content'];
+  const keys: Record<string, string> = {
+    'u-source': 'utm_source',
+    'u-medium': 'utm_medium',
+    'u-campaign': 'utm_campaign',
+    'u-term': 'utm_term',
+    'u-content': 'utm_content',
+  };
+  const out = $('u-out');
+  const msg = document.getElementById('u-msg')!;
+  const copyBtn = $('u-copy') as unknown as HTMLButtonElement;
+
+  const build = () => {
+    msg.textContent = '';
+    out.value = '';
+    copyBtn.disabled = true;
+    const raw = $('u-url').value.trim();
+    const missing = ['u-source', 'u-medium', 'u-campaign'].some((id) => !$(id).value.trim());
+    if (!raw || missing) return;
+    let url: URL;
+    try {
+      url = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw);
+    } catch {
+      msg.textContent = 'Web sitesi adresi geçerli görünmüyor.';
+      return;
+    }
+    if (!url.hostname.includes('.')) {
+      msg.textContent = 'Web sitesi adresi geçerli görünmüyor.';
+      return;
+    }
+    Object.entries(keys).forEach(([id, key]) => {
+      const v = $(id).value.trim();
+      if (v) url.searchParams.set(key, v);
+      else url.searchParams.delete(key);
+    });
+    out.value = url.toString();
+    copyBtn.disabled = false;
+  };
+
+  fields.forEach((id) => $(id).addEventListener('input', build));
+
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(out.value);
+      msg.textContent = 'Bağlantı kopyalandı.';
+    } catch {
+      out.select();
+      msg.textContent = 'Otomatik kopyalanamadı; metin seçildi, Ctrl+C ile kopyalayabilirsiniz.';
+    }
+  });
+
+  $('u-clear').addEventListener('click', () => {
+    fields.forEach((id) => ($(id).value = ''));
+    build();
+  });
+</script>
+
+<style is:global>
+  .tool-card .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tool-card .grid .full { grid-column: 1 / -1; }
+  .tool-card .out { margin-top: 22px; padding-top: 20px; border-top: 1px solid #eef0f2; }
+  .tool-card .out textarea { resize: none; font-size: .86rem; word-break: break-all; }
+  .tool-card .msg { min-height: 1.2em; font-size: .84rem; color: #b91c1c; margin: 8px 0 0; }
+  .tool-card .acts { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .tool-card .btn:disabled { opacity: .4; cursor: not-allowed; }
+  @media (max-width: 640px) { .tool-card .grid { grid-template-columns: 1fr; } }
+</style>

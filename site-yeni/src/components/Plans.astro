@@ -1,0 +1,231 @@
+---
+import { APP_URL } from '~/navigation';
+
+// Fiyatlar TL, KDV dahil. Yıllık ödemede yaklaşık %27 indirim (aylık karşılığı gösterilir).
+// Bütün kartlarda aynı satırlar yer alır (var = ✓, yok = gri ×), Plexorin düzenindeki gibi.
+// "soon" işaretli satırlar uygulamada HENÜZ YOK: sitede "Yakında" etiketiyle gösterilir.
+// Plan simgeleri: Ücretsiz ✦, Standart ↗, Plus ✧, Premium ✺ (SVG, her yerde aynı görünür)
+const icons: Record<string, string> = {
+  'Ücretsiz': '<svg viewBox="0 0 24 24"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill="currentColor"/></svg>',
+  'Standart': '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  'Plus': '<svg viewBox="0 0 24 24"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  'Premium': '<svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>',
+};
+const NB = ' ';
+const plans = [
+  { n: 'Ücretsiz', ic: 'Ü', free: true, f: 'Başlamak ve denemek için', cta: 'Ücretsiz başlayın' },
+  { n: 'Standart', ic: 'S', f: 'Bireysel kullanım ve birkaç müşteri', m: '670', y: '490', yt: '5.880', cta: 'Planı seç' },
+  { n: 'Plus', ic: 'P', f: 'Düzenli müşteri portföyü olan ekipler', m: '1.790', y: '1.310', yt: '15.720', main: true, cta: 'Planı seç' },
+  { n: 'Premium', ic: 'P+', f: 'Ajanslar ve kalabalık ekipler', m: '3.490', y: '2.550', yt: '30.600', cta: 'Planı seç' },
+];
+type Row = { t: string | ((v: string) => string); v: (string | number)[]; soon?: boolean; label?: string };
+const rows: Row[] = [
+  { t: (v) => `${v} sosyal medya hesabı`, label: 'Sosyal medya hesabı', v: ['3', '7', '30', '100'] },
+  { t: (v) => (v === 'Sınırsız' ? 'Sınırsız paylaşım' : `Ayda ${v} paylaşım`), label: 'Aylık paylaşım', v: ['50', 'Sınırsız', 'Sınırsız', 'Sınırsız'] },
+  { t: 'Özel gün takvimi ve hazır taslaklar', v: [1, 1, 1, 1] },
+  { t: 'Müşteri yönetimi ve medya kütüphanesi', v: [1, 1, 1, 1] },
+  { t: 'Analiz aracı ve aylık rapor', v: [0, 1, 1, 1] },
+  { t: 'Otomasyonlar (otomatik yeniden paylaşım, RSS’ten paylaşım)', v: [0, 1, 1, 1] },
+  { t: 'Yapay zekâ asistanı, gönderi ve görsel', v: [0, 1, 1, 1] },
+  { t: 'Video ve slayt oluşturma', v: [0, 0, 1, 1] },
+  { t: 'Bağlantıyla müşteri onayı ve takibi', v: [0, 1, 1, 1] },
+  { t: 'Davet bağlantısıyla hesap bağlama', v: [0, 1, 1, 1] },
+  { t: 'Ajans markalı sayfalar ve logolu rapor', v: [0, 0, 1, 1] },
+  { t: 'Mağazadan ürün taslağı (e-ticaret)', v: [0, 0, 1, 1] },
+  { t: 'Ekip üyeleri', v: [0, 0, 1, 1] },
+  { t: 'WhatsApp’tan müşteri onayı', v: [0, 0, 0, 1] },
+  { t: 'Öncelikli destek', v: [0, 0, 0, 1] },
+  { t: 'Özellik talebi', v: [1, 1, 1, 1] },
+  { t: 'Yapılacaklar ve bio link sayfaları', v: [1, 1, 1, 1], soon: true },
+];
+// Kartlarda yalnızca her planın kendine özgü maddeleri yazar; tam karşılaştırma tabloda.
+type Item = { t: string; soon?: boolean };
+const cardList: Record<string, Item[]> = {
+  'Ücretsiz': [
+    { t: '3 sosyal medya hesabı' },
+    { t: 'Ayda 50 paylaşım' },
+    { t: 'Özel gün takvimi ve hazır taslaklar' },
+    { t: 'Müşteri yönetimi ve medya kütüphanesi' },
+    { t: 'Özellik talebi' },
+  ],
+  'Standart': [
+    { t: '7 sosyal medya hesabı' },
+    { t: 'Sınırsız paylaşım' },
+    { t: 'Ücretsiz plandaki her şey' },
+    { t: 'Analiz aracı ve aylık rapor' },
+    { t: 'Yapay zekâ asistanı, gönderi ve görsel' },
+    { t: 'Otomasyonlar ve RSS’ten paylaşım' },
+    { t: 'Bağlantıyla müşteri onayı ve takibi' },
+  ],
+  'Plus': [
+    { t: '30 sosyal medya hesabı' },
+    { t: 'Standart plandaki her şey' },
+    { t: 'Ekip üyeleri' },
+    { t: 'Ajans markalı sayfalar ve logolu rapor' },
+    { t: 'Mağazadan ürün taslağı (e-ticaret)' },
+    { t: 'Video ve slayt oluşturma' },
+  ],
+  'Premium': [
+    { t: '100 sosyal medya hesabı' },
+    { t: 'Plus plandaki her şey' },
+    { t: 'WhatsApp’tan müşteri onayı' },
+    { t: 'Öncelikli destek' },
+  ],
+};
+const text = (r: Row, i: number) => (typeof r.t === 'function' ? r.t(String(r.v[i])) : r.t);
+const has = (r: Row, i: number) => (typeof r.t === 'function' ? true : r.v[i] === 1);
+---
+
+<section class="plans not-prose" id="fiyatlar">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Fiyatlar</p>
+      <h2>Hesap sayınıza göre dört plan.</h2>
+      <p>Ücretsiz planla başlayın. Fiyatlar TL'dir ve KDV dahildir. Yıllık ödemede yaklaşık %27 indirim uygulanır; aboneliği istediğiniz zaman iptal edebilirsiniz.</p>
+      <div class="toggle" role="group" aria-label="Ödeme dönemi">
+        <button type="button" class="on" data-period="m" aria-pressed="true">Aylık</button>
+        <button type="button" data-period="y" aria-pressed="false">Yıllık <em>%27 indirim</em></button>
+      </div>
+    </div>
+
+    <div class="grid">
+      {plans.map((p, i) => (
+        <article class={`plan${p.main ? ' main' : ''}`}>
+          {p.main && <span class="badge">Önerilen</span>}
+          <div class="top">
+            <span class="ic" aria-hidden="true" set:html={icons[p.n]} />
+            <div>
+              <h3>{p.n}</h3>
+              <p class="for">{p.f}</p>
+            </div>
+          </div>
+          <div class="sep"></div>
+          {p.free ? (
+            <p class="price"><strong>Ücretsiz</strong><small class="yr">Kredi kartı gerekmez</small></p>
+          ) : (
+            <p class="price" aria-live="polite">
+              <strong data-m={`${p.m}${NB}TL`} data-y={`${p.y}${NB}TL`}>{p.m}{NB}TL</strong><span data-m="/ ay" data-y="/ ay">/ ay</span>
+              <s class="was" data-m="" data-y={`${p.m}${NB}TL`}></s>
+              <small class="yr" data-m="Aylık faturalanır" data-y={`Yıllık ${p.yt}${NB}TL faturalanır`}>Aylık faturalanır</small>
+            </p>
+          )}
+          <a class={p.main ? 'btn-primary w-full' : 'btn-secondary w-full'} href={`${APP_URL}/auth`}>{p.cta}</a>
+          <div class="sep"></div>
+          <ul>
+            {cardList[p.n].map((x) => (
+              <li>
+                <span>{x.t}</span>
+                {x.soon && <em class="soon">Yakında</em>}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <details class="compare">
+      <summary>Planları karşılaştır</summary>
+      <div class="scroll">
+        <table>
+          <caption class="sr-only">Planların özellik karşılaştırması</caption>
+          <thead>
+            <tr><th scope="col">Özellik</th>{plans.map((p) => <th scope="col">{p.n}</th>)}</tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <th scope="row">{r.label || (r.t as string)}{r.soon && <em class="soon">Yakında</em>}</th>
+                {plans.map((_, i) => (
+                  <td>{typeof r.t === 'function' ? r.v[i] : r.v[i] === 1 ? <span class="yes" aria-label="Var">✓</span> : <span class="nope" aria-label="Yok">–</span>}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <p class="note">Bütün planlarda Türkçe destek vardır. Yapay zekâ ve video özellikleri, planınıza göre aylık kullanım hakkı dahilinde sunulur. "Yakında" yazan özellikler geliştirme aşamasındadır. Tüm özellikleri tabloda görebilirsiniz.</p>
+  </div>
+</section>
+
+<style is:global>
+  .plans { background: #fff; padding: 88px 0; }
+  .plans { position: relative; overflow: hidden; }
+  .plans::before { content: ''; position: absolute; left: 8%; right: 8%; top: -60px; height: 460px; pointer-events: none; background: radial-gradient(50% 65% at 45% 0%, rgb(11 122 117 / 20%), transparent 72%), radial-gradient(32% 50% at 88% 8%, rgb(229 80 47 / 8%), transparent 72%); filter: blur(6px); }
+  .plans .wrap { position: relative; }
+  .plans .plan.main { box-shadow: 0 0 0 1px rgb(11 122 117 / 55%), 0 24px 70px -22px rgb(11 122 117 / 60%); }
+  .plans .toggle { display: inline-flex; background: #fff; border: 1px solid #e5e7eb; border-radius: 999px; padding: 4px; margin-top: 24px; }
+  .plans .toggle button { border: 0; background: transparent; height: 38px; padding: 0 20px; border-radius: 999px; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; color: rgb(42 45 68 / 70%); }
+  .plans .toggle button:hover:not(.on) { color: #14172b; }
+  .plans .toggle button.on { background: #14172b; color: #fff; }
+  .plans .toggle em { font-style: normal; font-size: .7rem; background: #e8f3f1; color: #0b7a75; border-radius: 999px; padding: 2px 8px; margin-left: 6px; }
+  .plans .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: stretch; }
+  .plans .plan { position: relative; background: #fff; border: 1px solid #e5e7eb; border-radius: 20px; padding: 22px 20px; display: flex; flex-direction: column; }
+  .plans .plan.main { background: #14172b; border-color: #14172b; color: #fff; }
+  .plans .badge { position: absolute; top: -12px; right: 20px; background: #e5502f; color: #fff; font-size: .68rem; font-weight: 800; letter-spacing: .06em; padding: 4px 12px; border-radius: 999px; }
+  .plans .top { display: flex; gap: 12px; align-items: center; }
+  .plans .ic { flex: none; width: 40px; height: 40px; border-radius: 12px; background: #f3fbf6; color: #0b7a75; display: grid; place-items: center; }
+  .plans .ic svg { width: 20px; height: 20px; }
+  .plans .main .ic { background: rgb(255 255 255 / 12%); color: #7fe0d5; }
+  .plans h3 { font-size: 1.12rem; font-weight: 800; margin: 0; color: inherit; line-height: 1.15; }
+  .plans .for { color: rgb(42 45 68 / 68%); font-size: .8rem; margin: 3px 0 0; line-height: 1.3; }
+  .plans .main .for { color: rgb(255 255 255 / 68%); }
+  .plans .sep { height: 1px; background: #e5e7eb; margin: 16px 0; }
+  .plans .main .sep { background: rgb(255 255 255 / 14%); }
+  .plans .price { margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; min-height: 74px; align-content: flex-start; }
+  .plans .price strong { font-size: 1.7rem; font-weight: 800; letter-spacing: -.03em; }
+  .plans .price span { color: rgb(42 45 68 / 62%); font-size: .9rem; }
+  .plans .main .price span { color: rgb(255 255 255 / 68%); }
+  .plans .price .was { color: rgb(42 45 68 / 50%); font-size: .88rem; }
+  .plans .price .was:empty { display: none; }
+  .plans .main .price .was { color: rgb(255 255 255 / 55%); }
+  .plans .price .yr { flex-basis: 100%; font-size: .74rem; color: rgb(42 45 68 / 62%); }
+  .plans .main .price .yr { color: rgb(255 255 255 / 62%); }
+  .plans .plan > a { width: 100%; font-size: .9rem; padding-top: 11px; padding-bottom: 11px; }
+  .plans .plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; font-size: .8rem; }
+  .plans .plan li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.3; }
+  .plans .plan li::before { content: '✓'; flex: none; color: #0b7a75; font-weight: 800; width: 14px; }
+  .plans .main li::before { color: #7fe0d5; }
+  .plans .plan li.no { color: #b2ab9a; }
+  .plans .plan li.no::before { content: '×'; color: #c8c1b0; font-size: 1rem; line-height: 1.1; }
+  .plans .main li.no { color: rgb(255 255 255 / 40%); }
+  .plans .main li.no::before { color: rgb(255 255 255 / 35%); }
+  .plans em.soon { font-style: normal; font-size: .62rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; background: #fbf1d4; color: #7a5a00; border-radius: 999px; padding: 1px 7px; margin-left: 6px; white-space: nowrap; }
+  .plans .main em.soon { background: rgb(255 255 255 / 16%); color: #fbf1d4; }
+
+  .plans .compare { margin: 28px auto 0; max-width: 980px; }
+  .plans .compare summary { display: table; margin: 0 auto; cursor: pointer; list-style: none; background: #fff; border: 1px solid #d9d3c3; border-radius: 999px; padding: 10px 24px; font-weight: 700; font-size: .9rem; color: #14172b; transition: background-color .2s; }
+  .plans .compare summary::-webkit-details-marker { display: none; }
+  .plans .compare summary:hover { background: #fff; }
+  .plans .compare[open] summary { margin-bottom: 18px; }
+  .plans .scroll { overflow-x: auto; background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; }
+  .plans table { width: 100%; border-collapse: collapse; font-size: .84rem; min-width: 640px; }
+  .plans th, .plans td { padding: 10px 14px; text-align: center; border-bottom: 1px solid #f0ebde; }
+  .plans thead th { background: #faf7f0; font-weight: 800; color: #14172b; }
+  .plans tbody th { text-align: left; font-weight: 600; color: #14172b; }
+  .plans tbody tr:last-child th, .plans tbody tr:last-child td { border-bottom: 0; }
+  .plans td { color: #14172b; font-variant-numeric: tabular-nums; }
+  .plans .yes { color: #0b7a75; font-weight: 800; }
+  .plans .nope { color: #b9b2a0; }
+  .plans .note { text-align: center; color: rgb(42 45 68 / 65%); font-size: .86rem; margin: 24px auto 0; max-width: 760px; }
+  @media (max-width: 1180px) { .plans .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .plans { padding: 64px 0; } .plans .grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.plans .toggle button');
+  buttons.forEach((b) => {
+    b.addEventListener('click', () => {
+      const period = b.dataset.period as 'm' | 'y';
+      buttons.forEach((x) => {
+        const on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      document.querySelectorAll<HTMLElement>('.plans .price [data-m]').forEach((el) => {
+        el.textContent = el.dataset[period] ?? '';
+      });
+    });
+  });
+</script>

@@ -1,0 +1,62 @@
+---
+import ToolLayout from '~/layouts/ToolLayout.astro';
+
+const faq: [string, string][] = [
+  ['Etkileşim oranı nedir?', 'Bir gönderiyle etkileşime giren kişi sayısının, gönderiyi görebilecek kitleye oranıdır. Genellikle yüzde olarak gösterilir.'],
+  ['Nasıl hesaplanıyor?', 'Toplam etkileşim (beğeni + yorum + paylaşım + kaydetme) bölü kitle sayısı, çarpı 100. Kitle olarak takipçi sayısını ya da gönderinin erişimini seçebilirsiniz.'],
+  ['Takipçiye göre mi, erişime göre mi hesaplamalıyım?', 'İkisi de kullanılır. Takipçiye göre oran hesapları ve hesaplar arasında kıyaslamayı kolaylaştırır; erişime göre oran, gönderiyi gören kişilerin ne kadarının etkileştiğini gösterir. Raporlarınızda hangisini seçtiyseniz hep onu kullanın.'],
+  ['“İyi” etkileşim oranı kaç?', 'Tek bir doğru değer yoktur; sektöre, platforma ve hesap büyüklüğüne göre değişir. En anlamlısı, kendi hesabınızın önceki aylarıyla kıyaslamaktır.'],
+  ['Bu aracı kullanmak ücretsiz mi?', 'Evet. Hesap tarayıcınızda yapılır; girdiğiniz sayılar sunucuya gönderilmez.'],
+];
+---
+
+<ToolLayout
+  slug="etkilesim-orani-hesaplayici"
+  title="Etkileşim oranı hesaplayıcı"
+  description="Beğeni, yorum, paylaşım ve kaydetme sayılarından gönderinin etkileşim oranını hesaplayın. Takipçiye ya da erişime göre. Ücretsiz."
+  sub="Gönderinin etkileşim sayılarını ve kitle büyüklüğünü yazın; etkileşim oranını yüzde olarak görün."
+  faq={faq}
+>
+  <div class="grid">
+    <div><label for="e-like">Beğeni</label><input id="e-like" type="text" inputmode="numeric" placeholder="0" /></div>
+    <div><label for="e-com">Yorum</label><input id="e-com" type="text" inputmode="numeric" placeholder="0" /></div>
+    <div><label for="e-share">Paylaşım</label><input id="e-share" type="text" inputmode="numeric" placeholder="0" /></div>
+    <div><label for="e-save">Kaydetme</label><input id="e-save" type="text" inputmode="numeric" placeholder="0" /></div>
+    <div>
+      <label for="e-base">Kitle</label>
+      <select id="e-base"><option value="followers">Takipçi sayısı</option><option value="reach">Gönderi erişimi</option></select>
+    </div>
+    <div><label for="e-aud" id="e-aud-label">Takipçi sayısı</label><input id="e-aud" type="text" inputmode="numeric" placeholder="10.000" /></div>
+  </div>
+  <div class="res" aria-live="polite">
+    <div><b id="e-rate">—</b><span>etkileşim oranı</span></div>
+    <div><b id="e-total">0</b><span>toplam etkileşim</span></div>
+  </div>
+</ToolLayout>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const num = (v: string) => {
+    const n = Number(v.replace(/\./g, '').replace(',', '.'));
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  };
+  const nf = new Intl.NumberFormat('tr-TR');
+  const pf = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 });
+  const update = () => {
+    const total = ['e-like', 'e-com', 'e-share', 'e-save'].reduce((s, id) => s + num($(id).value), 0);
+    const aud = num($('e-aud').value);
+    document.getElementById('e-total')!.textContent = nf.format(total);
+    document.getElementById('e-rate')!.textContent = aud ? `%${pf.format((total / aud) * 100)}` : '—';
+    document.getElementById('e-aud-label')!.textContent = $('e-base').value === 'reach' ? 'Gönderi erişimi' : 'Takipçi sayısı';
+  };
+  ['e-like', 'e-com', 'e-share', 'e-save', 'e-aud', 'e-base'].forEach((id) => $(id).addEventListener('input', update));
+</script>
+
+<style is:global>
+  .tool-card .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tool-card .res { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 22px 0 0; }
+  .tool-card .res div { background: #f3fbf6; border-radius: 14px; padding: 12px 14px; display: grid; }
+  .tool-card .res b { font-size: 1.5rem; font-weight: 800; color: #14172b; line-height: 1.2; }
+  .tool-card .res span { font-size: .78rem; color: rgb(42 45 68 / 62%); }
+  @media (max-width: 640px) { .tool-card .grid { grid-template-columns: 1fr; } }
+</style>

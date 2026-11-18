@@ -1,0 +1,16 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHead from '~/components/PageHead.astro';
+import FeatureTiles from '~/components/FeatureTiles.astro';
+import ExtraFeatures from '~/components/ExtraFeatures.astro';
+import Closing from '~/components/Closing.astro';
+
+const metadata = { title: 'Özellikler', description: 'Postacı’nın özellikleri: müşteri onayı, aylık rapor, özel gün takvimi, mağaza bağlantısı, yapay zekâ ve daha fazlası.' };
+---
+
+<Layout metadata={metadata}>
+  <PageHead kicker="Özellikler" title="Günlük işinize göre kuruldu." sub="Genel bir paylaşım aracı değil: müşterisi olan, onay bekleyen, rapor veren herkes için." />
+  <FeatureTiles noHead />
+  <ExtraFeatures />
+  <Closing />
+</Layout>

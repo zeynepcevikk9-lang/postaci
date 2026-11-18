@@ -1,0 +1,56 @@
+---
+import Logo from '~/components/Logo.astro';
+import { APP_URL } from '~/navigation';
+
+const columns = [
+  { t: 'Ürün', l: [['Nasıl çalışır', '/#nasil-calisir'], ['Özellikler', '/ozellikler'], ['Ajanslar için', '/#ajanslar'], ['Fiyatlar', '/#fiyatlar'], ['Uygulamayı yükle', '/uygulama'], ['Sorular', '/sorular']] },
+  { t: 'Kimler için', l: [['Sosyal medya yöneticileri', '/cozumler#yoneticiler'], ['Ajanslar ve ekipler', '/cozumler#ajanslar-ekipler'], ['İşletmeler', '/cozumler#isletmeler']] },
+  { t: 'Kaynaklar', l: [['Ücretsiz araçlar', '/araclar'], ['Entegrasyonlar', '/entegrasyonlar'], ['Blog', '/blog'], ['Destek', '/destek'], ['İletişim', '/iletisim']] },
+  { t: 'Hesap', l: [['Giriş yap', `${APP_URL}/auth/login`], ['Kaydol', `${APP_URL}/auth`]] },
+  { t: 'Yasal', l: [['Kullanım Koşulları', '/kullanim-kosullari'], ['Gizlilik ve Kişisel Veriler', '/gizlilik']] },
+];
+const year = new Date().getFullYear();
+---
+
+<footer class="sf not-prose">
+  <div class="inner">
+    <div class="brand">
+      <a href="/" aria-label="Postacı ana sayfa"><Logo /></a>
+      <p>Sosyal medya planlama, müşteri onayı ve raporlama. Planınız takvimde, onayınız WhatsApp'ta, raporunuz logonuzla hazır.</p>
+      <a class="go" href={`${APP_URL}/auth`}>Hemen başlayın</a>
+    </div>
+    <nav class="cols" aria-label="Alt menü">
+      {columns.map((c) => (
+        <div>
+          <h2>{c.t}</h2>
+          <ul>
+            {c.l.map(([text, href]) => (
+              <li><a href={href}>{text}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  </div>
+  <div class="bottom">
+    <span>© {year} <span translate="no">Postacı</span>. Tüm hakları saklıdır.</span>
+    <span>Fiyatlar TL'dir ve KDV dahildir.</span>
+    <span class="tm">Sosyal medya platformlarının adları ve logoları ilgili sahiplerinin tescilli markalarıdır.</span>
+  </div>
+</footer>
+
+<style is:global>
+  .sf { background: #fff; border-top: 1px solid #e5e7eb; padding: 56px 0 0; margin-top: 0; }
+  .sf .inner { width: min(1160px, 100% - 40px); margin-inline: auto; display: grid; grid-template-columns: 1fr 2.4fr; gap: 48px; }
+  .sf .brand p { color: rgb(42 45 68 / 72%); font-size: .95rem; margin: 14px 0 0; max-width: 340px; }
+  .sf .go { display: inline-flex; margin-top: 18px; background: #14172b; color: #fff; font-weight: 700; padding: 11px 22px; border-radius: 999px; font-size: .95rem; transition: background-color .2s; }
+  .sf .go:hover { background: #000; }
+  .sf .cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; }
+  .sf h2 { font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #0b7a75; margin: 0 0 12px; }
+  .sf ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+  .sf li a { color: rgb(42 45 68 / 80%); font-size: .94rem; transition: color .2s; }
+  .sf li a:hover { color: #14172b; text-decoration: underline; text-underline-offset: 3px; }
+  .sf .bottom { width: min(1160px, 100% - 40px); margin: 44px auto 0; padding: 20px 0 28px; border-top: 1px solid #e5e7eb; display: flex; flex-wrap: wrap; gap: 6px 24px; color: rgb(42 45 68 / 62%); font-size: .84rem; }
+  .sf .tm { flex-basis: 100%; font-size: .78rem; }
+  @media (max-width: 900px) { .sf .inner { grid-template-columns: 1fr; gap: 32px; } .sf .cols { grid-template-columns: repeat(2, 1fr); } }
+</style>

@@ -1,0 +1,67 @@
+---
+// Araç sayfalarının üst bölümü: rozet (kategori), büyük başlık, açıklama, "Aracı kullan" düğmesi,
+// sağda ışıklı illüstrasyon kartı. Rozette "ücretsiz" yazmaz; kategori adı yazar.
+import { tools, categories } from '~/tools';
+
+const { slug, title, sub = '' } = Astro.props as { slug: string; title: string; sub?: string };
+const tool = tools.find((t) => t.slug === slug);
+const cat = categories.find((c) => c.key === tool?.cat)?.name || 'Araç';
+const icon = tool?.icon || 'M12 4l1.800 4.700L18.500 10.500l-4.700 1.800L12 17l-1.800-4.700L5.500 10.500l4.700-1.800z';
+---
+
+<section class="th not-prose">
+  <div class="wrap th-in">
+    <div class="th-left">
+      <span class="th-chip">{cat}</span>
+      <h1>{title}</h1>
+      {sub && <p class="th-sub">{sub}</p>}
+      <div class="th-cta">
+        <a class="th-btn" href="#arac">Aracı kullan <span aria-hidden="true">↘</span></a>
+        <span class="th-note"><i aria-hidden="true">✓</i> Kredi kartı gerekmez</span>
+      </div>
+    </div>
+
+    <div class="th-art" aria-hidden="true">
+      <span class="orb"></span>
+      <div class="card">
+        <svg class="spark" viewBox="0 0 24 24"><path d="M12 4l1.800 4.700L18.500 10.500l-4.700 1.800L12 17l-1.800-4.700L5.500 10.500l4.700-1.800z" fill="currentColor" /></svg>
+        <i class="ln l1"></i><i class="ln l2"></i><i class="ln l3"></i>
+        <span class="tag">Postacı</span>
+      </div>
+      <span class="float"><svg viewBox="0 0 24 24"><path d={icon} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+      <span class="dot d1"></span><span class="dot d2"></span>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .th { background: radial-gradient(48% 70% at 82% 30%, rgb(37 211 102 / 13%), transparent 70%), radial-gradient(40% 60% at 6% 0%, rgb(11 122 117 / 9%), transparent 70%), radial-gradient(30% 50% at 98% 90%, rgb(229 80 47 / 8%), transparent 70%), #fff; padding: 64px 0 40px; overflow: hidden; }
+  .th .th-in { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+  .th .th-chip { display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #0b7a75; background: #eaf7ee; border-radius: 999px; padding: 5px 12px; }
+  .th h1 { font-size: clamp(2rem, 4.2vw, 3.3rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; color: #14172b; margin: 18px 0 0; }
+  .th .th-sub { max-width: 540px; color: rgb(42 45 68 / 70%); font-size: 1.02rem; margin: 18px 0 0; }
+  .th .th-cta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 26px; }
+  .th .th-btn { display: inline-flex; align-items: center; gap: 8px; background: rgb(229 80 47 / 14%); color: #c2410c; border: 1px solid rgb(229 80 47 / 40%); backdrop-filter: blur(6px); font-weight: 700; font-size: .95rem; padding: 12px 22px; border-radius: 12px; box-shadow: 0 14px 26px -18px rgb(229 80 47 / 55%); transition: background-color .2s, transform .2s; }
+  .th .th-btn:hover { background: rgb(229 80 47 / 24%); transform: translateY(-1px); }
+  .th .th-note { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; font-weight: 600; color: #14172b; }
+  .th .th-note i { width: 20px; height: 20px; border-radius: 50%; background: #eaf7ee; color: #16a34a; font-style: normal; font-size: .72rem; font-weight: 800; display: grid; place-items: center; }
+
+  .th .th-art { position: relative; height: 300px; }
+  .th .orb { position: absolute; right: 12%; top: 4%; width: 250px; height: 250px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #e6f6ec 60%, #d3efe0); box-shadow: 0 30px 70px -40px rgb(11 122 117 / 45%); }
+  .th .card { position: absolute; left: 6%; top: 18%; width: 270px; height: 170px; background: linear-gradient(160deg, #fff, #f3fbf6); border: 1px solid #e3efe8; border-radius: 22px; padding: 22px; transform: rotate(-7deg); box-shadow: 0 34px 60px -34px rgb(20 23 43 / 40%); }
+  .th .spark { width: 22px; height: 22px; color: #16a34a; }
+  .th .ln { position: absolute; left: 22px; height: 9px; border-radius: 999px; background: #c7ecd5; }
+  .th .l1 { top: 64px; width: 190px; background: #a9dfbf; }
+  .th .l2 { top: 84px; width: 150px; }
+  .th .l3 { top: 104px; width: 100px; }
+  .th .tag { position: absolute; left: 22px; bottom: 18px; font-size: .68rem; font-weight: 800; color: #0b7a75; background: #eaf7ee; border-radius: 999px; padding: 4px 11px; }
+  .th .float { position: absolute; right: 10%; top: 46%; width: 66px; height: 66px; border-radius: 20px; background: rgb(229 80 47 / 14%); color: #c2410c; border: 1px solid rgb(229 80 47 / 40%); backdrop-filter: blur(6px); display: grid; place-items: center; transform: rotate(8deg); box-shadow: 0 24px 40px -22px rgb(229 80 47 / 55%); }
+  .th .float svg { width: 30px; height: 30px; }
+  .th .dot { position: absolute; border-radius: 50%; }
+  .th .d1 { width: 16px; height: 16px; background: #25d366; right: 4%; top: 6%; }
+  .th .d2 { width: 10px; height: 10px; background: #0b7a75; left: 2%; bottom: 14%; }
+  @media (max-width: 860px) { .th { padding: 40px 0 24px; } .th .th-in { grid-template-columns: 1fr; gap: 12px; } .th .th-art { height: 240px; order: -1; transform: scale(.82); transform-origin: center top; } }
+  @media (prefers-reduced-motion: no-preference) { .th .card { animation: th-float 7s ease-in-out infinite; } .th .float { animation: th-float2 6s ease-in-out infinite; } }
+  @keyframes th-float { 0%, 100% { transform: rotate(-7deg) translateY(0); } 50% { transform: rotate(-7deg) translateY(-8px); } }
+  @keyframes th-float2 { 0%, 100% { transform: rotate(8deg) translateY(0); } 50% { transform: rotate(8deg) translateY(8px); } }
+</style>

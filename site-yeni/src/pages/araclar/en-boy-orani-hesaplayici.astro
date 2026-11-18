@@ -1,0 +1,84 @@
+---
+import ToolLayout from '~/layouts/ToolLayout.astro';
+
+const faq: [string, string][] = [
+  ['En-boy oranı nedir?', 'Genişliğin yüksekliğe oranıdır. 1080 × 1080 görselin oranı 1:1, 1920 × 1080 görselin oranı 16:9’dur.'],
+  ['Bu aracı kullanmak ücretsiz mi?', 'Evet. Kayıt ya da kredi kartı gerekmez; hesap tarayıcınızda yapılır.'],
+  ['Sosyal medyada hangi oranlar yaygın?', 'Kare gönderiler için 1:1, dikey gönderiler için 4:5, hikâye ve kısa videolar için 9:16, yatay videolar için 16:9 sık kullanılır.'],
+  ['Yeni genişlikten yüksekliği nasıl hesaplarım?', 'Aşağıdaki “yeni ölçü” bölümüne istediğiniz genişliği yazın; oran korunarak yükseklik hesaplanır. Yüksekliği yazarsanız genişlik hesaplanır.'],
+];
+---
+
+<ToolLayout
+  slug="en-boy-orani-hesaplayici"
+  title="En-boy oranı hesaplayıcı"
+  description="Görselin genişlik ve yüksekliğinden en-boy oranını bulun; yeni bir genişlik için oranı bozmadan yüksekliği hesaplayın. Ücretsiz."
+  sub="Genişlik ve yüksekliği yazın; oranı bulun, ardından oranı bozmadan yeni ölçüyü hesaplayın."
+  faq={faq}
+>
+  <div class="grid">
+    <div><label for="a-w">Genişlik (px)</label><input id="a-w" type="text" inputmode="numeric" placeholder="1920" /></div>
+    <div><label for="a-h">Yükseklik (px)</label><input id="a-h" type="text" inputmode="numeric" placeholder="1080" /></div>
+  </div>
+  <div class="res" aria-live="polite">
+    <div><b id="a-ratio">—</b><span>en-boy oranı</span></div>
+    <div><b id="a-dec">—</b><span>ondalık oran</span></div>
+    <div><b id="a-name">—</b><span>yaygın ad</span></div>
+  </div>
+
+  <h3>Yeni ölçü</h3>
+  <p class="sub2">Oranı koruyarak yeni boyut bulun. İkisinden birini doldurun.</p>
+  <div class="grid">
+    <div><label for="n-w">Yeni genişlik (px)</label><input id="n-w" type="text" inputmode="numeric" /></div>
+    <div><label for="n-h">Yeni yükseklik (px)</label><input id="n-h" type="text" inputmode="numeric" /></div>
+  </div>
+  <p id="n-out" class="out-line" role="status"></p>
+</ToolLayout>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const num = (v: string) => {
+    const n = Number(v.replace(',', '.'));
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  };
+  const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+  const known: [number, string][] = [[1, '1:1 (kare)'], [4 / 5, '4:5 (dikey)'], [9 / 16, '9:16 (hikâye, kısa video)'], [16 / 9, '16:9 (yatay video)'], [4 / 3, '4:3'], [3 / 4, '3:4'], [3 / 2, '3:2'], [2 / 3, '2:3 (Pinterest pini)'], [1.91, '1,91:1 (bağlantı görseli)']];
+  const fmt = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 });
+
+  const update = () => {
+    const w = num($('a-w').value);
+    const h = num($('a-h').value);
+    if (!w || !h) {
+      ['a-ratio', 'a-dec', 'a-name', 'n-out'].forEach((id) => (document.getElementById(id)!.textContent = id === 'n-out' ? '' : '—'));
+      return;
+    }
+    const iw = Math.round(w);
+    const ih = Math.round(h);
+    const g = gcd(iw, ih);
+    const r = w / h;
+    document.getElementById('a-ratio')!.textContent = `${iw / g}:${ih / g}`;
+    document.getElementById('a-dec')!.textContent = fmt.format(r);
+    const match = known.find(([k]) => Math.abs(k - r) < 0.01);
+    document.getElementById('a-name')!.textContent = match ? match[1] : '—';
+
+    const nw = num($('n-w').value);
+    const nh = num($('n-h').value);
+    const o = document.getElementById('n-out')!;
+    if (nw) o.textContent = `${fmt.format(nw)} px genişlik için yükseklik: ${fmt.format(Math.round(nw / r))} px`;
+    else if (nh) o.textContent = `${fmt.format(nh)} px yükseklik için genişlik: ${fmt.format(Math.round(nh * r))} px`;
+    else o.textContent = '';
+  };
+  ['a-w', 'a-h', 'n-w', 'n-h'].forEach((id) => $(id).addEventListener('input', update));
+</script>
+
+<style is:global>
+  .tool-card .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tool-card .res { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0 8px; }
+  .tool-card .res div { background: #f3fbf6; border-radius: 14px; padding: 12px 14px; display: grid; }
+  .tool-card .res b { font-size: 1.25rem; font-weight: 800; color: #14172b; line-height: 1.2; }
+  .tool-card .res span { font-size: .78rem; color: rgb(42 45 68 / 62%); }
+  .tool-card h3 { font-size: 1.05rem; font-weight: 800; color: #14172b; margin: 26px 0 0; }
+  .tool-card .sub2 { margin: 4px 0 14px; font-size: .88rem; color: rgb(42 45 68 / 68%); }
+  .tool-card .out-line { min-height: 1.4em; margin: 12px 0 0; font-weight: 700; color: #0b7a75; }
+  @media (max-width: 640px) { .tool-card .grid { grid-template-columns: 1fr; } }
+</style>

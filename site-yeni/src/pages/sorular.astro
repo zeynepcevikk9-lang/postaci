@@ -1,0 +1,14 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHead from '~/components/PageHead.astro';
+import FaqList from '~/components/FaqList.astro';
+import Closing from '~/components/Closing.astro';
+
+const metadata = { title: 'Sık sorulan sorular', description: 'Postacı hakkında sık sorulan sorular: kanallar, planlar, müşteri onayı ve ödeme.' };
+---
+
+<Layout metadata={metadata}>
+  <PageHead kicker="Sorular" title="Sık sorulan sorular" sub="Aradığınız cevabı bulamazsanız bize yazın, Türkçe yanıt veriyoruz." />
+  <FaqList />
+  <Closing />
+</Layout>

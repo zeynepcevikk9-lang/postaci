@@ -1,0 +1,97 @@
+---
+import ToolLayout from '~/layouts/ToolLayout.astro';
+
+const faq: [string, string][] = [
+  ['Öne çıkan kapağı nedir?', 'Instagram profilinizde hikâye gruplarının üstünde daire içinde görünen kapak görselidir.'],
+  ['Hangi ölçüde indiriliyor?', '1080 × 1920 piksel PNG. Instagram kapağı ortadan daire olarak gösterir; simge merkezde durur.'],
+  ['Emoji kullanabilir miyim?', 'Evet. Simge alanına bir emoji ya da en fazla iki harf yazabilirsiniz. Emojinin görünümü cihazınızın yazı tipine göre değişir.'],
+  ['Bu aracı kullanmak ücretsiz mi?', 'Evet. Kayıt ya da kredi kartı gerekmez; her şey tarayıcınızda yapılır.'],
+];
+const swatches = ['#14172b', '#0ea5e9', '#16a34a', '#0b7a75', '#e6b422', '#6d28d9', '#e1306c', '#ffffff'];
+---
+
+<ToolLayout
+  slug="instagram-one-cikan-kapak-olusturucu"
+  title="Instagram öne çıkan kapak oluşturucu"
+  description="Renk ve simgeyle Instagram öne çıkan hikâye kapağı hazırlayın; 1080 × 1920 PNG indirin. Ücretsiz."
+  sub="Rengi ve simgeyi seçin, kapağı indirip öne çıkan hikâyenizde kullanın."
+  faq={faq}
+>
+  <div class="cv">
+    <div class="cv-prev"><div class="cv-circle" id="cv-circle"><span id="cv-glyph">★</span></div></div>
+    <div class="cv-ctrl">
+      <label for="cv-text">Simge ya da emoji</label>
+      <input id="cv-text" type="text" value="★" maxlength="4" />
+      <label>Arka plan rengi</label>
+      <div class="sw" id="cv-sw">
+        {swatches.map((c) => <button type="button" class="s" data-c={c} style={`background:${c}`} aria-label={`Renk ${c}`}></button>)}
+        <input id="cv-bg" type="color" value="#14172b" aria-label="Özel renk" />
+      </div>
+      <label for="cv-fg">Simge rengi</label>
+      <input id="cv-fg" type="color" value="#ffffff" />
+      <button type="button" class="btn" id="cv-dl">PNG indir (1080 × 1920)</button>
+    </div>
+  </div>
+</ToolLayout>
+
+<script>
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const text = $<HTMLInputElement>('cv-text');
+  const bg = $<HTMLInputElement>('cv-bg');
+  const fg = $<HTMLInputElement>('cv-fg');
+  const circle = $('cv-circle');
+  const glyph = $('cv-glyph');
+
+  const update = () => {
+    circle.style.background = bg.value;
+    glyph.style.color = fg.value;
+    glyph.textContent = text.value || ' ';
+  };
+  [text, bg, fg].forEach((el) => el.addEventListener('input', update));
+  document.querySelectorAll<HTMLButtonElement>('#cv-sw .s').forEach((b) =>
+    b.addEventListener('click', () => {
+      bg.value = b.dataset.c!;
+      update();
+    })
+  );
+
+  $('cv-dl').addEventListener('click', () => {
+    const c = document.createElement('canvas');
+    c.width = 1080;
+    c.height = 1920;
+    const ctx = c.getContext('2d')!;
+    ctx.fillStyle = bg.value;
+    ctx.fillRect(0, 0, 1080, 1920);
+    ctx.fillStyle = fg.value;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '460px system-ui, "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+    ctx.fillText(text.value, 540, 970);
+    c.toBlob((blob) => {
+      if (!blob) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'one-cikan-kapak.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }, 'image/png');
+  });
+  update();
+</script>
+
+<style is:global>
+  .tool-card .cv { display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: start; }
+  .tool-card .cv-prev { display: grid; place-items: center; }
+  .tool-card .cv-circle { width: 220px; height: 220px; border-radius: 50%; display: grid; place-items: center; border: 1px solid #e5e7eb; }
+  .tool-card .cv-circle span { font-size: 96px; line-height: 1; }
+  .tool-card .cv-ctrl { display: grid; gap: 6px; align-content: start; }
+  .tool-card .cv-ctrl label { margin-top: 8px; }
+  .tool-card .sw { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .tool-card .sw .s { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #e5e7eb; cursor: pointer; padding: 0; }
+  .tool-card .sw input[type='color'] { width: 38px; height: 34px; padding: 2px; border-radius: 10px; }
+  .tool-card .cv-ctrl input[type='color'] { height: 42px; padding: 3px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; cursor: pointer; }
+  .tool-card .cv-ctrl .btn { margin-top: 14px; justify-self: start; }
+  @media (max-width: 700px) { .tool-card .cv { grid-template-columns: 1fr; } }
+</style>

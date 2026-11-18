@@ -1,0 +1,53 @@
+---
+// Özellikler sayfasındaki ek kartlar: yalnızca uygulamada gerçekten bulunan şeyler.
+const extras = [
+  { t: 'Yapay zekâyla gönderi', p: 'Fikrinizi yazın, açıklamayı ve görseli Postacı hazırlasın. Beğenmediğinizi düzenleyin ya da yeniden isteyin.', k: 'ai' },
+  { t: 'Video ve slayt oluşturma', p: 'Görsellerinizden kısa videolar ve slaytlar hazırlayın, Reels ve TikTok için hazır hâle getirin.', k: 'video' },
+  { t: 'Kendi tasarımınızı yükleyin', p: 'Başka bir araçta hazırladığınız görselleri ve videoları yükleyin. Medya kütüphanenizde saklayın, her gönderide yeniden kullanın.', k: 'media' },
+  { t: 'Etkileşimi izleyin', p: 'Paylaştığınız gönderilerin beğeni, yorum ve erişimini kanal kanal görün. Hangi içerik işe yarıyor, bir bakışta anlayın.', k: 'chart' },
+  { t: 'Müşteri notları', p: 'Müşteriniz değişiklik isterse notunu gönderinin üzerinde görürsünüz. Güncelleyip yeniden onaya gönderirsiniz.', k: 'note' },
+  { t: 'Davet bağlantısı', p: 'Müşterinize bir bağlantı gönderin, hesabını kendisi bağlasın. Şifre paylaşılmaz, yetkiyi istediği an geri alabilir.', k: 'link' },
+  { t: 'Onay takibi', p: 'Gönderdiğiniz planların hangisi onaylandı, hangisi bekliyor, kimin notu var. Tek ekranda.', k: 'track' },
+  { t: 'Ana sayfa özeti', p: 'Önümüzdeki 7 gün, onay bekleyenler ve etkileşim, uygulamayı açar açmaz karşınızda.', k: 'home' },
+];
+---
+
+<section class="extra not-prose" id="ek-ozellikler">
+  <div class="wrap">
+    <div class="more-head"><span>Bunların yanında</span></div>
+    <div class="extras">
+      {extras.map((e) => (
+        <article class="ex">
+          <div class="ei" aria-hidden="true">
+            {e.k === 'ai' && (<svg viewBox="0 0 24 24"><path d="M12 4l1.800 4.700L18.500 10.500l-4.700 1.800L12 17l-1.800-4.700L5.500 10.500l4.700-1.800z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M18.500 3.500v3M17 5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>)}
+            {e.k === 'video' && (<svg viewBox="0 0 24 24"><rect x="4" y="6" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 10.500l4-2v7l-4-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>)}
+            {e.k === 'chart' && (<svg viewBox="0 0 24 24"><path d="M5 19V9M12 19V5M19 19v-7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg>)}
+            {e.k === 'note' && (<svg viewBox="0 0 24 24"><path d="M5 6.500A2.500 2.500 0 0 1 7.500 4h9A2.500 2.500 0 0 1 19 6.500v7a2.500 2.500 0 0 1-2.500 2.500H11l-4 3v-3H7.500A2.500 2.500 0 0 1 5 13.500z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>)}
+            {e.k === 'link' && (<svg viewBox="0 0 24 24"><path d="M10 14l4-4M8.500 11.500l-2 2a3 3 0 0 0 4.200 4.200l2-2M15.500 12.500l2-2a3 3 0 0 0-4.200-4.200l-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>)}
+            {e.k === 'track' && (<svg viewBox="0 0 24 24"><path d="M5 12.500l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>)}
+            {e.k === 'media' && (<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.500" fill="currentColor"/><path d="M5 17l5-4 3 2.500 3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>)}
+            {e.k === 'home' && (<svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>)}
+          </div>
+          <h3>{e.t}</h3>
+          <p>{e.p}</p>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style is:global>
+  .extra { background: #fff; padding: 8px 0 88px; }
+  .extra .more-head { margin-top: 12px; }
+  .more-head { display: flex; align-items: center; gap: 14px; margin: 44px 0 18px; font-size: .82rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgb(42 45 68 / 60%); }
+  .more-head::before, .more-head::after { content: ''; flex: 1; height: 1px; background: #e5e7eb; }
+  .extras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .ex { background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 20px; }
+  .ex .ei { width: 42px; height: 42px; border-radius: 12px; background: #f3fbf6; color: #0b7a75; display: grid; place-items: center; }
+  .ex .ei svg { width: 22px; height: 22px; }
+  .ex h3 { font-size: 1.05rem; font-weight: 800; color: #14172b; margin: 14px 0 0; }
+  .ex p { color: rgb(42 45 68 / 72%); font-size: .92rem; margin: 6px 0 0; }
+  @media (max-width: 1020px) { .extras { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .extras { grid-template-columns: 1fr; } }
+</style>

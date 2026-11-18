@@ -1,0 +1,72 @@
+---
+import ToolLayout from '~/layouts/ToolLayout.astro';
+
+const faq: [string, string][] = [
+  ['Hashtag biçimlendirici ne işe yarar?', 'Satır satır ya da virgülle ayrılmış kelimelerinizi hashtag’lere çevirir; boşlukları ve noktalama işaretlerini temizler, tekrar edenleri çıkarır.'],
+  ['Türkçe karakterleri koruyor mu?', 'Evet. ç, ğ, ı, ö, ş, ü harfleri olduğu gibi kalır. İsterseniz küçük harfe çevirir.'],
+  ['Kaç hashtag kullanmalıyım?', 'Tek bir doğru sayı yoktur ve platformlar zamanla öneri değiştirir. Konuyla gerçekten ilgili, az sayıda hashtag çoğu zaman daha iyidir.'],
+  ['Yazdığım kelimeler bir yere gönderiliyor mu?', 'Hayır. İşlem tarayıcınızda yapılır.'],
+  ['Bu aracı kullanmak ücretsiz mi?', 'Evet. Kayıt ya da kredi kartı gerekmez.'],
+];
+---
+
+<ToolLayout
+  slug="hashtag-bicimlendirici"
+  title="Hashtag biçimlendirici"
+  description="Kelime listenizi hashtag’lere çevirin: boşlukları ve noktalamayı temizleyin, tekrarları çıkarın. Türkçe karakterleri korur. Ücretsiz."
+  sub="Kelimelerinizi satır satır ya da virgülle yazın; kopyalamaya hazır hashtag’leri alın."
+  faq={faq}
+>
+  <label for="h-in">Kelimeler ya da ifadeler</label>
+  <textarea id="h-in" rows="6" placeholder={'yaz indirimi\nistanbul kafe\nhafta sonu fırsatı'}></textarea>
+  <div class="opts">
+    <label class="chk"><input type="checkbox" id="h-lower" checked /> Küçük harfe çevir</label>
+    <label class="chk"><input type="checkbox" id="h-uniq" checked /> Tekrarları çıkar</label>
+  </div>
+  <label for="h-out">Sonuç</label>
+  <textarea id="h-out" rows="4" readonly></textarea>
+  <p class="hint" id="h-count" aria-live="polite">0 hashtag</p>
+  <div class="acts"><button type="button" class="btn" id="h-copy" disabled>Kopyala</button></div>
+</ToolLayout>
+
+<script>
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const input = $<HTMLTextAreaElement>('h-in');
+  const out = $<HTMLTextAreaElement>('h-out');
+  const copy = $<HTMLButtonElement>('h-copy');
+
+  const update = () => {
+    const parts = input.value.split(/[\n,;]+/).map((p) => p.trim()).filter(Boolean);
+    let tags = parts.map((p) => {
+      // Her ifadeyi tek hashtag yap: harf ve rakamlar kalır, boşluk ve işaretler atılır; sözcük başları büyür
+      const words = p.replace(/^#+/, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+      const joined = $<HTMLInputElement>('h-lower').checked
+        ? words.join('').toLocaleLowerCase('tr-TR')
+        : words.map((w) => w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1)).join('');
+      return joined ? '#' + joined : '';
+    }).filter(Boolean);
+    if ($<HTMLInputElement>('h-uniq').checked) tags = [...new Set(tags)];
+    out.value = tags.join(' ');
+    $('h-count').textContent = `${tags.length} hashtag`;
+    copy.disabled = tags.length === 0;
+  };
+  [input, $('h-lower'), $('h-uniq')].forEach((el) => el.addEventListener('input', update));
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(out.value);
+      $('h-count').textContent += ' · kopyalandı';
+    } catch {
+      out.select();
+    }
+  });
+  update();
+</script>
+
+<style is:global>
+  .tool-card .opts { display: flex; gap: 20px; flex-wrap: wrap; margin: 12px 0 18px; }
+  .tool-card .chk { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; margin: 0; }
+  .tool-card .chk input { width: 18px; height: 18px; accent-color: #16a34a; }
+  .tool-card .hint { font-size: .84rem; color: rgb(42 45 68 / 62%); margin: 8px 0 0; }
+  .tool-card .acts { margin-top: 12px; }
+  .tool-card .btn:disabled { opacity: .4; cursor: not-allowed; }
+</style>

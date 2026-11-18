@@ -1,0 +1,134 @@
+---
+// Yapay zekâ araç kutusu: konu + (platform) + ton → öneriler. İstek, uygulamanın /public/ai-tools ucuna gider.
+// Platform sayfası belliyse (örn. Instagram hashtag oluşturucu) platform seçici gizlenir.
+import { AI_API_URL } from '~/site-info';
+
+const { tool, label, placeholder, platform = 'genel', max = 400, sequence = false } = Astro.props as {
+  tool: string;
+  label: string;
+  placeholder: string;
+  platform?: string;
+  max?: number;
+  sequence?: boolean;
+};
+const platforms = [['genel', 'Genel'], ['instagram', 'Instagram'], ['facebook', 'Facebook'], ['linkedin', 'LinkedIn'], ['x', 'X'], ['tiktok', 'TikTok'], ['youtube', 'YouTube'], ['pinterest', 'Pinterest'], ['threads', 'Threads']];
+const tones = [['samimi', 'Samimi'], ['profesyonel', 'Profesyonel'], ['esprili', 'Esprili'], ['ikna-edici', 'İkna edici'], ['sade', 'Sade']];
+const fixed = platform !== 'genel';
+---
+
+<div class="ai" data-api={AI_API_URL} data-tool={tool} data-fixed={fixed ? platform : ''} data-sequence={sequence ? '1' : ''}>
+  <label for="ai-topic">{label}</label>
+  <textarea id="ai-topic" rows={max > 400 ? 6 : 4} maxlength={max} placeholder={placeholder}></textarea>
+  <p class="ai-count"><span id="ai-n">0</span> / {max}</p>
+
+  <div class={`ai-row${fixed ? ' one' : ''}`}>
+    {!fixed && (
+      <div>
+        <label for="ai-platform">Platform</label>
+        <select id="ai-platform">{platforms.map(([v, t]) => <option value={v}>{t}</option>)}</select>
+      </div>
+    )}
+    <div>
+      <label for="ai-tone">Ton</label>
+      <select id="ai-tone">{tones.map(([v, t]) => <option value={v}>{t}</option>)}</select>
+    </div>
+  </div>
+
+  <button type="button" class="btn" id="ai-go">Öneri üret</button>
+  <p class="ai-note">Yazdığınız metin, öneri üretmek için bir yapay zekâ sağlayıcısına gönderilir. Kişisel ya da gizli bilgi yazmayın. Öneriler kontrolsüz yayımlanmamalı; her zaman gözden geçirin.</p>
+  <p id="ai-msg" class="ai-msg" role="status" aria-live="polite"></p>
+  <ol id="ai-out" class="ai-out"></ol>
+  <button type="button" class="btn alt" id="ai-copy-all" hidden>Hepsini kopyala</button>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.ai');
+  if (root) {
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const topic = $<HTMLTextAreaElement>('ai-topic');
+    const go = $<HTMLButtonElement>('ai-go');
+    const msg = $('ai-msg');
+    const out = $<HTMLOListElement>('ai-out');
+    const copyAll = $<HTMLButtonElement>('ai-copy-all');
+    // Yalnızca yerel geliştirmede: arka uç dağıtılmadan denemek için yerel test sunucusuna gider.
+    // Canlı sitede ana makine adı localhost olmadığı için bu satırın etkisi yoktur.
+    const api = location.hostname === 'localhost' ? 'http://127.0.0.1:4600' : root.dataset.api;
+    const fixed = root.dataset.fixed || '';
+    const sequence = !!root.dataset.sequence;
+    let last: string[] = [];
+    topic.addEventListener('input', () => ($('ai-n').textContent = String(topic.value.length)));
+
+    const say = (text: string) => (msg.textContent = text);
+
+    const copy = async (text: string, button: HTMLButtonElement, label: string) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'Kopyalandı';
+      } catch {
+        button.textContent = 'Kopyalanamadı';
+      }
+      setTimeout(() => (button.textContent = label), 1500);
+    };
+
+    copyAll.addEventListener('click', () => copy(last.join(sequence ? '\n' : '\n\n'), copyAll, 'Hepsini kopyala'));
+
+    go.addEventListener('click', async () => {
+      say('');
+      out.innerHTML = '';
+      copyAll.hidden = true;
+      if (topic.value.trim().length < 3) return say('Lütfen birkaç kelimeyle yazın.');
+      go.disabled = true;
+      go.textContent = 'Öneriler hazırlanıyor…';
+      try {
+        const platform = fixed || $<HTMLSelectElement>('ai-platform').value;
+        const res = await fetch(`${api}/public/ai-tools/${root.dataset.tool}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ topic: topic.value.trim(), platform, tone: $<HTMLSelectElement>('ai-tone').value }),
+        });
+        if (res.status === 429) return say('Bugünkü ücretsiz kullanım hakkınız doldu. Yarın tekrar deneyin ya da ücretsiz hesap açarak devam edin.');
+        if (res.status === 503) return say('Bu araç şu an kullanılamıyor. Biraz sonra tekrar deneyin.');
+        if (!res.ok) return say('Öneri üretilemedi. Metni kısaltıp tekrar deneyin.');
+        const data = await res.json();
+        const results: string[] = Array.isArray(data?.results) ? data.results : [];
+        if (!results.length) return say('Öneri üretilemedi. Tekrar deneyin.');
+        last = results;
+        results.forEach((text) => {
+          const li = document.createElement('li');
+          const p = document.createElement('p');
+          p.textContent = text; // metin olarak eklenir, HTML olarak değil
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'copy';
+          b.textContent = 'Kopyala';
+          b.addEventListener('click', () => copy(text, b, 'Kopyala'));
+          li.append(p, b);
+          out.appendChild(li);
+        });
+        copyAll.hidden = results.length < 2;
+      } catch {
+        say('Bağlantı kurulamadı. İnternetinizi kontrol edip tekrar deneyin.');
+      } finally {
+        go.disabled = false;
+        go.textContent = 'Öneri üret';
+      }
+    });
+  }
+</script>
+
+<style is:global>
+  .ai .ai-count { text-align: right; font-size: .78rem; color: rgb(42 45 68 / 55%); margin: 4px 0 0; }
+  .ai .ai-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 6px 0 18px; }
+  .ai .ai-row.one { grid-template-columns: 1fr; max-width: 320px; }
+  .ai .ai-row label { margin-top: 0; }
+  .ai .ai-note { font-size: .78rem; color: rgb(42 45 68 / 60%); margin: 12px 0 0; }
+  .ai .ai-msg { min-height: 1.2em; font-size: .86rem; color: #b91c1c; margin: 10px 0 0; }
+  .ai .ai-out { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+  .ai .ai-out li { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; background: #f3fbf6; border: 1px solid #d6f0df; border-radius: 14px; padding: 14px 16px; }
+  .ai .ai-out p { margin: 0; line-height: 1.55; white-space: pre-line; word-break: break-word; }
+  .ai .copy { flex: none; font: inherit; font-size: .78rem; font-weight: 700; color: #0b7a75; background: #fff; border: 1px solid #d6f0df; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  .ai #ai-copy-all { margin-top: 12px; }
+  .ai #ai-copy-all[hidden] { display: none; }
+  .ai .btn:disabled { opacity: .6; cursor: wait; }
+  @media (max-width: 640px) { .ai .ai-row { grid-template-columns: 1fr; } }
+</style>

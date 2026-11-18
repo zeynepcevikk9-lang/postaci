@@ -1,0 +1,109 @@
+---
+import ToolLayout from '~/layouts/ToolLayout.astro';
+
+const faq: [string, string][] = [
+  ['Çekiliş aracı nasıl çalışıyor?', 'Katılımcı listesini her satıra bir isim gelecek şekilde yapıştırırsınız; araç, tarayıcınızın güvenli rastgele sayı üretecini kullanarak belirttiğiniz sayıda kazanan ve yedek seçer.'],
+  ['Yorumları nasıl alırım?', 'Bu araç Instagram hesabınıza bağlanmaz. Katılımcıların kullanıcı adlarını gönderideki yorumlardan kendiniz kopyalayıp listeye yapıştırırsınız.'],
+  ['Aynı kişi birden fazla yazdıysa?', '“Tekrarları çıkar” seçeneği açıkken aynı isim bir kez sayılır. Büyük/küçük harf farkı yok sayılır.'],
+  ['Çekiliş adil mi?', 'Evet. Her katılımcının seçilme olasılığı eşittir. Sonuç sunucuya gönderilmez; her çekilişte yeni bir sonuç çıkar.'],
+  ['Çekilişle ilgili yasal bir uyarı var mı?', 'Çekiliş ve şans oyunlarına ilişkin kurallar ödülün niteliğine ve kampanyanın biçimine göre değişebilir. Düzenlemeden önce ilgili mevzuatı ve Instagram’ın promosyon kurallarını kontrol edin.'],
+];
+---
+
+<ToolLayout
+  slug="instagram-cekilis-araci"
+  title="Instagram çekiliş aracı"
+  description="Katılımcı listesinden rastgele ve adil biçimde kazanan ve yedek seçin. Tekrarları çıkarır. Ücretsiz, liste cihazınızdan çıkmaz."
+  sub="Katılımcıları her satıra bir isim yazın; kazananları ve yedekleri seçin."
+  faq={faq}
+>
+  <label for="r-in">Katılımcılar (her satıra bir kişi)</label>
+  <textarea id="r-in" rows="8" placeholder={'@ayse\n@mehmet\n@zeynep'}></textarea>
+  <div class="grid">
+    <div><label for="r-win">Kazanan sayısı</label><input id="r-win" type="text" inputmode="numeric" value="1" /></div>
+    <div><label for="r-sub">Yedek sayısı</label><input id="r-sub" type="text" inputmode="numeric" value="1" /></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="r-uniq" checked /> Tekrarları çıkar</label>
+  <p class="hint" id="r-count" aria-live="polite">0 katılımcı</p>
+  <p class="msg" id="r-msg" role="status"></p>
+  <div class="acts"><button type="button" class="btn" id="r-go">Çekilişi yap</button></div>
+  <div id="r-res" hidden>
+    <h3>Kazananlar</h3><ol id="r-win-list"></ol>
+    <h3 id="r-sub-h">Yedekler</h3><ol id="r-sub-list"></ol>
+  </div>
+</ToolLayout>
+
+<script>
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const input = $<HTMLTextAreaElement>('r-in');
+  const nf = new Intl.NumberFormat('tr-TR');
+
+  const people = () => {
+    const raw = input.value.split(/\n+/).map((s) => s.trim()).filter(Boolean);
+    if (!$<HTMLInputElement>('r-uniq').checked) return raw;
+    const seen = new Set<string>();
+    return raw.filter((p) => {
+      const k = p.toLocaleLowerCase('tr-TR');
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+  };
+  const count = () => ($('r-count').textContent = `${nf.format(people().length)} katılımcı`);
+  [input, $('r-uniq')].forEach((el) => el.addEventListener('input', count));
+
+  // Güvenli rastgele sayı: crypto, sapmayı önlemek için reddetmeli örnekleme
+  const rand = (n: number) => {
+    const max = Math.floor(0x100000000 / n) * n;
+    const buf = new Uint32Array(1);
+    do crypto.getRandomValues(buf);
+    while (buf[0] >= max);
+    return buf[0] % n;
+  };
+
+  $('r-go').addEventListener('click', () => {
+    const list = people();
+    const wins = Math.max(0, Math.floor(Number($<HTMLInputElement>('r-win').value) || 0));
+    const subs = Math.max(0, Math.floor(Number($<HTMLInputElement>('r-sub').value) || 0));
+    const msg = $('r-msg');
+    msg.textContent = '';
+    if (!list.length) return void (msg.textContent = 'Önce katılımcı listesini yazın.');
+    if (wins < 1) return void (msg.textContent = 'Kazanan sayısı en az 1 olmalı.');
+    if (wins + subs > list.length) return void (msg.textContent = `Kazanan ve yedek toplamı (${wins + subs}) katılımcı sayısından (${list.length}) fazla olamaz.`);
+    const pool = [...list];
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = rand(i + 1);
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    const fill = (id: string, items: string[]) => {
+      const ol = $(id);
+      ol.innerHTML = '';
+      items.forEach((t) => {
+        const li = document.createElement('li');
+        li.textContent = t;
+        ol.appendChild(li);
+      });
+    };
+    fill('r-win-list', pool.slice(0, wins));
+    fill('r-sub-list', pool.slice(wins, wins + subs));
+    $('r-sub-h').hidden = subs === 0;
+    $('r-sub-list').hidden = subs === 0;
+    $('r-res').hidden = false;
+  });
+  count();
+</script>
+
+<style is:global>
+  .tool-card .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .tool-card .chk { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; margin-top: 14px; }
+  .tool-card .chk input { width: 18px; height: 18px; accent-color: #16a34a; }
+  .tool-card .hint { font-size: .84rem; color: rgb(42 45 68 / 62%); margin: 8px 0 0; }
+  .tool-card .msg { min-height: 1.2em; font-size: .84rem; color: #b91c1c; margin: 4px 0 0; }
+  .tool-card .acts { margin-top: 10px; }
+  .tool-card #r-res[hidden] { display: none; }
+  .tool-card #r-res { margin-top: 22px; padding-top: 18px; border-top: 1px solid #eef0f2; }
+  .tool-card #r-res h3 { font-size: 1rem; font-weight: 800; color: #14172b; margin: 14px 0 6px; }
+  .tool-card #r-res ol { margin: 0; padding-left: 22px; list-style: decimal; display: grid; gap: 4px; font-weight: 600; }
+  .tool-card #r-res li { word-break: break-word; }
+  @media (max-width: 640px) { .tool-card .grid { grid-template-columns: 1fr; } }
+</style>

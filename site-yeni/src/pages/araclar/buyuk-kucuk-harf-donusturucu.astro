@@ -1,0 +1,62 @@
+---
+import ToolLayout from '~/layouts/ToolLayout.astro';
+
+const faq: [string, string][] = [
+  ['Neden “Türkçe” büyük/küçük harf dönüştürücü?', 'Birçok araç “i” harfini “I”, “I” harfini “i” yapar. Türkçede doğrusu “i” → “İ”, “ı” → “I” biçimindedir. Bu araç Türkçe kurallarına göre dönüştürür.'],
+  ['Hangi biçimleri destekliyor?', 'BÜYÜK HARF, küçük harf, Her Kelimenin İlk Harfi Büyük ve Cümle biçimi (yalnızca cümle başları büyük).'],
+  ['Yazdığım metin bir yere gönderiliyor mu?', 'Hayır. İşlem tarayıcınızda yapılır.'],
+  ['Bu aracı kullanmak ücretsiz mi?', 'Evet. Kayıt ya da kredi kartı gerekmez.'],
+];
+---
+
+<ToolLayout
+  slug="buyuk-kucuk-harf-donusturucu"
+  title="Türkçe büyük/küçük harf dönüştürücü"
+  description="İ, ı, Ş, Ğ gibi Türkçe harfleri bozmadan metni büyük harf, küçük harf, başlık ya da cümle biçimine çevirin. Ücretsiz."
+  sub="Metni yazın ya da yapıştırın, biçimi seçin; Türkçe harfler doğru dönüşür."
+  faq={faq}
+>
+  <label for="t-in">Metin</label>
+  <textarea id="t-in" rows="6" placeholder="Metninizi buraya yazın…"></textarea>
+  <div class="btns">
+    <button type="button" class="btn alt" data-mode="upper">BÜYÜK HARF</button>
+    <button type="button" class="btn alt" data-mode="lower">küçük harf</button>
+    <button type="button" class="btn alt" data-mode="title">Her Kelimenin İlk Harfi</button>
+    <button type="button" class="btn alt" data-mode="sentence">Cümle biçimi</button>
+  </div>
+  <div class="acts"><button type="button" class="btn" id="t-copy">Metni kopyala</button></div>
+  <p class="hint" id="t-msg" role="status"></p>
+</ToolLayout>
+
+<script>
+  const area = document.getElementById('t-in') as HTMLTextAreaElement;
+  const msg = document.getElementById('t-msg')!;
+  const L = 'tr-TR';
+  const modes: Record<string, (s: string) => string> = {
+    upper: (s) => s.toLocaleUpperCase(L),
+    lower: (s) => s.toLocaleLowerCase(L),
+    title: (s) => s.toLocaleLowerCase(L).replace(/(^|[^\p{L}\p{N}])(\p{L})/gu, (_m, a, b) => a + b.toLocaleUpperCase(L)),
+    sentence: (s) => s.toLocaleLowerCase(L).replace(/(^\s*|[.!?…]\s+|\n\s*)(\p{L})/gu, (_m, a, b) => a + b.toLocaleUpperCase(L)),
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) =>
+    b.addEventListener('click', () => {
+      area.value = modes[b.dataset.mode!](area.value);
+      msg.textContent = '';
+    })
+  );
+  document.getElementById('t-copy')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(area.value);
+      msg.textContent = 'Metin kopyalandı.';
+    } catch {
+      area.select();
+      msg.textContent = 'Metin seçildi; Ctrl+C ile kopyalayabilirsiniz.';
+    }
+  });
+</script>
+
+<style is:global>
+  .tool-card .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .tool-card .acts { margin-top: 14px; }
+  .tool-card .hint { font-size: .84rem; color: rgb(42 45 68 / 62%); margin: 8px 0 0; min-height: 1.2em; }
+</style>

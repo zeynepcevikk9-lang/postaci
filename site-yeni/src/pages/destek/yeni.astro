@@ -1,0 +1,151 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHead from '~/components/PageHead.astro';
+import { SUPPORT_CATEGORIES } from '~/help';
+
+const metadata = {
+  title: 'Destek talebi oluştur',
+  description: 'Postacı ekibine destek talebi gönderin. Hesap gerekmez; yanıtları özel bağlantınızdan takip edersiniz.',
+};
+---
+
+<Layout metadata={metadata}>
+  <PageHead kicker="Destek" title="Destek talebi oluştur" sub="Hesap gerekmez. Talebinizi gönderin, yanıtları size verilecek özel bağlantıdan takip edin." />
+
+  <section class="sf not-prose">
+    <div class="wrap sf-in">
+      <form id="sf-form" novalidate>
+        <div class="row2">
+          <div><label for="f-name">Adınız</label><input id="f-name" type="text" maxlength="80" autocomplete="name" /></div>
+          <div><label for="f-email">E-posta adresiniz</label><input id="f-email" type="email" maxlength="200" autocomplete="email" /></div>
+        </div>
+        <label for="f-cat">Kategori</label>
+        <select id="f-cat">{SUPPORT_CATEGORIES.map((c) => <option>{c}</option>)}</select>
+        <label for="f-subject">Konu</label>
+        <input id="f-subject" type="text" maxlength="120" placeholder="Kısaca sorununuz nedir?" />
+        <label for="f-message">Mesajınız</label>
+        <textarea id="f-message" rows="7" maxlength="4000" placeholder="Ne yapmaya çalışıyordunuz, ne oldu? Ekranda gördüğünüz mesajı yazabilirsiniz."></textarea>
+
+        <label class="chk"><input type="checkbox" id="f-public" /> Talebimin, adım kısaltılarak (örn. “Ayşe Y.”) sitedeki herkese açık destek listesinde yayımlanmasına izin veriyorum. Yayımlamadan önce metin gözden geçirilir; e-posta ve telefon numaraları gizlenir.</label>
+
+        <!-- Bot tuzağı: gerçek kullanıcı bu alanı görmez -->
+        <div class="hp" aria-hidden="true"><label for="f-web">Web sitesi</label><input id="f-web" type="text" tabindex="-1" autocomplete="off" /></div>
+
+        <p id="f-msg" class="msg" role="status" aria-live="polite"></p>
+        <button class="send" type="submit" id="f-send">Talebi gönder</button>
+        <p class="hint">Talebiniz yalnızca destek ekibimizce görülür; herkese açık listede yalnızca yukarıdaki izni verirseniz ve biz onaylarsak yer alır. Kişisel ya da gizli bilgi (şifre, kart numarası) yazmayın.</p>
+      </form>
+
+      <div id="sf-done" class="done" hidden>
+        <h2>Talebiniz alındı</h2>
+        <p>Aşağıdaki özel bağlantıyı <b>saklayın</b>: yanıtları görmek ve yazmak için tek yolunuz bu bağlantıdır. E-posta ayarlıysa size de gönderilir.</p>
+        <div class="linkbox"><input id="d-link" type="text" readonly /><button type="button" id="d-copy">Kopyala</button></div>
+        <p><a class="go" id="d-open" href="/destek/talep">Talebimi aç</a></p>
+      </div>
+
+      <aside>
+        <h2>Önce bunlara göz atın</h2>
+        <ul>
+          <li><a href="/destek">Sık sorulan sorular ve rehberler</a></li>
+          <li><a href="/destek/talepler">Herkese açık destek talepleri</a></li>
+          <li><a href="/entegrasyonlar">Entegrasyonlar</a></li>
+        </ul>
+        <p class="hint">Türkçe yanıt veriyoruz. Yanıt süresi için söz veremiyoruz; en kısa sürede dönmeye çalışırız.</p>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { call, errorText } from '~/support-client';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>('sf-form');
+  const msg = $('f-msg');
+  const send = $<HTMLButtonElement>('f-send');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = $<HTMLInputElement>('f-name').value.trim();
+    const email = $<HTMLInputElement>('f-email').value.trim();
+    const subject = $<HTMLInputElement>('f-subject').value.trim();
+    const message = $<HTMLTextAreaElement>('f-message').value.trim();
+    msg.textContent = '';
+    if (name.length < 2) return void (msg.textContent = 'Lütfen adınızı yazın.');
+    if (!/^\S+@\S+\.\S+$/.test(email)) return void (msg.textContent = 'Lütfen geçerli bir e-posta adresi yazın.');
+    if (subject.length < 5) return void (msg.textContent = 'Konu en az 5 karakter olmalı.');
+    if (message.length < 10) return void (msg.textContent = 'Mesaj en az 10 karakter olmalı.');
+
+    send.disabled = true;
+    send.textContent = 'Gönderiliyor…';
+    const res = await call('/tickets', 'POST', {
+      name,
+      email,
+      category: $<HTMLSelectElement>('f-cat').value,
+      subject,
+      message,
+      publicConsent: $<HTMLInputElement>('f-public').checked,
+      website: $<HTMLInputElement>('f-web').value,
+    });
+    send.disabled = false;
+    send.textContent = 'Talebi gönder';
+    if (!res.ok || !res.data?.id) {
+      msg.textContent = errorText(res.status, 'Talep gönderilemedi. Alanları kontrol edip tekrar deneyin.');
+      return;
+    }
+    const link = `${location.origin}/destek/talep?id=${res.data.id}&t=${res.data.token}`;
+    try {
+      const saved = JSON.parse(localStorage.getItem('postaci-talepler') || '[]');
+      saved.unshift({ id: res.data.id, t: res.data.token, subject, at: Date.now() });
+      localStorage.setItem('postaci-talepler', JSON.stringify(saved.slice(0, 20)));
+    } catch {
+      // tarayıcı depolamayı kapattıysa bağlantı ekranda yine görünür
+    }
+    form.hidden = true;
+    $('sf-done').hidden = false;
+    $<HTMLInputElement>('d-link').value = link;
+    $<HTMLAnchorElement>('d-open').href = link;
+  });
+
+  $('d-copy').addEventListener('click', async () => {
+    const b = $('d-copy');
+    try {
+      await navigator.clipboard.writeText($<HTMLInputElement>('d-link').value);
+      b.textContent = 'Kopyalandı';
+    } catch {
+      $<HTMLInputElement>('d-link').select();
+      b.textContent = 'Seçildi';
+    }
+    setTimeout(() => (b.textContent = 'Kopyala'), 1500);
+  });
+</script>
+
+<style is:global>
+  .sf { background: #fff; padding: 8px 0 88px; }
+  .sf .sf-in { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; align-items: start; }
+  .sf form, .sf .done { background: #fff; border: 1px solid #e5e7eb; border-radius: 22px; padding: 28px; display: grid; gap: 6px; box-shadow: 0 30px 60px -44px rgb(20 23 43 / 35%); }
+  .sf form[hidden], .sf .done[hidden] { display: none; }
+  .sf label { font-size: .85rem; font-weight: 700; color: #14172b; margin-top: 8px; }
+  .sf .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .sf .row2 label { display: block; margin: 0 0 6px; }
+  .sf input[type='text'], .sf input[type='email'], .sf select, .sf textarea { width: 100%; font: inherit; font-size: .92rem; color: #14172b; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 10px 12px; outline: none; }
+  .sf input:focus, .sf select:focus, .sf textarea:focus { border-color: #16a34a; box-shadow: 0 0 0 3px rgb(22 163 74 / 14%); }
+  .sf .chk { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; font-size: .82rem; line-height: 1.5; color: rgb(42 45 68 / 80%); margin-top: 14px; }
+  .sf .chk input { margin-top: 3px; width: 17px; height: 17px; accent-color: #16a34a; flex: none; }
+  .sf .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .sf .msg { min-height: 1.2em; color: #b91c1c; font-size: .86rem; margin: 6px 0 0; }
+  .sf .send { justify-self: start; font: inherit; font-weight: 700; font-size: .92rem; color: #fff; background: #14172b; border: 0; border-radius: 999px; padding: 11px 26px; cursor: pointer; }
+  .sf .send:disabled { opacity: .6; cursor: wait; }
+  .sf .hint { font-size: .8rem; color: rgb(42 45 68 / 62%); margin: 8px 0 0; }
+  .sf .done h2 { font-size: 1.3rem; font-weight: 800; color: #14172b; margin: 0; }
+  .sf .done p { margin: 6px 0 0; color: rgb(42 45 68 / 80%); }
+  .sf .linkbox { display: flex; gap: 8px; margin-top: 10px; }
+  .sf .linkbox input { flex: 1; min-width: 0; }
+  .sf .linkbox button { font: inherit; font-weight: 700; font-size: .85rem; background: #f3fbf6; color: #0b7a75; border: 1px solid #d6f0df; border-radius: 12px; padding: 0 16px; cursor: pointer; }
+  .sf .go { display: inline-flex; background: #14172b; color: #fff; font-weight: 700; padding: 10px 22px; border-radius: 999px; margin-top: 6px; }
+  .sf aside { background: #f3fbf6; border: 1px solid #d6f0df; border-radius: 22px; padding: 24px; }
+  .sf aside h2 { font-size: 1.05rem; font-weight: 800; color: #14172b; margin: 0 0 10px; }
+  .sf aside ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .sf aside a { color: #0b7a75; font-weight: 600; text-decoration: underline; }
+  @media (max-width: 860px) { .sf .sf-in { grid-template-columns: 1fr; } .sf .row2 { grid-template-columns: 1fr; } }
+</style>

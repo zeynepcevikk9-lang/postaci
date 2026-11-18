@@ -1,0 +1,106 @@
+---
+import ToolLayout from '~/layouts/ToolLayout.astro';
+
+// Sınırlar, Buffer ve Publer gibi araçların yardım sayfalarında birbiriyle tutarlı olan değerlerdir.
+// TikTok ve Pinterest için kaynaklar çeliştiği için listeye konmadı. Platformlar değiştirebilir.
+const limits: { name: string; max: number; note?: string }[] = [
+  { name: 'X (ücretsiz hesap)', max: 280 },
+  { name: 'Bluesky', max: 300 },
+  { name: 'Threads', max: 500 },
+  { name: 'Instagram açıklaması', max: 2200 },
+  { name: 'LinkedIn gönderisi', max: 3000 },
+  { name: 'YouTube açıklaması', max: 5000 },
+  { name: 'YouTube başlığı', max: 100 },
+];
+
+const faq: [string, string][] = [
+  ['Karakter sayacı ne işe yarar?', 'Yazdığınız metnin hangi kanalda sınırı aştığını gönderi yayımlanmadan önce gösterir. Böylece metin yarım kalmaz, kesilmez.'],
+  ['Bu aracı kullanmak ücretsiz mi?', 'Evet. Kayıt ya da kredi kartı gerekmez.'],
+  ['Yazdığım metin bir yere gönderiliyor mu?', 'Hayır. Sayım tarayıcınızda yapılır; yazdığınız metin sunucuya gönderilmez ve saklanmaz.'],
+  ['Emojiler kaç karakter sayılıyor?', 'Bu araç her emojiyi tek karakter sayar. Bazı platformlar emojiyi ya da bağlantıyı farklı sayabilir (örneğin X, bağlantıları sabit uzunlukta sayar); sınıra çok yakınsanız platformun kendi sayacına da bakın.'],
+  ['Sınırlar güncel mi?', 'Platformlar sınırlarını değiştirebilir. Burada yazılanlar yardım sayfalarında ortak görünen değerlerdir; kesin bilgi için platformun kendi sayfasına bakın.'],
+];
+---
+
+<ToolLayout
+  slug="karakter-sayaci"
+  title="Sosyal medya karakter sayacı"
+  description="Metninizin X, Bluesky, Threads, Instagram, LinkedIn ve YouTube sınırlarına göre durumunu anında görün. Ücretsiz, kayıt gerektirmez."
+  sub="Metninizi yazın ya da yapıştırın; hangi kanalda sığdığını, hangisinde taştığını hemen görün."
+  faq={faq}
+>
+  <label for="metin">Metniniz</label>
+  <textarea id="metin" rows="7" placeholder="Gönderi metninizi buraya yazın ya da yapıştırın…"></textarea>
+
+  <div class="stats" aria-live="polite">
+    <div><b id="n-char">0</b><span>karakter</span></div>
+    <div><b id="n-word">0</b><span>kelime</span></div>
+    <div><b id="n-line">0</b><span>satır</span></div>
+  </div>
+
+  <ul class="limits">
+    {limits.map((l) => (
+      <li data-max={l.max}>
+        <div class="row"><span>{l.name}</span><em class="left"></em></div>
+        <div class="meter"><i></i></div>
+      </li>
+    ))}
+  </ul>
+
+  <div class="acts"><button type="button" class="btn alt" id="temizle">Metni temizle</button></div>
+</ToolLayout>
+
+<script>
+  const area = document.getElementById('metin') as HTMLTextAreaElement;
+  const seg = typeof Intl !== 'undefined' && 'Segmenter' in Intl ? new (Intl as any).Segmenter('tr', { granularity: 'grapheme' }) : null;
+  const nf = new Intl.NumberFormat('tr-TR');
+
+  const count = (text: string) => (seg ? [...seg.segment(text)].length : Array.from(text).length);
+
+  const update = () => {
+    const text = area.value;
+    const chars = count(text);
+    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    const lines = text ? text.split('\n').length : 0;
+    (document.getElementById('n-char') as HTMLElement).textContent = nf.format(chars);
+    (document.getElementById('n-word') as HTMLElement).textContent = nf.format(words);
+    (document.getElementById('n-line') as HTMLElement).textContent = nf.format(lines);
+
+    document.querySelectorAll<HTMLElement>('.limits li').forEach((li) => {
+      const max = Number(li.dataset.max);
+      const left = max - chars;
+      const over = left < 0;
+      const bar = li.querySelector('.meter i') as HTMLElement;
+      const label = li.querySelector('.left') as HTMLElement;
+      bar.style.width = Math.min(100, (chars / max) * 100) + '%';
+      li.classList.toggle('over', over);
+      li.classList.toggle('near', !over && left <= max * 0.1 && chars > 0);
+      label.textContent = over ? nf.format(-left) + ' karakter fazla' : nf.format(left) + ' karakter kaldı';
+    });
+  };
+
+  area.addEventListener('input', update);
+  document.getElementById('temizle')?.addEventListener('click', () => {
+    area.value = '';
+    update();
+    area.focus();
+  });
+  update();
+</script>
+
+<style is:global>
+  .tool-card textarea { resize: vertical; min-height: 150px; line-height: 1.55; }
+  .tool-card .stats { display: flex; gap: 12px; margin: 16px 0 6px; flex-wrap: wrap; }
+  .tool-card .stats div { flex: 1; min-width: 90px; background: #f3fbf6; border-radius: 14px; padding: 12px 14px; display: grid; }
+  .tool-card .stats b { font-size: 1.4rem; font-weight: 800; color: #14172b; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .tool-card .stats span { font-size: .78rem; color: rgb(42 45 68 / 62%); }
+  .tool-card .limits { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; }
+  .tool-card .limits .row { display: flex; justify-content: space-between; gap: 12px; font-size: .88rem; color: #14172b; font-weight: 600; }
+  .tool-card .limits em { font-style: normal; font-weight: 500; color: rgb(42 45 68 / 62%); font-variant-numeric: tabular-nums; }
+  .tool-card .meter { height: 8px; background: #eef0f2; border-radius: 999px; margin-top: 6px; overflow: hidden; }
+  .tool-card .meter i { display: block; height: 100%; width: 0; background: #16a34a; border-radius: 999px; transition: width .15s; }
+  .tool-card .limits li.near .meter i { background: #e6b422; }
+  .tool-card .limits li.over .meter i { background: #ef4444; }
+  .tool-card .limits li.over em { color: #b91c1c; font-weight: 700; }
+  .tool-card .acts { margin-top: 18px; }
+</style>

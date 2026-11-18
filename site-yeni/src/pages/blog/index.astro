@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '~/layouts/PageLayout.astro';
+import PageHead from '~/components/PageHead.astro';
+import Closing from '~/components/Closing.astro';
+
+const metadata = {
+  title: 'Blog',
+  description: 'Sosyal medya planlama, müşteri onayı, raporlama ve ajans işleri üzerine pratik yazılar.',
+};
+
+const posts = (await getCollection('post', (p) => !p.data.draft)).sort(
+  (a, b) => (b.data.publishDate?.getTime() ?? 0) - (a.data.publishDate?.getTime() ?? 0)
+);
+const fmt = (d?: Date) => d?.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) ?? '';
+---
+
+<Layout metadata={metadata}>
+  <PageHead kicker="Blog" title="Sosyal medya yönetimi üzerine yazılar" sub="Planlama, müşteri onayı ve raporlama konusunda uygulamaya dönük kısa rehberler." />
+  <section class="bl not-prose">
+    <div class="wrap">
+      {posts.length === 0 && <p class="empty">Yazılar çok yakında burada.</p>}
+      <div class="bl-grid">
+        {posts.map((p) => (
+          <a class="bl-card" href={`/blog/${p.id}`}>
+            {p.data.category && <span class="cat">{p.data.category}</span>}
+            <b>{p.data.title}</b>
+            {p.data.excerpt && <span class="ex">{p.data.excerpt}</span>}
+            <em>{fmt(p.data.publishDate)} · Devamını oku →</em>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Closing />
+</Layout>
+
+<style is:global>
+  .bl { background: #fff; padding: 8px 0 72px; }
+  .bl .empty { text-align: center; color: rgb(42 45 68 / 68%); }
+  .bl .bl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .bl .bl-card { display: grid; gap: 10px; align-content: start; background: #fff; border: 1px solid #e5e7eb; border-radius: 20px; padding: 24px; transition: border-color .15s, transform .15s; }
+  .bl .bl-card:hover { border-color: #14172b; transform: translateY(-2px); }
+  .bl .cat { justify-self: start; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #16a34a; background: #eaf7ee; border-radius: 999px; padding: 3px 10px; }
+  .bl b { font-size: 1.1rem; line-height: 1.3; color: #14172b; }
+  .bl .ex { font-size: .92rem; color: rgb(42 45 68 / 72%); }
+  .bl em { font-style: normal; font-size: .82rem; font-weight: 700; color: #0b7a75; margin-top: 4px; }
+</style>

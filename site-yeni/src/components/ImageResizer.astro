@@ -1,0 +1,129 @@
+---
+// Görsel boyutlandırıcı: yüklenen görseli seçilen ölçüye getirir. Her şey tarayıcıda (canvas) yapılır.
+const { presets, platform } = Astro.props as { presets: { label: string; w: number; h: number }[]; platform: string };
+---
+
+<div class="rs" data-presets={JSON.stringify(presets)} data-platform={platform}>
+  <label for="rs-file">Görsel</label>
+  <input id="rs-file" type="file" accept="image/png,image/jpeg,image/webp" />
+  <p class="rs-hint">PNG, JPG veya WebP. Görsel cihazınızdan çıkmaz.</p>
+
+  <div class="rs-row">
+    <div>
+      <label for="rs-size">Ölçü</label>
+      <select id="rs-size">
+        {presets.map((p, i) => <option value={i}>{p.label} — {p.w} × {p.h} px</option>)}
+      </select>
+    </div>
+    <div>
+      <label for="rs-fit">Yerleşim</label>
+      <select id="rs-fit">
+        <option value="cover">Alanı doldur (kenarları kırp)</option>
+        <option value="contain">Tamamını sığdır (boşluk bırak)</option>
+      </select>
+    </div>
+    <div>
+      <label for="rs-bg">Boşluk rengi</label>
+      <input id="rs-bg" type="color" value="#ffffff" />
+    </div>
+    <div>
+      <label for="rs-fmt">Biçim</label>
+      <select id="rs-fmt">
+        <option value="image/png">PNG</option>
+        <option value="image/jpeg">JPG</option>
+      </select>
+    </div>
+  </div>
+
+  <p id="rs-msg" class="rs-msg" role="status"></p>
+  <div class="rs-out" hidden>
+    <canvas id="rs-canvas"></canvas>
+    <div class="rs-meta"><span id="rs-info"></span></div>
+    <button type="button" class="btn" id="rs-dl">Görseli indir</button>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.rs');
+  if (root) {
+    const presets: { label: string; w: number; h: number }[] = JSON.parse(root.dataset.presets || '[]');
+    const platform = root.dataset.platform || 'gorsel';
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const file = $<HTMLInputElement>('rs-file');
+    const sizeSel = $<HTMLSelectElement>('rs-size');
+    const fitSel = $<HTMLSelectElement>('rs-fit');
+    const bg = $<HTMLInputElement>('rs-bg');
+    const fmt = $<HTMLSelectElement>('rs-fmt');
+    const canvas = $<HTMLCanvasElement>('rs-canvas');
+    const out = root.querySelector<HTMLElement>('.rs-out')!;
+    const msg = $('rs-msg');
+    const info = $('rs-info');
+    let bitmap: ImageBitmap | null = null;
+
+    const draw = () => {
+      if (!bitmap) return;
+      const p = presets[Number(sizeSel.value)];
+      canvas.width = p.w;
+      canvas.height = p.h;
+      const ctx = canvas.getContext('2d')!;
+      ctx.fillStyle = bg.value;
+      ctx.fillRect(0, 0, p.w, p.h);
+      const scale = fitSel.value === 'cover' ? Math.max(p.w / bitmap.width, p.h / bitmap.height) : Math.min(p.w / bitmap.width, p.h / bitmap.height);
+      const w = bitmap.width * scale;
+      const h = bitmap.height * scale;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(bitmap, (p.w - w) / 2, (p.h - h) / 2, w, h);
+      info.textContent = `${p.w} × ${p.h} px`;
+      out.hidden = false;
+    };
+
+    file.addEventListener('change', async () => {
+      msg.textContent = '';
+      const f = file.files?.[0];
+      if (!f) return;
+      if (!/^image\/(png|jpeg|webp)$/.test(f.type)) {
+        msg.textContent = 'Lütfen PNG, JPG veya WebP bir görsel seçin.';
+        return;
+      }
+      try {
+        bitmap?.close();
+        bitmap = await createImageBitmap(f);
+        draw();
+      } catch {
+        msg.textContent = 'Görsel açılamadı. Başka bir dosya deneyin.';
+      }
+    });
+    [sizeSel, fitSel, bg].forEach((el) => el.addEventListener('input', draw));
+
+    $('rs-dl').addEventListener('click', () => {
+      const p = presets[Number(sizeSel.value)];
+      const type = fmt.value;
+      canvas.toBlob(
+        (blob) => {
+          if (!blob) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `${platform}-${p.w}x${p.h}.${type === 'image/png' ? 'png' : 'jpg'}`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        },
+        type,
+        0.92
+      );
+    });
+  }
+</script>
+
+<style is:global>
+  .rs .rs-hint { font-size: .8rem; color: rgb(42 45 68 / 62%); margin: 6px 0 0; }
+  .rs input[type='file'] { width: 100%; font: inherit; font-size: .9rem; padding: 10px; border: 1px dashed #cbd5d1; border-radius: 12px; background: #f3fbf6; }
+  .rs .rs-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 18px; }
+  .rs .rs-row label { margin-top: 0; }
+  .rs input[type='color'] { width: 100%; height: 42px; padding: 3px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; cursor: pointer; }
+  .rs .rs-msg { min-height: 1.2em; font-size: .84rem; color: #b91c1c; margin: 10px 0 0; }
+  .rs .rs-out { margin-top: 18px; display: grid; gap: 12px; justify-items: start; }
+  .rs canvas { max-width: 100%; max-height: 420px; height: auto; border: 1px solid #e5e7eb; border-radius: 12px; background: repeating-conic-gradient(#f3f4f6 0% 25%, #fff 0% 50%) 50% / 16px 16px; }
+  .rs .rs-meta { font-size: .85rem; color: rgb(42 45 68 / 70%); }
+</style>

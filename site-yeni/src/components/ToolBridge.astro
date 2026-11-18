@@ -1,0 +1,60 @@
+---
+// Araç sayfalarında aracın altındaki köprü: ziyaretçi araca arama motorundan gelir ve Postacı'yı bilmez.
+// Burada ürünün ne işe yaradığı ve ücretsiz başlama bağlantısı vardır.
+import Logo from '~/components/Logo.astro';
+import { APP_URL } from '~/navigation';
+import { tools, categories } from '~/tools';
+
+const { slug } = Astro.props as { slug: string };
+const tool = tools.find((t) => t.slug === slug);
+const cat = categories.find((c) => c.key === tool?.cat);
+const platform = cat && cat.key !== 'genel' ? cat.name : '';
+
+const title = platform
+  ? `${platform} gönderilerinizi Postacı’dan planlayın`
+  : 'Hazırladığınız içeriği Postacı’dan planlayıp yayımlayın';
+
+// Yalnızca üründe gerçekten olanlar. "28’den fazla kanal" ve plan bilgileri ana sayfayla aynıdır.
+const points = [
+  ['Tek takvimden yayın', platform ? `${platform} ve 28’den fazla kanala zamanlanmış paylaşım.` : 'Instagram, Facebook, LinkedIn ve 28’den fazla kanala zamanlanmış paylaşım.'],
+  ['Müşteri onayı', 'Planı müşterinize tek bağlantıyla gönderin; telefonunda onaylasın ya da not yazsın. WhatsApp’tan onay Premium planda.'],
+  ['Aylık rapor', 'Yayımlanan gönderiler ve rakamlar, kendi adınız ve logonuzla tek sayfada.'],
+];
+---
+
+<section class="tb not-prose">
+  <div class="wrap">
+    <div class="tb-card">
+      <div class="tb-left">
+        <span class="tb-logo"><Logo /></span>
+        <h2>{title}</h2>
+        <p>Postacı, sosyal medya gönderilerini tek takvimde planlayan, müşteriye telefondan onaylatan ve ay sonunda raporlayan bir yönetim platformudur. Ücretsiz plan için kredi kartı gerekmez.</p>
+        <div class="tb-cta">
+          <a class="btn-primary" href={`${APP_URL}/auth`}>Ücretsiz başlayın</a>
+          <a class="tb-more" href="/#nasil-calisir">Nasıl çalışır →</a>
+        </div>
+      </div>
+      <ul class="tb-points">
+        {points.map(([t, d]) => (
+          <li><b>{t}</b><span>{d}</span></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .tb { background: #fff; padding: 8px 0 56px; }
+  .tb .tb-card { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; background: linear-gradient(135deg, #f3fbf6 0%, #fff 70%); border: 1px solid #d6f0df; border-radius: 28px; padding: 36px; box-shadow: 0 34px 70px -52px rgb(11 122 117 / 45%); }
+  .tb .tb-logo { display: inline-block; transform-origin: left center; transform: scale(.9); }
+  .tb h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; color: #14172b; margin: 14px 0 0; }
+  .tb .tb-left p { color: rgb(42 45 68 / 75%); margin: 12px 0 0; max-width: 520px; }
+  .tb .tb-cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 22px; }
+  .tb .tb-more { font-weight: 700; font-size: .92rem; color: #0b7a75; }
+  .tb .tb-more:hover { text-decoration: underline; }
+  .tb .tb-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .tb .tb-points li { display: grid; gap: 3px; background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 14px 18px; }
+  .tb .tb-points b { font-size: .95rem; color: #14172b; }
+  .tb .tb-points span { font-size: .86rem; color: rgb(42 45 68 / 70%); line-height: 1.5; }
+  @media (max-width: 860px) { .tb .tb-card { grid-template-columns: 1fr; padding: 24px; } }
+</style>

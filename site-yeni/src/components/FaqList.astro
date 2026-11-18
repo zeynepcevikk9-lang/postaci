@@ -1,0 +1,67 @@
+---
+// Sık sorulan sorular, üç başlık altında (Sorular sayfasında kullanılır).
+const groups = [
+  {
+    t: 'Genel',
+    q: [
+      ['Hangi kanallara paylaşım yapabilirim?', 'Instagram, Facebook, TikTok, YouTube, X, LinkedIn, Pinterest, Threads, Telegram ve Google İşletme başta olmak üzere 28’den fazla kanalı bağlayabilirsiniz.'],
+      ['Tek bir işletmeyim. Kullanabilir miyim?', 'Evet. Yalnızca kendi kanallarınızı planlayıp paylaşırsınız; müşteri onayı adımı isteğe bağlıdır.'],
+      ['Ücretsiz plan var mı?', 'Evet. 3 sosyal medya hesabı ve ayda 50 paylaşımla ücretsiz başlayabilirsiniz; kredi kartı gerekmez.'],
+      ['Ekibimdeki herkes aynı hesabı mı kullanacak?', 'Hayır. Plus plandan itibaren her ekip üyesi kendi kullanıcısıyla girer.'],
+    ],
+  },
+  {
+    t: 'Müşteri ve onay',
+    q: [
+      ['Müşterimin uygulama indirmesi ya da hesap açması gerekiyor mu?', 'Hayır. Onay bağlantısı telefonun tarayıcısında açılır. Müşteriniz gönderileri görür, onaylar ya da notunu yazar.'],
+      ['WhatsApp’tan müşteri onayı hangi planda?', 'Premium planda. Diğer planlarda onay bağlantısını başka bir yolla da gönderebilirsiniz.'],
+      ['Müşterim kendi hesaplarının şifresini bana vermek zorunda mı?', 'Hayır. Hesaplar platformların kendi yetkilendirme ekranıyla bağlanır; şifre paylaşılmaz ve yetki istenildiği an geri alınabilir.'],
+    ],
+  },
+  {
+    t: 'Üyelik ve ödeme',
+    q: [
+      ['Fatura alabilir miyim?', 'Evet. Ödemeler TL ile alınır ve her ödeme için faturanız kesilir.'],
+      ['Planımı sonradan değiştirebilir miyim?', 'Evet. Plan değiştirmek için bize yazmanız yeterli. Aboneliği istediğiniz zaman iptal edebilirsiniz; ödediğiniz dönemin sonuna kadar kullanmaya devam edersiniz.'],
+      ['Yıllık ödemede indirim var mı?', 'Evet. Yıllık ödemede aylık fiyata göre yaklaşık %27 indirim uygulanır.'],
+      ['Bir sorum var, kime yazabilirim?', 'Sorunuzu uygulama içinden ya da destek adresimizden iletebilirsiniz; Türkçe yanıt veriyoruz.'],
+    ],
+  },
+];
+---
+
+<section class="faq not-prose" id="sorular">
+  <div class="wrap">
+    <div class="faq-grid">
+      {groups.map((g) => (
+        <div class="faq-col">
+          <h2>{g.t}</h2>
+          <div class="list">
+            {g.q.map(([q, a]) => (
+              <details>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .faq { background: #fff; padding: 56px 0 88px; }
+  .faq .faq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+  .faq .faq-col { background: #fff; border: 1px solid #e5e7eb; border-radius: 22px; padding: 22px; }
+  .faq h2 { font-size: 1.1rem; font-weight: 800; color: #0b7a75; margin: 0 0 14px; }
+  .faq .list { display: grid; gap: 10px; }
+  .faq details { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 14px 16px; }
+  .faq summary { cursor: pointer; font-weight: 700; font-size: .92rem; color: #14172b; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  .faq summary:hover { color: #0b7a75; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; font-size: 1.2rem; line-height: 1; color: #0b7a75; }
+  .faq details[open] summary::after { content: '–'; }
+  .faq details p { color: rgb(42 45 68 / 74%); font-size: .9rem; margin: 10px 0 0; }
+  @media (max-width: 960px) { .faq .faq-grid { grid-template-columns: 1fr; } .faq { padding: 40px 0 64px; } }
+</style>

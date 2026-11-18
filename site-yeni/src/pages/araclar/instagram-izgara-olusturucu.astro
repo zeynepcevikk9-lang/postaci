@@ -1,0 +1,131 @@
+---
+import ToolLayout from '~/layouts/ToolLayout.astro';
+
+const faq: [string, string][] = [
+  ['Instagram ızgara oluşturucu ne işe yarar?', 'Tek bir görseli parçalara böler. Parçaları sırayla paylaşınca profil ızgaranızda görsel bütün olarak görünür.'],
+  ['Parçaları hangi sırayla paylaşmalıyım?', 'Instagram yeni gönderiyi ızgaranın sol üstüne koyar. Bu yüzden parçaları sağ alttan başlayıp sola ve yukarı doğru, yani numaralardan büyükten küçüğe paylaşın.'],
+  ['Izgara kare mi, dikey mi?', 'Instagram profil ızgarasını dikey (3:4) göstermeye başladı. Dikey seçeneğiyle parçalar 4:5 hazırlanır; Instagram ızgarada bunları kırparak gösterir. Hangisini kullandığınıza profilinizdeki ızgaraya bakarak karar verin.'],
+  ['Görselim bir yere yükleniyor mu?', 'Hayır. İşlem tamamen tarayıcınızda yapılır; görsel sunucuya gönderilmez.'],
+  ['Bu aracı kullanmak ücretsiz mi?', 'Evet. Kayıt ya da kredi kartı gerekmez.'],
+];
+---
+
+<ToolLayout
+  slug="instagram-izgara-olusturucu"
+  title="Instagram ızgara oluşturucu"
+  description="Tek görseli Instagram profil ızgarasında bütün görünecek parçalara bölün. 3 sütun, 1–4 satır. Ücretsiz, görsel cihazınızdan çıkmaz."
+  sub="Görselinizi yükleyin, ızgarayı seçin; her parçayı ayrı PNG olarak indirin."
+  faq={faq}
+>
+  <label for="g-file">Görsel</label>
+  <input id="g-file" type="file" accept="image/png,image/jpeg,image/webp" />
+  <div class="grid">
+    <div>
+      <label for="g-rows">Satır sayısı (3 sütun)</label>
+      <select id="g-rows"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+    </div>
+    <div>
+      <label for="g-shape">Parça biçimi</label>
+      <select id="g-shape"><option value="1080x1080">Kare (1080 × 1080)</option><option value="1080x1350">Dikey 4:5 (1080 × 1350)</option></select>
+    </div>
+  </div>
+  <p id="g-msg" class="msg" role="status"></p>
+  <div id="g-out" hidden>
+    <p class="hint">Paylaşım sırası: numaraları büyükten küçüğe paylaşın (1 en son paylaşılır).</p>
+    <div id="g-tiles" class="tiles"></div>
+    <button type="button" class="btn" id="g-all">Hepsini indir</button>
+  </div>
+</ToolLayout>
+
+<script>
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const file = $<HTMLInputElement>('g-file');
+  const rowsSel = $<HTMLSelectElement>('g-rows');
+  const shapeSel = $<HTMLSelectElement>('g-shape');
+  const tilesEl = $('g-tiles');
+  const out = $('g-out');
+  let bitmap: ImageBitmap | null = null;
+  let blobs: Blob[] = [];
+  let urls: string[] = [];
+
+  const build = async () => {
+    if (!bitmap) return;
+    urls.forEach((u) => URL.revokeObjectURL(u));
+    urls = [];
+    blobs = [];
+    tilesEl.innerHTML = '';
+    const rows = Number(rowsSel.value);
+    const [tw, th] = shapeSel.value.split('x').map(Number);
+    const W = tw * 3;
+    const H = th * rows;
+    // Görsel, tüm ızgarayı kaplayacak şekilde ortadan kırpılır
+    const full = document.createElement('canvas');
+    full.width = W;
+    full.height = H;
+    const fctx = full.getContext('2d')!;
+    const s = Math.max(W / bitmap.width, H / bitmap.height);
+    const w = bitmap.width * s;
+    const h = bitmap.height * s;
+    fctx.imageSmoothingQuality = 'high';
+    fctx.drawImage(bitmap, (W - w) / 2, (H - h) / 2, w, h);
+
+    let n = 0;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < 3; c++) {
+        n++;
+        const t = document.createElement('canvas');
+        t.width = tw;
+        t.height = th;
+        t.getContext('2d')!.drawImage(full, c * tw, r * th, tw, th, 0, 0, tw, th);
+        const blob: Blob = await new Promise((res) => t.toBlob((b) => res(b!), 'image/png'));
+        blobs.push(blob);
+        const url = URL.createObjectURL(blob);
+        urls.push(url);
+        const fig = document.createElement('a');
+        fig.className = 'tile';
+        fig.href = url;
+        fig.download = `izgara-${n}.png`;
+        fig.innerHTML = `<img src="${url}" alt="Parça ${n}" /><span>${n}</span>`;
+        tilesEl.appendChild(fig);
+      }
+    }
+    tilesEl.style.setProperty('--ratio', `${tw} / ${th}`);
+    out.hidden = false;
+  };
+
+  file.addEventListener('change', async () => {
+    $('g-msg').textContent = '';
+    const f = file.files?.[0];
+    if (!f) return;
+    if (!/^image\/(png|jpeg|webp)$/.test(f.type)) {
+      $('g-msg').textContent = 'Lütfen PNG, JPG veya WebP bir görsel seçin.';
+      return;
+    }
+    try {
+      bitmap?.close();
+      bitmap = await createImageBitmap(f);
+      await build();
+    } catch {
+      $('g-msg').textContent = 'Görsel açılamadı. Başka bir dosya deneyin.';
+    }
+  });
+  [rowsSel, shapeSel].forEach((el) => el.addEventListener('input', build));
+
+  $('g-all').addEventListener('click', () => {
+    // Tarayıcı çoklu indirmeyi onaylatabilir
+    [...tilesEl.querySelectorAll<HTMLAnchorElement>('a.tile')].forEach((a, i) => setTimeout(() => a.click(), i * 250));
+  });
+</script>
+
+<style is:global>
+  .tool-card input[type='file'] { width: 100%; font: inherit; font-size: .9rem; padding: 10px; border: 1px dashed #cbd5d1; border-radius: 12px; background: #f3fbf6; }
+  .tool-card .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .tool-card .msg { min-height: 1.2em; font-size: .84rem; color: #b91c1c; margin: 10px 0 0; }
+  .tool-card .hint { font-size: .84rem; color: rgb(42 45 68 / 62%); margin: 14px 0 10px; }
+  .tool-card #g-out[hidden] { display: none; }
+  .tool-card .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 16px; }
+  .tool-card .tile { position: relative; display: block; aspect-ratio: var(--ratio, 1); overflow: hidden; border-radius: 6px; }
+  .tool-card .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tool-card .tile span { position: absolute; left: 6px; top: 6px; background: #14172b; color: #fff; font-size: .72rem; font-weight: 800; border-radius: 999px; padding: 1px 8px; }
+  @media (max-width: 640px) { .tool-card .grid { grid-template-columns: 1fr; } }
+</style>

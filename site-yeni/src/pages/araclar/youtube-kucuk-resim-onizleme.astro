@@ -1,0 +1,94 @@
+---
+import ToolLayout from '~/layouts/ToolLayout.astro';
+
+const faq: [string, string][] = [
+  ['YouTube küçük resim önizleme ne işe yarar?', 'Küçük resminizin ve başlığınızın video listesinde nasıl görüneceğini yayımlamadan önce gösterir. Yazının okunup okunmadığını, kırpılma olup olmadığını görürsünüz.'],
+  ['Hangi ölçüde küçük resim hazırlamalıyım?', 'Yaygın olarak önerilen ölçü 1280 × 720 piksel (16:9). Görselinizi bu ölçüye getirmek için YouTube görsel boyutlandırıcımızı kullanabilirsiniz.'],
+  ['Başlık neden kısalıyor?', 'Liste görünümlerinde uzun başlıklar kesilir. Önizlemede başlığın nerede kesildiğini görüp önemli kelimeleri başa alabilirsiniz.'],
+  ['Görselim bir yere yükleniyor mu?', 'Hayır. İşlem tamamen tarayıcınızda yapılır.'],
+  ['Bu aracı kullanmak ücretsiz mi?', 'Evet. Kayıt ya da kredi kartı gerekmez.'],
+];
+---
+
+<ToolLayout
+  slug="youtube-kucuk-resim-onizleme"
+  title="YouTube küçük resim önizleme"
+  description="Küçük resminizin ve başlığınızın YouTube video listesinde nasıl görüneceğine yayımlamadan önce bakın. Ücretsiz, görsel cihazınızdan çıkmaz."
+  sub="Küçük resmi ve başlığı girin; ana sayfa, yan liste ve açık/koyu temada nasıl göründüğüne bakın."
+  faq={faq}
+>
+  <label for="y-file">Küçük resim (önerilen 1280 × 720)</label>
+  <input id="y-file" type="file" accept="image/png,image/jpeg,image/webp" />
+  <div class="grid">
+    <div><label for="y-title">Video başlığı</label><input id="y-title" type="text" maxlength="100" value="Videonuzun başlığı burada görünür" /></div>
+    <div><label for="y-ch">Kanal adı</label><input id="y-ch" type="text" maxlength="60" value="Kanal adınız" /></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="y-dark" /> Koyu tema</label>
+  <p id="y-msg" class="msg" role="status"></p>
+
+  <div id="y-prev" class="yt light">
+    <div class="yt-card big">
+      <div class="yt-thumb"><img id="y-img-a" alt="" /><span class="dur">10:24</span></div>
+      <div class="yt-meta"><i class="av"></i><div><b class="t" data-t>…</b><span class="c" data-c>…</span></div></div>
+    </div>
+    <div class="yt-card side">
+      <div class="yt-thumb"><img id="y-img-b" alt="" /><span class="dur">10:24</span></div>
+      <div class="yt-meta"><div><b class="t" data-t>…</b><span class="c" data-c>…</span></div></div>
+    </div>
+  </div>
+</ToolLayout>
+
+<script>
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const title = $<HTMLInputElement>('y-title');
+  const ch = $<HTMLInputElement>('y-ch');
+  const prev = $('y-prev');
+  let url = '';
+
+  const update = () => {
+    prev.querySelectorAll<HTMLElement>('[data-t]').forEach((e) => (e.textContent = title.value || ' '));
+    prev.querySelectorAll<HTMLElement>('[data-c]').forEach((e) => (e.textContent = ch.value || ' '));
+    prev.classList.toggle('dark', $<HTMLInputElement>('y-dark').checked);
+    prev.classList.toggle('light', !$<HTMLInputElement>('y-dark').checked);
+  };
+  [title, ch, $('y-dark')].forEach((el) => el.addEventListener('input', update));
+
+  $<HTMLInputElement>('y-file').addEventListener('change', (e) => {
+    $('y-msg').textContent = '';
+    const f = (e.target as HTMLInputElement).files?.[0];
+    if (!f) return;
+    if (!/^image\/(png|jpeg|webp)$/.test(f.type)) {
+      $('y-msg').textContent = 'Lütfen PNG, JPG veya WebP bir görsel seçin.';
+      return;
+    }
+    if (url) URL.revokeObjectURL(url);
+    url = URL.createObjectURL(f);
+    ['y-img-a', 'y-img-b'].forEach((id) => {
+      const img = $<HTMLImageElement>(id);
+      img.src = url;
+      img.style.display = 'block';
+    });
+  });
+  update();
+</script>
+
+<style is:global>
+  .tool-card input[type='file'] { width: 100%; font: inherit; font-size: .9rem; padding: 10px; border: 1px dashed #cbd5d1; border-radius: 12px; background: #f3fbf6; }
+  .tool-card .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .tool-card .chk { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; margin-top: 14px; }
+  .tool-card .chk input { width: 18px; height: 18px; accent-color: #16a34a; }
+  .tool-card .msg { min-height: 1.2em; font-size: .84rem; color: #b91c1c; margin: 8px 0 0; }
+  .tool-card .yt { margin-top: 14px; border-radius: 16px; padding: 18px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; border: 1px solid #e5e7eb; }
+  .tool-card .yt.light { background: #fff; color: #0f0f0f; }
+  .tool-card .yt.dark { background: #0f0f0f; color: #f1f1f1; }
+  .tool-card .yt-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #cfd4d8; }
+  .tool-card .yt.dark .yt-thumb { background: #272727; }
+  .tool-card .yt-thumb img { display: none; width: 100%; height: 100%; object-fit: cover; }
+  .tool-card .dur { position: absolute; right: 6px; bottom: 6px; background: rgb(0 0 0 / 80%); color: #fff; font-size: .72rem; font-weight: 700; border-radius: 4px; padding: 1px 5px; }
+  .tool-card .yt-card.big .yt-meta { display: flex; gap: 10px; margin-top: 10px; }
+  .tool-card .yt-card.side .yt-meta { margin-top: 8px; }
+  .tool-card .av { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #9aa0a6; display: block; }
+  .tool-card .yt .t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .95rem; line-height: 1.3; font-weight: 600; }
+  .tool-card .yt .c { display: block; font-size: .8rem; margin-top: 4px; opacity: .65; }
+  @media (max-width: 700px) { .tool-card .grid, .tool-card .yt { grid-template-columns: 1fr; } }
+</style>

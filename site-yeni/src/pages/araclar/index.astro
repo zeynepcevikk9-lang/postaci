@@ -1,0 +1,61 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHead from '~/components/PageHead.astro';
+import Closing from '~/components/Closing.astro';
+import { tools, categories } from '~/tools';
+
+const metadata = {
+  title: 'Ücretsiz sosyal medya araçları',
+  description: 'Özel gün takvimi, karakter sayacı, UTM oluşturucu, görsel boyutlandırıcı, profil fotoğrafı ve daha fazlası. Kayıt gerektirmeyen ücretsiz sosyal medya araçları.',
+};
+
+const groups = categories
+  .map((c) => ({ ...c, items: tools.filter((t) => t.cat === c.key) }))
+  .filter((g) => g.items.length);
+---
+
+<Layout metadata={metadata}>
+  <PageHead kicker="Araçlar" title="Bir sonraki paylaşımınız için araçlar" sub="Planlamanızı ve içeriklerinizi toparlamanıza yardım eden sade araçlar. Kayıt ya da kredi kartı gerekmez; hepsi tarayıcınızda çalışır." />
+
+  <section class="ar not-prose">
+    <div class="wrap">
+      <nav class="ar-nav" aria-label="Kategoriler">
+        {groups.map((g) => <a href={`#${g.key}`}>{g.name} <small>{g.items.length}</small></a>)}
+      </nav>
+
+      {groups.map((g) => (
+        <div class="ar-group" id={g.key}>
+          <h2>{g.name} <small>{g.items.length}</small></h2>
+          <div class="ar-grid">
+            {g.items.map((t) => (
+              <a class="ar-card" href={`/araclar/${t.slug}`}>
+                <span class="ar-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={t.icon} fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <b>{t.name}</b>
+                <em>Aracı dene →</em>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <Closing />
+</Layout>
+
+<style is:global>
+  .ar { background: #fff; padding: 8px 0 72px; }
+  .ar .ar-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 36px; }
+  .ar .ar-nav a { font-size: .85rem; font-weight: 700; color: #14172b; background: #fff; border: 1px solid #e5e7eb; border-radius: 999px; padding: 7px 14px; }
+  .ar .ar-nav a:hover { border-color: #16a34a; background: #f3fbf6; }
+  .ar small { font-weight: 700; color: #16a34a; margin-left: 4px; }
+  .ar .ar-group { margin-top: 40px; scroll-margin-top: 90px; }
+  .ar .ar-group:first-of-type { margin-top: 0; }
+  .ar h2 { font-size: 1.3rem; font-weight: 800; color: #14172b; margin: 0 0 16px; }
+  .ar .ar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .ar .ar-card { display: grid; gap: 8px; align-content: start; background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 18px; transition: border-color .15s, transform .15s; }
+  .ar .ar-card:hover { border-color: #14172b; transform: translateY(-2px); }
+  .ar .ar-ic { width: 40px; height: 40px; border-radius: 12px; background: #eaf7ee; color: #16a34a; display: grid; place-items: center; }
+  .ar .ar-ic svg { width: 20px; height: 20px; }
+  .ar .ar-card b { font-size: .95rem; line-height: 1.3; color: #14172b; }
+  .ar .ar-card em { font-style: normal; font-weight: 700; font-size: .8rem; color: #0b7a75; }
+</style>

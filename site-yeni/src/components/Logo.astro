@@ -1,0 +1,15 @@
+---
+import { SITE } from 'astrowind:config';
+// Logo: mercan zarf + onay işareti taşıyan mürekkep rengi mühür. Ad config.yaml'daki site adından gelir,
+// isim değişirse yalnızca oradaki `name` değişir.
+---
+
+<span class="inline-flex items-center gap-2 self-center whitespace-nowrap" aria-label={SITE?.name}>
+  <svg class="h-9 w-9 shrink-0" viewBox="0 0 48 48" aria-hidden="true">
+    <rect x="3" y="11" width="42" height="29" rx="9" fill="#e5502f"></rect>
+    <path d="M8.5 17.5L24 29.5 39.5 17.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+    <circle cx="37" cy="12" r="9.5" fill="#14172b" stroke="#fff" stroke-width="2.5"></circle>
+    <path d="M32.5 12.2l3 3 5.5-6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+  </svg>
+  <span translate="no" class="text-2xl md:text-[1.45rem] font-extrabold tracking-tight text-heading">{SITE?.name}</span>
+</span>

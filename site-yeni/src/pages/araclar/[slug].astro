@@ -1,0 +1,75 @@
+---
+// Platform bazlı araç sayfaları: görsel boyutlandırıcı ve profil fotoğrafı oluşturucu. Tek şablondan üretilir.
+import ToolLayout from '~/layouts/ToolLayout.astro';
+import ImageResizer from '~/components/ImageResizer.astro';
+import ProfilePhoto from '~/components/ProfilePhoto.astro';
+import AiTool from '~/components/AiTool.astro';
+import { platformSizes, resizerPlatforms, profileTools, aiToolDefs } from '~/tools';
+
+export function getStaticPaths() {
+  return [
+    ...resizerPlatforms.map((p) => ({ params: { slug: p.tool }, props: { kind: 'resize', platform: p.key, name: p.name } })),
+    ...profileTools.map((p) => ({ params: { slug: p.tool }, props: { kind: 'profile', platform: p.key, name: p.name } })),
+    ...aiToolDefs.map((t) => ({ params: { slug: t.slug }, props: { kind: 'ai', platform: t.key, name: t.name, ai: t } })),
+  ];
+}
+
+const { kind, platform, name, ai } = Astro.props as { kind: 'resize' | 'profile' | 'ai'; platform: string; name: string; ai?: (typeof aiToolDefs)[number] };
+const presets = platformSizes[platform] ?? [];
+const sizes = presets.map((p) => `${p.label}: ${p.w} × ${p.h} piksel`).join('; ');
+
+const resizeFaq: [string, string][] = [
+  [`${name} görsel boyutlandırıcı ne işe yarar?`, `Yüklediğiniz görseli ${name} için önerilen ölçülere getirir. Böylece görsel yanlış kırpılmaz, bulanıklaşmaz.`],
+  ['Bu aracı kullanmak ücretsiz mi?', 'Evet. Kayıt ya da kredi kartı gerekmez.'],
+  ['Görselim bir yere yükleniyor mu?', 'Hayır. İşlem tamamen tarayıcınızda yapılır; görsel sunucuya gönderilmez ve saklanmaz.'],
+  [`${name} için hangi ölçüler öneriliyor?`, `${sizes}. Bunlar yaygın olarak önerilen ölçülerdir; platformlar zamanla değiştirebilir.`],
+  ['“Alanı doldur” ile “Tamamını sığdır” arasındaki fark nedir?', 'Alanı doldur, görselin kenarlarını gerekirse keserek alanı tamamen kaplar. Tamamını sığdır, görselin hepsini korur ve boş kalan yeri seçtiğiniz renkle doldurur.'],
+];
+
+const profileFaq: [string, string][] = [
+  [`${name} profil fotoğrafı oluşturucu ne işe yarar?`, `Fotoğrafınızı kare ya da daire olarak kırpar ve ${name} profiline yüklemeye hazır, yüksek çözünürlüklü bir PNG olarak verir.`],
+  ['Bu aracı kullanmak ücretsiz mi?', 'Evet. Kayıt ya da kredi kartı gerekmez.'],
+  ['Fotoğrafım bir yere yükleniyor mu?', 'Hayır. İşlem tamamen tarayıcınızda yapılır; fotoğraf sunucuya gönderilmez ve saklanmaz.'],
+  ['Neden daire seçeneği var?', `Platformlar profil fotoğrafını çoğunlukla daire içinde gösterir. Daire seçeneğiyle kırpmanın nasıl görüneceğini önceden görürsünüz. ${name} yüklerken kare görsel de kabul eder; kare seçip platformun kırpmasına bırakabilirsiniz.`],
+  ['Çıktı kaç piksel?', '1080 × 1080 piksel PNG. Çoğu platformun önerdiği boyuttan büyüktür; platform kendisi küçültür.'],
+];
+const aiFaq: [string, string][] = [
+  [`${name} ne işe yarar?`, 'Yazdığınız konuya göre birkaç farklı öneri üretir. Önerileri olduğu gibi kullanabilir ya da kendi cümlelerinizle düzenleyebilirsiniz.'],
+  ['Bu aracı kullanmak ücretsiz mi?', 'Evet. Kayıt ya da kredi kartı gerekmez. Kötüye kullanımı önlemek için günlük kullanım sınırı vardır; hesap açan kullanıcılar için sınır daha geniştir.'],
+  ['Yazdığım konu nereye gidiyor?', 'Konu, öneri üretmek için bir yapay zekâ sağlayıcısına gönderilir. Kişisel ya da gizli bilgi yazmamanızı öneririz. Gizlilik ve Kişisel Veriler sayfamızda ayrıntı vardır.'],
+  ['Öneriler doğru ve özgün mü?', 'Yapay zekâ hata yapabilir ya da başkalarının metinlerine benzer ifadeler üretebilir. Fiyat, tarih ve vaatleri her zaman kendiniz kontrol edin, yayımlamadan önce metni gözden geçirin.'],
+  ['Neden bazen “kullanılamıyor” diyor?', 'Ücretsiz kullanım günlük bir kotayla sunuluyor. Kota dolduğunda ya da sağlayıcı yanıt vermediğinde araç geçici olarak kapanır; yarın ya da biraz sonra tekrar deneyin.'],
+];
+---
+
+{kind === 'ai' && ai ? (
+  <ToolLayout
+    slug={ai.slug}
+    title={ai.name}
+    description={`${ai.desc} Ücretsiz, kayıt gerektirmez.`}
+    sub={ai.desc}
+    faq={aiFaq}
+  >
+    <AiTool tool={ai.key} label={ai.label} placeholder={ai.placeholder} platform={ai.platform} max={ai.max} sequence={ai.sequence} />
+  </ToolLayout>
+) : kind === 'resize' ? (
+  <ToolLayout
+    slug={`${platform}-gorsel-boyutlandirici`}
+    title={`${name} görsel boyutlandırıcı`}
+    description={`Görselinizi ${name} için önerilen ölçülere getirin. Ücretsiz, kayıt gerektirmez, görsel cihazınızdan çıkmaz.`}
+    sub={`Görselinizi yükleyin, ${name} ölçüsünü seçin ve hazır görseli indirin.`}
+    faq={resizeFaq}
+  >
+    <ImageResizer presets={presets} platform={platform} />
+  </ToolLayout>
+) : (
+  <ToolLayout
+    slug={`${platform}-profil-fotografi-olusturucu`}
+    title={`${name} profil fotoğrafı oluşturucu`}
+    description={`Fotoğrafınızı ${name} profili için kare ya da daire kırpın ve PNG indirin. Ücretsiz, fotoğraf cihazınızdan çıkmaz.`}
+    sub={`Fotoğrafınızı yükleyin, konumlandırın ve ${name} profiliniz için hazır PNG’yi indirin.`}
+    faq={profileFaq}
+  >
+    <ProfilePhoto platform={platform} />
+  </ToolLayout>
+)}

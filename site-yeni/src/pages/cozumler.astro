@@ -1,0 +1,14 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHead from '~/components/PageHead.astro';
+import Audience from '~/components/Audience.astro';
+import Closing from '~/components/Closing.astro';
+
+const metadata = { title: 'Çözümler', description: 'Sosyal medya yöneticileri, ajanslar ve işletmeler için Postacı.' };
+---
+
+<Layout metadata={metadata}>
+  <PageHead kicker="Çözümler" title="Kendi işini düzene sokmak isteyen herkes için." sub="Birkaç müşterisi olan yöneticiden kalabalık ajansa kadar, çalışma biçiminize göre." />
+  <Audience />
+  <Closing />
+</Layout>

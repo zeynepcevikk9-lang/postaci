@@ -1,0 +1,318 @@
+---
+import { APP_URL } from '~/navigation';
+---
+
+<section class="ph relative overflow-hidden not-prose">
+  <!-- Filigran: soluk sosyal medya simgeleri, yavaşça süzülür -->
+  <div class="ph-water" aria-hidden="true">
+    <svg class="w w1" viewBox="0 0 32 32"><defs><linearGradient id="phig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9a43a"/><stop offset=".5" stop-color="#e1306c"/><stop offset="1" stop-color="#7b3fe4"/></linearGradient></defs><rect x="4" y="4" width="24" height="24" rx="7.5" fill="url(#phig)"/><circle cx="16" cy="16" r="5.2" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="22.6" cy="9.6" r="1.5" fill="#fff"/></svg>
+    <svg class="w w2" viewBox="0 0 32 32"><rect x="3" y="7.5" width="26" height="17" rx="5.5" fill="#f00"/><path d="M13.5 12v8l7-4z" fill="#fff"/></svg>
+    <svg class="w w3" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#1877f2"/><path d="M17.6 26V17h3l.5-3.6h-3.5v-2.2c0-1 .4-1.8 1.9-1.8h1.7V6.2c-.8-.1-1.7-.2-2.6-.2-2.7 0-4.4 1.6-4.4 4.6v2.8h-3V17h3v9z" fill="#fff"/></svg>
+    <svg class="w w4" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="5" fill="#0a66c2"/><circle cx="11" cy="11" r="1.9" fill="#fff"/><path d="M9.4 14.2h3.2V23H9.4zM15 14.2h3v1.3c.6-1 1.7-1.6 3.1-1.6 2.4 0 3.5 1.5 3.5 4.1V23h-3.2v-4.5c0-1.2-.5-1.9-1.5-1.9-1.1 0-1.7.8-1.7 2.1V23H15z" fill="#fff"/></svg>
+    <svg class="w w5" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#111"/><path d="M17.5 8v10.3a3.3 3.3 0 1 1-2.8-3.26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M17.5 8c.4 2.3 1.9 3.8 4.2 4.1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <svg class="w w6" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#2aabee"/><path d="M8 15.6l14.5-5.8c.7-.3 1.3.2 1.1 1.1l-2.4 11.3c-.2.8-.7 1-1.4.6l-3.7-2.7-1.8 1.7c-.2.2-.4.4-.8.4l.3-3.8 6.9-6.2c.3-.3-.1-.4-.5-.2l-8.5 5.4-3.7-1.2c-.8-.2-.8-.8 0-1.1z" fill="#fff"/></svg>
+  </div>
+
+  <div class="relative max-w-[1400px] mx-auto px-4 sm:px-6 grid lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-6 items-center py-14 md:py-20">
+    <div class="text-center lg:text-left 2xl:-ml-6">
+      <p class="text-sm font-bold tracking-wide uppercase" style="color:#0b7a75">Sosyal medya yönetim platformu</p>
+      <h1 class="mt-3 font-heading text-heading font-bold tracking-tighter leading-[1.05] text-3xl sm:text-4xl lg:text-5xl">
+        Gönderi hazır.<br />Onay <span class="wa-green">WhatsApp’tan.</span><br />Rapor kendiliğinden.
+      </h1>
+      <p class="mt-5 text-base md:text-lg text-muted max-w-xl mx-auto lg:mx-0">
+        Postacı, yönettiğiniz bütün hesapları tek panelde toplar: plan takvimde, müşteri onayı telefonda, ay sonu raporu logonuzla hazır. Uygulama üzerinden tüm platformlarınızı tek yerden yönetebilirsiniz.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+        <a href={`${APP_URL}/auth`} class="btn-primary">Hemen başlayın</a>
+        <a href="/uygulama" class="hero-install">Uygulamayı yükle</a>
+      </div>
+    </div>
+
+    <!-- 3 boyutlu, kendiliğinden dönen kartlar -->
+    <div class="ph-stage-wrap">
+      <div class="ph-stage" id="ph-stage" aria-hidden="true">
+
+        <!-- Uygulamanın kendisi: ziyaretçi ilk bakışta bir ürün olduğunu görsün. Rakamlar örnektir. -->
+        <article class="ph-card" data-pos="0">
+          <header><b>Uygulamadan yönetin</b><span>Telefonda da</span></header>
+          <div class="phone-wrap">
+            <div class="phone">
+              <span class="btn-side s1"></span><span class="btn-side s2"></span>
+              <span class="notch"></span>
+              <div class="screen">
+                <div class="sbar"><b>9:41</b><span class="sig"><i></i><i></i><i></i><u></u></span></div>
+                <div class="ab"><span class="lg"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="8" width="34" height="24" rx="6" fill="#e5502f"/><path d="M6.500 12.500l13.500 10.500 13.500-10.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Postacı</b><span class="av">AY</span></div>
+                <div class="hi"><b>Bu hafta</b><span>9 gönderi · 2 onay bekliyor</span></div>
+                <div class="wk"><span>Pzt<b>23</b></span><span class="on">Sal<b>24</b></span><span>Çar<b>25</b></span><span>Per<b>26</b></span><span>Cum<b>27</b></span></div>
+                <ul class="pl">
+                  <li><img src="/ornek/butik.jpg" alt="" width="60" height="60" /><div><b>Yeni sezon keten gömlek</b><span><em class="ig"></em>Cum 10:00</span></div><span class="st ok">Onaylandı</span></li>
+                  <li><img src="/ornek/pasta.jpg" alt="" width="60" height="60" /><div><b>Öğretmenlere ikram</b><span><em class="fb"></em>Sal 09:30</span></div><span class="st wait">Bekliyor</span></li>
+                  <li><img src="/ornek/yoga.jpg" alt="" width="60" height="60" /><div><b>Yeni yoga grubu</b><span><em class="gb"></em>Çar 18:00</span></div><span class="st plan">Planlandı</span></li>
+                </ul>
+                <nav class="pn"><span class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 01-1 1h-4v-5h-6v5H5a1 1 0 01-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Ana sayfa</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Takvim</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9M12 19V5M19 19v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Analiz</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1zM8 10a1.200 1.200 0 100-2.400A1.200 1.200 0 008 10zM4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Medya</span></nav>
+                <span class="hbar"></span>
+              </div>
+              <span class="glare"></span>
+            </div>
+            <div class="toast"><span class="td"></span><div><b>Ayşe Hanım planı onayladı</b><span>WhatsApp · şimdi</span></div></div>
+            <span class="pbadge b2">9 gönderi planlandı</span>
+          </div>
+          <footer><span class="chip">Uygulama</span></footer>
+        </article>
+
+        <article class="ph-card" data-pos="1">
+          <header><b>Yeni gönderi</b><span>Mavi Butik</span></header>
+          <div class="compose">
+            <img src="/ornek/butik.jpg" alt="Butik fotoğrafı" width="700" height="520" loading="eager" fetchpriority="high" />
+            <p class="cap"><span id="ph-type"></span><i class="caret"></i></p>
+            <div class="chans"><span><em class="ig"></em>Instagram</span><span><em class="fb"></em>Facebook</span><span><em class="gb"></em>Google İşletme</span></div>
+          </div>
+          <footer><span class="chip">Hazırlayın</span></footer>
+        </article>
+
+        
+
+        <article class="ph-card" data-pos="2">
+          <header><b>Tüm müşteriler</b><span>Kasım, 4. hafta</span></header>
+          <div class="cal">
+            <div><i>Pzt 23</i><img src="/ornek/butik.jpg" alt="" width="700" height="520" /><p class="ok">Yeni sezon</p></div>
+            <div><i>Sal 24</i><p class="day">Öğretmenler Günü</p><img src="/ornek/pasta.jpg" alt="" width="700" height="520" /><p class="ok">Öğretmenlere ikram</p></div>
+            <div><i>Çar 25</i><img src="/ornek/yoga.jpg" alt="" width="700" height="520" /><p class="wait">Yeni yoga grubu</p></div>
+            <div><i>Per 26</i><p>Hafta sonu etkinliği</p></div>
+            <div><i>Cum 27</i><p class="day">Efsane Cuma</p></div>
+          </div>
+          <footer><span class="chip">Planlayın</span></footer>
+        </article>
+
+        <article class="ph-card" data-pos="3">
+          <header><b>WhatsApp</b><span>Mavi Ajans</span></header>
+          <div class="wa">
+            <div class="b you">Merhaba Ayşe Hanım, kasım planı hazır. Göz atıp onaylayabilirsiniz.</div>
+            <div class="plan"><img src="/ornek/pasta.jpg" alt="" width="700" height="520" /><div><b>Gül Pastanesi · Kasım planı</b><span>9 gönderi onayınızı bekliyor</span></div></div>
+            <div class="btnwa">Tümünü onayla</div>
+            <div class="b me">Onaylandı ✓</div>
+            <div class="stamp" aria-hidden="true">ONAYLANDI</div>
+          </div>
+          <footer><span class="chip">Onaya gönderin</span></footer>
+        </article>
+
+        <article class="ph-card" data-pos="4">
+          <header><b>Kasım raporu</b><span>PDF</span></header>
+          <div class="rep">
+            <div class="nums"><div><b>9</b><span>gönderi</span></div><div><b>7</b><span>onaylandı</span></div><div><b>2</b><span>not var</span></div></div>
+            <div class="top"><img src="/ornek/butik.jpg" alt="" width="700" height="520" /><div><b>En çok etkileşim</b><span>Yeni sezon keten gömlek</span></div></div>
+            <div class="bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:100%"></i></div>
+          </div>
+          <footer><span class="chip">Raporlayın</span></footer>
+        </article>
+
+        
+      </div>
+      <div class="ph-dots" role="group" aria-label="Kartlar">
+        <button type="button" data-go="0" aria-label="Uygulama" aria-pressed="true" class="on"></button>
+        <button type="button" data-go="1" aria-label="Hazırlayın" aria-pressed="false"></button>
+        <button type="button" data-go="2" aria-label="Planlayın" aria-pressed="false"></button>
+        <button type="button" data-go="3" aria-label="Onaya gönderin" aria-pressed="false"></button>
+        <button type="button" data-go="4" aria-label="Raporlayın" aria-pressed="false"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ph { background: radial-gradient(55% 50% at 82% 28%, #dff0ed 0%, transparent 70%), radial-gradient(40% 45% at 12% 88%, rgb(229 80 47 / 8%) 0%, transparent 70%), var(--aw-color-bg-page); }
+
+  /* filigran */
+  .ph-water { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .w { position: absolute; opacity: .13; animation: float 14s ease-in-out infinite; }
+  .w1 { width: 110px; left: 4%; top: 12%; transform: rotate(-12deg); }
+  .w2 { width: 90px; left: 44%; top: 4%; transform: rotate(8deg); animation-delay: -3s; }
+  .w3 { width: 80px; left: 2%; bottom: 8%; animation-delay: -6s; }
+  .w4 { width: 96px; right: 3%; top: 8%; transform: rotate(10deg); animation-delay: -9s; }
+  .w5 { width: 84px; right: 6%; bottom: 6%; animation-delay: -4s; }
+  .w6 { width: 76px; left: 46%; bottom: 4%; transform: rotate(-8deg); animation-delay: -11s; }
+  @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -18px; } }
+
+  /* 3B sahne */
+  .ph-stage-wrap { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .ph-stage { position: relative; width: min(100%, 560px); height: 480px; perspective: 1400px; transform-style: preserve-3d; }
+  .ph-card {
+    position: absolute; inset: 0 auto auto 0; width: 80%; background: #fff; color: var(--aw-color-text-heading);
+    border: 1px solid #e5e7eb; border-radius: 22px; padding: 18px 18px 14px;
+    box-shadow: 0 30px 60px -28px rgba(20, 23, 43, .35);
+    will-change: transform;
+  }
+  .ph-card { opacity: 0; transition: transform .9s cubic-bezier(.2, .7, .2, 1), opacity .6s ease; }
+  .ph-card[data-pos="0"] { transform: translate3d(0, 30px, 0) rotateY(-10deg) rotateX(3deg); opacity: 1; z-index: 4; }
+  .ph-card[data-pos="1"] { transform: translate3d(42px, 4px, -100px) rotateY(-10deg) rotateX(3deg); opacity: 1; z-index: 3; }
+  .ph-card[data-pos="2"] { transform: translate3d(42px, 4px, -100px) rotateY(-10deg) rotateX(3deg); z-index: 2; }
+  .ph-card[data-pos="3"] { transform: translate3d(42px, 4px, -100px) rotateY(-10deg) rotateX(3deg); z-index: 1; }
+  /* Son sıradaki kart, az önce öne gelen kartın solundan süzülerek çıkar */
+  .ph-card[data-pos="4"] { transform: translate3d(-46px, 44px, 80px) rotateY(-10deg) rotateX(3deg); z-index: 5; }
+  .ph-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: #fff; opacity: 0; pointer-events: none; transition: opacity .9s ease; }
+  .ph-card[data-pos="1"]::after { opacity: .4; }
+  .ph-card header { display: flex; justify-content: space-between; align-items: center; font-size: 1.16rem; }
+  .ph-card header span { color: rgb(42 45 68 / 60%); font-size: 0.98rem; }
+  .ph-card { height: 430px; display: flex; flex-direction: column; }
+  .ph-card footer { margin-top: auto; padding-top: 10px; }
+  .hero-install { display: inline-flex; align-items: center; justify-content: center; padding: 0 22px; min-height: 48px; border-radius: 999px; border: 1px solid #d6dbe1; background: rgb(255 255 255 / 80%); color: #14172b; font-weight: 700; transition: border-color .2s, background-color .2s; }
+  .hero-install:hover { border-color: #14172b; background: #fff; }
+  /* WhatsApp yeşili; resmî #25D366 krem zeminde okunmayacak kadar açık, bu yüzden bir ton koyusu */
+  .wa-green { color: #16a34a; }
+  .chip { display: inline-block; font-size: 0.92rem; font-weight: 700; color: #0b7a75; background: #e8f3f1; border-radius: 999px; padding: 4px 10px; }
+
+  .cal { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; }
+  .cal > div { background: #f6f3ec; border-radius: 10px; padding: 6px; min-height: 175px; }
+  .cal i { display: block; font-style: normal; font-size: 0.8rem; font-weight: 600; color: rgb(42 45 68 / 60%); margin-bottom: 6px; }
+  .cal p { margin: 0 0 5px; border-radius: 6px; padding: 5px 6px; font-size: 0.86rem; font-weight: 600; line-height: 1.25; background: #eef0f2; border-inline-start: 3px solid #14172b; }
+  .cal p.ok { background: #e8f3f1; color: #0b7a75; border-color: #0b7a75; }
+  .cal p.wait { background: #fbf1d4; color: #7a5a00; border-color: #e6b422; }
+  .cal p.day { background: rgb(229 80 47 / 14%); color: #c2410c; border-color: rgb(229 80 47 / 40%); }
+
+  .wa { position: relative; margin-top: 12px; background: #f6f3ec; border-radius: 14px; padding: 12px; display: grid; gap: 10px; min-height: 270px; align-content: start; }
+  .wa .b { padding: 9px 11px; border-radius: 12px; font-size: 0.98rem; max-width: 88%; }
+  .wa .you { background: #fff; border-bottom-left-radius: 3px; }
+  .wa .me { background: #cfe3df; justify-self: end; border-bottom-right-radius: 3px; font-weight: 600; }
+  .wa .plan { background: #fff; border-radius: 10px; padding: 9px 11px; border-inline-start: 4px solid #14172b; }
+  .wa .plan b { display: block; font-size: 0.98rem; }
+  .wa .plan span { font-size: 0.88rem; color: rgb(42 45 68 / 60%); }
+  .stamp { position: absolute; left: 16px; bottom: 14px; border: 3px double rgb(229 80 47 / 55%); color: #c2410c; border-radius: 10px; padding: 5px 12px; font-weight: 800; font-size: 0.98rem; letter-spacing: .14em; transform: rotate(-9deg); background: rgb(255 255 255 / 85%); }
+  .btnwa { background: #0b7a75; color: #fff; text-align: center; border-radius: 9px; padding: 8px; font-weight: 700; font-size: 0.98rem; }
+
+  .rep { margin-top: 12px; min-height: 270px; }
+  .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .nums > div { background: #f6f3ec; border-radius: 10px; padding: 10px 6px; text-align: center; }
+  .nums b { display: block; font-size: 1.83rem; }
+  .nums span { font-size: 0.85rem; color: rgb(42 45 68 / 65%); }
+  .bars { display: flex; align-items: flex-end; gap: 8px; height: 90px; margin-top: 14px; }
+  .bars i { flex: 1; background: #f6cdbf; border-radius: 6px 6px 0 0; }
+  .bars i:last-child { background: rgb(229 80 47 / 55%); }
+
+  /* Uygulama kartı: telefon çerçevesinde uygulama. Rakamlar ve isimler örnektir. */
+  .phone-wrap { position: relative; margin-top: 6px; display: flex; justify-content: center; flex: 1; }
+  .phone { position: relative; width: 214px; height: 330px; border: 7px solid #14172b; border-radius: 36px; background: #fff; overflow: hidden; box-shadow: 0 0 0 1.5px #3b3f58, 0 30px 44px -22px rgba(20, 23, 43, .55); }
+  .btn-side { position: absolute; width: 3px; background: #2a2d44; border-radius: 2px; }
+  .btn-side.s1 { right: -10px; top: 70px; height: 34px; } .btn-side.s2 { left: -10px; top: 62px; height: 22px; }
+  .phone .notch { position: absolute; top: 5px; left: 50%; width: 58px; height: 15px; transform: translateX(-50%); background: #14172b; border-radius: 10px; z-index: 3; }
+  .glare { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(125deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,0) 36%); }
+  .screen { height: 100%; display: flex; flex-direction: column; gap: 7px; padding: 6px 10px 0; position: relative; }
+  .sbar { display: flex; justify-content: space-between; align-items: center; height: 14px; padding: 0 4px; }
+  .sbar b { font-size: .62rem; }
+  .sig { display: inline-flex; align-items: flex-end; gap: 2px; } .sig i { width: 3px; background: #14172b; border-radius: 1px; } .sig i:nth-child(1) { height: 4px; } .sig i:nth-child(2) { height: 6px; } .sig i:nth-child(3) { height: 8px; }
+  .sig u { width: 14px; height: 7px; border: 1.5px solid #14172b; border-radius: 2.5px; margin-left: 3px; background: linear-gradient(90deg, #14172b 70%, transparent 70%); }
+  .ab { display: flex; align-items: center; gap: 6px; }
+  .ab .lg svg { width: 20px; height: 20px; display: block; }
+  .ab b { font-size: .95rem; flex: 1; }
+  .ab .av { width: 22px; height: 22px; border-radius: 50%; background: #e8f3f1; color: #0b7a75; font-size: .56rem; font-weight: 800; display: grid; place-items: center; }
+  .hi { display: grid; gap: 1px; } .hi b { font-size: .86rem; } .hi span { font-size: .64rem; color: rgb(42 45 68 / 62%); }
+  .wk { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .wk span { display: grid; justify-items: center; font-size: .56rem; font-weight: 700; color: rgb(42 45 68 / 55%); background: #f4f6f8; border-radius: 9px; padding: 4px 0; }
+  .wk b { font-size: .78rem; color: #14172b; }
+  .wk .on { background: #0b7a75; color: rgba(255,255,255,.8); } .wk .on b { color: #fff; }
+  .pl { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+  .pl li { min-width: 0; display: flex; align-items: center; gap: 7px; border: 1px solid #eef0f2; border-radius: 11px; padding: 5px 6px; }
+  .pl img { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; flex: none; }
+  .pl li > div { flex: 1; min-width: 0; overflow: hidden; }
+  .pl li b { display: block; font-size: .68rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pl li > div span { display: flex; align-items: center; gap: 4px; font-size: .58rem; color: rgb(42 45 68 / 60%); }
+  .pl em { width: 6px; height: 6px; border-radius: 50%; flex: none; }
+  .pl .ig { background: #e1306c; } .pl .fb { background: #1877f2; } .pl .gb { background: #4285f4; }
+  .st { flex: none; font-size: .54rem; font-weight: 800; border-radius: 999px; padding: 3px 6px; }
+  .st.ok { background: #e8f3f1; color: #0b7a75; } .st.wait { background: #fbf1d4; color: #7a5a00; } .st.plan { background: #eef0f2; color: rgb(42 45 68 / 75%); }
+  .pn { margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #eef0f2; padding: 6px 0 2px; }
+  .pn span { display: grid; justify-items: center; gap: 1px; font-size: .52rem; font-weight: 600; color: rgb(42 45 68 / 50%); }
+  .pn svg { width: 15px; height: 15px; } .pn .on { color: #0b7a75; font-weight: 800; }
+  .hbar { align-self: center; width: 70px; height: 4px; border-radius: 3px; background: #14172b; margin: 3px 0 6px; }
+  .toast { position: absolute; right: 2%; top: 14%; z-index: 4; display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 8px 11px; box-shadow: 0 16px 26px -14px rgba(20, 23, 43, .4); }
+  .toast .td { width: 22px; height: 22px; border-radius: 50%; background: #25d366; flex: none; box-shadow: inset 0 0 0 5px #25d366, inset 0 0 0 7px #fff; }
+  .toast b { display: block; font-size: .72rem; } .toast div > span { font-size: .62rem; color: rgb(42 45 68 / 60%); }
+  .pbadge { position: absolute; background: #fff; border: 1px solid #e5e7eb; border-radius: 999px; padding: 6px 11px; font-size: .74rem; font-weight: 700; box-shadow: 0 14px 24px -14px rgba(20, 23, 43, .35); white-space: nowrap; }
+  .pbadge.b2 { left: 1%; bottom: 20%; color: #0b7a75; z-index: 4; }
+  .compose { margin-top: 12px; }
+  .compose img { width: 100%; height: 175px; object-fit: cover; border-radius: 12px; display: block; }
+  .cap { margin: 10px 0 8px; font-size: 1.02rem; min-height: 2.6em; line-height: 1.35; }
+  .caret { display: inline-block; width: 2px; height: 1em; background: #0b7a75; margin-left: 2px; vertical-align: -2px; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .chans { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chans span { display: inline-flex; align-items: center; gap: 5px; font-size: 0.84rem; font-weight: 600; background: #f6f3ec; border-radius: 999px; padding: 4px 9px; }
+  .chans em { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .chans .ig { background: #e1306c; } .chans .fb { background: #1877f2; } .chans .gb { background: #4285f4; }
+  .cal img { width: 100%; height: 40px; object-fit: cover; border-radius: 6px; margin-bottom: 4px; display: block; }
+  .wa .plan { display: flex; gap: 9px; align-items: center; }
+  .wa .plan img { width: 46px; height: 46px; object-fit: cover; border-radius: 8px; flex: none; }
+  .top { display: flex; gap: 10px; align-items: center; margin-top: 10px; background: #f6f3ec; border-radius: 10px; padding: 8px; }
+  .top img { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; flex: none; }
+  .top b { display: block; font-size: 0.95rem; }
+  .top span { font-size: 0.88rem; color: rgb(42 45 68 / 65%); }
+  .rep .bars { height: 64px; margin-top: 10px; }
+
+  .ph-dots { display: flex; gap: 8px; margin-top: 6px; }
+  .ph-dots { align-items: center; }
+  .ph-dots button:hover:not(.on) { background: #b9b2a0; }
+  .ph-dots button { width: 9px; height: 9px; border-radius: 999px; border: 0; background: #d9d3c3; cursor: pointer; padding: 0; transition: width .3s, background .3s; }
+  .ph-dots button.on { width: 26px; background: #0b7a75; }
+
+  @media (max-width: 1023px) { .ph-stage { height: 480px; } }
+  @media (max-width: 520px) { .ph-stage { height: 470px; width: 100%; } .ph-card { width: 90%; } .ph-card[data-pos="1"], .ph-card[data-pos="2"], .ph-card[data-pos="3"] { transform: translate3d(28px, 4px, -90px) rotateY(-8deg); } }
+  @media (prefers-reduced-motion: reduce) { .w { animation: none; } .ph-card { transition: none; } }
+</style>
+
+<script>
+  const stage = document.getElementById('ph-stage');
+  if (stage) {
+    const cards = Array.from(stage.querySelectorAll<HTMLElement>('.ph-card'));
+    const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('.ph-dots button'));
+    const typeEl = document.getElementById('ph-type');
+    const text = 'Yeni sezon keten gömlekler mağazada. İlk 50 siparişe ücretsiz kargo!';
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let front = 0;
+    let typer: number | undefined;
+    const typeOut = () => {
+      if (!typeEl) return;
+      window.clearInterval(typer);
+      if (reduce) {
+        typeEl.textContent = text;
+        return;
+      }
+      let i = 0;
+      typeEl.textContent = '';
+      typer = window.setInterval(() => {
+        i += 1;
+        typeEl.textContent = text.slice(0, i);
+        if (i >= text.length) window.clearInterval(typer);
+      }, 45);
+    };
+    const render = () => {
+      cards.forEach((c, i) => c.setAttribute('data-pos', String((i - front + cards.length) % cards.length)));
+      dots.forEach((d, i) => {
+        d.classList.toggle('on', i === front);
+        d.setAttribute('aria-pressed', i === front ? 'true' : 'false');
+      });
+      // Yazma animasyonu yalnızca "Yeni gönderi" kartı öndeyken yeniden başlar
+      if (cards[front].querySelector('#ph-type')) typeOut();
+    };
+    const next = () => {
+      front = (front + 1) % cards.length;
+      render();
+    };
+    let timer: number | undefined;
+    const start = () => {
+      if (reduce) return;
+      window.clearInterval(timer);
+      timer = window.setInterval(next, 5200);
+    };
+    const stop = () => {
+      if (timer) window.clearInterval(timer);
+    };
+    dots.forEach((d) =>
+      d.addEventListener('click', () => {
+        stop();
+        front = Number(d.dataset.go);
+        render();
+        start();
+      })
+    );
+    typeOut();
+    start();
+  }
+</script>

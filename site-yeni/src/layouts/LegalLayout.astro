@@ -1,0 +1,30 @@
+---
+// Gizlilik ve kullanım koşulları gibi uzun metin sayfaları.
+import Layout from '~/layouts/PageLayout.astro';
+
+const { title, description = '', updated = '[TARİH]', draft = true } = Astro.props;
+---
+
+<Layout metadata={{ title: `${title}`, description }}>
+  <article class="legal not-prose">
+    <div class="legal-in">
+      {draft && <p class="legal-draft">Taslak metin. Şirket bilgileri eklendiğinde ve hukuki inceleme tamamlandığında yürürlüğe girer.</p>}
+      <h1>{title}</h1>
+      <p class="legal-date">Son güncelleme: {updated}</p>
+      <slot />
+    </div>
+  </article>
+</Layout>
+
+<style is:global>
+  .legal { background: #fff; padding: 72px 20px 96px; }
+  .legal .legal-in { max-width: 760px; margin: 0 auto; color: rgb(42 45 68 / 88%); font-size: 1rem; line-height: 1.7; }
+  .legal h1 { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; letter-spacing: -.02em; color: #14172b; margin: 0; line-height: 1.12; }
+  .legal h2 { font-size: 1.15rem; font-weight: 800; color: #14172b; margin: 36px 0 8px; }
+  .legal p { margin: 10px 0 0; }
+  .legal ul { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 6px; list-style: disc; }
+  .legal a { color: #0b7a75; text-decoration: underline; }
+  .legal .legal-date { color: rgb(42 45 68 / 62%); font-size: .9rem; margin: 10px 0 24px; }
+  .legal .legal-draft { background: #fff7e0; border: 1px solid #f0dfa8; border-radius: 12px; padding: 10px 14px; font-size: .9rem; margin: 0 0 20px; }
+  @media (max-width: 700px) { .legal { padding: 48px 20px 64px; } }
+</style>

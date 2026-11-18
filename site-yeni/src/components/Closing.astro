@@ -1,0 +1,37 @@
+---
+import { APP_URL } from '~/navigation';
+---
+
+<section class="closing not-prose" id="basla">
+  <div class="wrap">
+    <div class="box">
+      <div class="txt">
+        <h2>Bu ayın planını Postacı’ya emanet edin.</h2>
+        <p>Hesabınızı açın, kanalları bağlayın ve onay bağlantısını bugün gönderin.</p>
+        <a class="go" href={`${APP_URL}/auth`}>Hemen başlayın</a>
+      </div>
+      <div class="pics" aria-hidden="true">
+        <img class="p1" src="/ornek/butik.jpg" alt="" width="700" height="520" loading="lazy" />
+        <img class="p2" src="/ornek/pasta.jpg" alt="" width="700" height="520" loading="lazy" />
+        <img class="p3" src="/ornek/yoga.jpg" alt="" width="700" height="520" loading="lazy" />
+        <span class="chip">Onaylandı ✓</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .closing { background: #fff; padding: 24px 0 88px; }
+  .closing .box { background: #fff; border: 1px solid #e5e7eb; border-radius: 28px; padding: 52px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px; align-items: center; overflow: hidden; }
+  .closing h2 { font-size: clamp(1.55rem, 2.6vw, 2.15rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; color: #14172b; margin: 0; }
+  .closing p { color: rgb(42 45 68 / 74%); font-size: 1rem; margin: 14px 0 24px; max-width: 460px; }
+  .closing .go { display: inline-flex; background: #14172b; color: #fff; font-weight: 700; padding: 15px 30px; border-radius: 999px; }
+  .closing .go:hover { background: #000; }
+  .closing .pics { position: relative; height: 280px; }
+  .closing .pics img { position: absolute; object-fit: cover; border-radius: 18px; border: 5px solid #fff; box-shadow: 0 18px 36px -18px rgb(20 23 43 / 45%); }
+  .closing .p1 { left: 0; top: 34px; width: 54%; height: 170px; transform: rotate(-6deg); }
+  .closing .p2 { right: 0; top: 0; width: 52%; height: 160px; transform: rotate(5deg); }
+  .closing .p3 { left: 24%; bottom: 0; width: 50%; height: 150px; transform: rotate(-2deg); }
+  .closing .chip { position: absolute; right: 8%; bottom: 14px; background: #e8f3f1; color: #0b7a75; border: 1px solid #cfe3df; font-weight: 800; font-size: .9rem; border-radius: 999px; padding: 8px 16px; box-shadow: 0 10px 20px -12px rgb(11 122 71 / 60%); }
+  @media (max-width: 860px) { .closing .box { grid-template-columns: 1fr; padding: 34px 24px; } .closing .pics { height: 240px; } }
+</style>

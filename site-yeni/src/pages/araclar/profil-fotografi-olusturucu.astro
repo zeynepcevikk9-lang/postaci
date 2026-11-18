@@ -1,0 +1,22 @@
+---
+import ToolLayout from '~/layouts/ToolLayout.astro';
+import ProfilePhoto from '~/components/ProfilePhoto.astro';
+
+const faq: [string, string][] = [
+  ['Profil fotoğrafı oluşturucu ne işe yarar?', 'Fotoğrafınızı kare ya da daire olarak kırpar ve sosyal medya profillerine yüklemeye hazır, yüksek çözünürlüklü bir PNG verir.'],
+  ['Bu aracı kullanmak ücretsiz mi?', 'Evet. Kayıt ya da kredi kartı gerekmez.'],
+  ['Fotoğrafım bir yere yükleniyor mu?', 'Hayır. İşlem tamamen tarayıcınızda yapılır; fotoğraf sunucuya gönderilmez ve saklanmaz.'],
+  ['Hangi platformlarda kullanabilirim?', 'Instagram, Facebook, LinkedIn, YouTube, TikTok, X ve diğer platformlarda. Hepsi kare ya da dairesel profil fotoğrafı kabul eder.'],
+  ['Çıktı kaç piksel?', '1080 × 1080 piksel PNG. Platformlar bunu kendileri küçültür.'],
+];
+---
+
+<ToolLayout
+  slug="profil-fotografi-olusturucu"
+  title="Profil fotoğrafı oluşturucu"
+  description="Fotoğrafınızı kare ya da daire kırpın, 1080 × 1080 PNG indirin. Instagram, Facebook, LinkedIn ve diğer platformlar için. Ücretsiz."
+  sub="Fotoğrafınızı yükleyin, konumlandırın ve profil fotoğrafınız olarak indirin."
+  faq={faq}
+>
+  <ProfilePhoto platform="genel" />
+</ToolLayout>

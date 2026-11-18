@@ -1,0 +1,245 @@
+---
+// Ücretsiz araç: Özel gün takvimi. Resmî tatiller, anma ve kutlama günleri, alışveriş günleri.
+// Liste sayfa üretilirken hazırlanır (arama motorları görür); filtre, .ics indirme ve yazdırma tarayıcıda çalışır.
+import Layout from '~/layouts/PageLayout.astro';
+import ToolHero from '~/components/ToolHero.astro';
+import Closing from '~/components/Closing.astro';
+import ToolBridge from '~/components/ToolBridge.astro';
+import ToolMore from '~/components/ToolMore.astro';
+
+const YEAR = 2027;
+
+const faq: [string, string][] = [
+  ['Özel gün takvimi ne işe yarar?', 'Resmî tatilleri, bayramları ve alışveriş günlerini tek listede gösterir. Gönderi planınızı bu günlere göre önceden hazırlamanız için yazılmıştır.'],
+  ['Bu aracı kullanmak ücretsiz mi?', 'Evet. Kayıt ya da kredi kartı gerekmez.'],
+  ['Takvimime nasıl eklerim?', '“Takvime ekle (.ics)” düğmesiyle bir dosya indirin; Google Takvim, Apple Takvim ve Outlook bu dosyayı açar. Yalnızca bir türü eklemek için önce üstteki filtreden o türü seçin.'],
+  ['Bayram tarihleri nereden alınıyor?', 'Dinî günler Diyanet İşleri Başkanlığı’nın yıllık takvimine göredir. Her yıl yeni takvim yayımlandığında güncelleriz.'],
+  ['Eksik bir gün var, ekleyebilir misiniz?', 'Listeyi sade tutmak için yaygın günleri seçtik. Eklememizi istediğiniz bir gün varsa İletişim sayfasından yazın.'],
+];
+
+const metadata = {
+  title: `${YEAR} özel gün takvimi — ücretsiz indir`,
+  description: `${YEAR} yılı için resmî tatiller, bayramlar, anneler günü, sevgililer günü ve alışveriş günleri. Takvimine ekle (.ics) ya da PDF olarak kaydet.`,
+};
+
+type Category = 'tatil' | 'anma' | 'alisveris' | 'dini';
+type Day = { name: string; start: Date; end?: Date; cat: Category };
+
+const utc = (m: number, d: number) => new Date(Date.UTC(YEAR, m - 1, d));
+
+// Ayın n. belirli haftanın günü (0 Pazar … 6 Cumartesi)
+const nthWeekday = (month: number, weekday: number, n: number) => {
+  const first = utc(month, 1).getUTCDay();
+  return utc(month, 1 + ((weekday - first + 7) % 7) + (n - 1) * 7);
+};
+
+const addDays = (date: Date, days: number) => new Date(date.getTime() + days * 86400000);
+
+// Dinî günler: Diyanet İşleri Başkanlığı 2027 takvimine göre. Her yıl yeniden doğrulanmalı.
+const days: Day[] = [
+  { name: 'Yılbaşı', start: utc(1, 1), cat: 'tatil' },
+  { name: 'Ramazan ayı başlangıcı', start: utc(2, 8), cat: 'dini' },
+  { name: 'Sevgililer Günü', start: utc(2, 14), cat: 'alisveris' },
+  { name: 'Dünya Kadınlar Günü', start: utc(3, 8), cat: 'anma' },
+  { name: 'Ramazan Bayramı arefesi (yarım gün)', start: utc(3, 8), cat: 'dini' },
+  { name: 'Ramazan Bayramı', start: utc(3, 9), end: utc(3, 11), cat: 'dini' },
+  { name: 'Çanakkale Zaferi ve Şehitleri Anma Günü', start: utc(3, 18), cat: 'anma' },
+  { name: 'Ulusal Egemenlik ve Çocuk Bayramı', start: utc(4, 23), cat: 'tatil' },
+  { name: 'Emek ve Dayanışma Günü', start: utc(5, 1), cat: 'tatil' },
+  { name: 'Anneler Günü', start: nthWeekday(5, 0, 2), cat: 'alisveris' },
+  { name: 'Kurban Bayramı arefesi (yarım gün)', start: utc(5, 15), cat: 'dini' },
+  { name: 'Kurban Bayramı', start: utc(5, 16), end: utc(5, 19), cat: 'dini' },
+  { name: 'Atatürk’ü Anma, Gençlik ve Spor Bayramı', start: utc(5, 19), cat: 'tatil' },
+  { name: 'Babalar Günü', start: nthWeekday(6, 0, 3), cat: 'alisveris' },
+  { name: 'Demokrasi ve Millî Birlik Günü', start: utc(7, 15), cat: 'tatil' },
+  { name: 'Zafer Bayramı', start: utc(8, 30), cat: 'tatil' },
+  { name: 'Cumhuriyet Bayramı arefesi (yarım gün)', start: utc(10, 28), cat: 'tatil' },
+  { name: 'Cumhuriyet Bayramı', start: utc(10, 29), cat: 'tatil' },
+  { name: 'Atatürk’ü Anma Günü', start: utc(11, 10), cat: 'anma' },
+  { name: '11.11 indirim günü', start: utc(11, 11), cat: 'alisveris' },
+  { name: 'Öğretmenler Günü', start: utc(11, 24), cat: 'anma' },
+  { name: 'Black Friday', start: addDays(nthWeekday(11, 4, 4), 1), cat: 'alisveris' },
+  { name: 'Yılbaşı gecesi', start: utc(12, 31), cat: 'alisveris' },
+].sort((a, b) => a.start.getTime() - b.start.getTime());
+
+const categories: { key: Category; label: string }[] = [
+  { key: 'tatil', label: 'Resmî tatil' },
+  { key: 'dini', label: 'Dinî günler' },
+  { key: 'anma', label: 'Anma ve kutlama' },
+  { key: 'alisveris', label: 'Alışveriş günleri' },
+];
+const catLabel = Object.fromEntries(categories.map((c) => [c.key, c.label]));
+
+const monthName = (d: Date) => d.toLocaleDateString('tr-TR', { month: 'long', timeZone: 'UTC' });
+const dayText = (day: Day) => {
+  const a = day.start.getUTCDate();
+  const weekday = day.start.toLocaleDateString('tr-TR', { weekday: 'long', timeZone: 'UTC' });
+  if (!day.end) return { num: String(a), sub: weekday };
+  const b = day.end.getUTCDate();
+  return { num: `${a}–${b}`, sub: `${weekday} – ${day.end.toLocaleDateString('tr-TR', { weekday: 'long', timeZone: 'UTC' })}` };
+};
+
+const months = Array.from({ length: 12 }, (_, i) => ({
+  name: monthName(utc(i + 1, 1)),
+  items: days.filter((d) => d.start.getUTCMonth() === i),
+})).filter((m) => m.items.length);
+
+// .ics için sade veri
+const ics = days.map((d) => ({
+  name: d.name,
+  start: d.start.toISOString().slice(0, 10).replaceAll('-', ''),
+  end: addDays(d.end ?? d.start, 1).toISOString().slice(0, 10).replaceAll('-', ''),
+}));
+---
+
+<Layout metadata={metadata}>
+  <div class="no-print">
+    <ToolHero slug="ozel-gun-takvimi" title={`${YEAR} özel gün takvimi`} sub="Resmî tatiller, bayramlar ve alışveriş günleri bir arada. Takvimine ekle ya da PDF olarak kaydet; gönderi planını bu günlere göre yap." />
+  </div>
+
+  <section class="gun not-prose" id="arac">
+    <div class="wrap">
+      <div class="bar no-print">
+        <div class="filters" role="group" aria-label="Gün türü">
+          <button type="button" class="f on" data-cat="all">Tümü</button>
+          {categories.map((c) => <button type="button" class="f" data-cat={c.key}>{c.label}</button>)}
+        </div>
+        <div class="acts">
+          <button type="button" class="act" id="ics-btn">Takvime ekle (.ics)</button>
+          <button type="button" class="act" id="print-btn">PDF olarak kaydet</button>
+        </div>
+      </div>
+
+      <h2 class="print-title">{YEAR} özel gün takvimi — Postacı</h2>
+
+      <div class="months">
+        {months.map((m) => (
+          <div class="month">
+            <h3>{m.name}</h3>
+            <ul>
+              {m.items.map((d) => {
+                const t = dayText(d);
+                return (
+                  <li data-cat={d.cat}>
+                    <span class="num">{t.num}</span>
+                    <span class="what">
+                      <b>{d.name}</b>
+                      <small>{t.sub}</small>
+                    </span>
+                    <span class={`tag c-${d.cat}`}>{catLabel[d.cat]}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <p class="note">
+        Dinî günler Diyanet İşleri Başkanlığı {YEAR} takvimine göredir. Anneler Günü mayısın ikinci, Babalar Günü haziranın üçüncü pazarıdır;
+        Black Friday kasımın dördüncü perşembesinden sonraki cumadır. Arife günleri yarım gündür.
+      </p>
+    </div>
+  </section>
+
+  <div class="no-print">
+    <ToolBridge slug="ozel-gun-takvimi" />
+    <ToolMore current="ozel-gun-takvimi" faq={faq} />
+    <Closing />
+  </div>
+</Layout>
+
+<script define:vars={{ events: ics, year: YEAR }}>
+  const escapeText = (s) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,');
+
+  document.querySelectorAll('.gun .f').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.gun .f').forEach((b) => b.classList.toggle('on', b === btn));
+      const cat = btn.getAttribute('data-cat');
+      document.querySelectorAll('.gun .month').forEach((month) => {
+        let visible = 0;
+        month.querySelectorAll('li').forEach((li) => {
+          const show = cat === 'all' || li.getAttribute('data-cat') === cat;
+          li.hidden = !show;
+          if (show) visible++;
+        });
+        month.hidden = visible === 0;
+      });
+    });
+  });
+
+  document.getElementById('ics-btn')?.addEventListener('click', () => {
+    // Yalnızca seçili türdeki günler indirilir
+    const active = document.querySelector('.gun .f.on')?.getAttribute('data-cat') || 'all';
+    const names = new Set();
+    document.querySelectorAll('.gun li').forEach((li) => {
+      if (active === 'all' || li.getAttribute('data-cat') === active) names.add(li.querySelector('b').textContent);
+    });
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Postaci//Ozel Gun Takvimi//TR', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + year + ' Özel Gün Takvimi'];
+    // UID, filtreden bağımsız sabit sıra numarasıdır; aynı gün iki kez eklenirse takvim tekrar etmez
+    events
+      .map((e, i) => ({ ...e, i }))
+      .filter((e) => names.has(e.name))
+      .forEach((e) => {
+        lines.push(
+          'BEGIN:VEVENT',
+          'UID:ozel-gun-' + year + '-' + e.i + '@postaci',
+          'DTSTAMP:' + stamp,
+          'DTSTART;VALUE=DATE:' + e.start,
+          'DTEND;VALUE=DATE:' + e.end,
+          'SUMMARY:' + escapeText(e.name),
+          'TRANSP:TRANSPARENT',
+          'END:VEVENT'
+        );
+      });
+    lines.push('END:VCALENDAR');
+    const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'ozel-gun-takvimi-' + year + '.ics';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById('print-btn')?.addEventListener('click', () => window.print());
+</script>
+
+<style is:global>
+  .gun { background: #fff; padding: 8px 0 88px; }
+  .gun .bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  .gun .filters, .gun .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .gun .f { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #e5e7eb; background: #fff; color: rgb(42 45 68 / 80%); font-weight: 700; font-size: .85rem; cursor: pointer; }
+  .gun .f.on { background: #14172b; border-color: #14172b; color: #fff; }
+  .gun .act { height: 38px; padding: 0 16px; border-radius: 10px; border: 1px solid #e5e7eb; background: #fff; color: #14172b; font-weight: 700; font-size: .85rem; cursor: pointer; }
+  .gun .act:hover { border-color: #14172b; }
+  .gun .print-title { display: none; }
+  .gun .months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
+  .gun .month { background: #fff; border: 1px solid #e5e7eb; border-radius: 20px; padding: 20px; break-inside: avoid; }
+  .gun .month[hidden], .gun li[hidden] { display: none; }
+  .gun .month h3 { font-size: 1.05rem; font-weight: 800; color: #14172b; text-transform: capitalize; margin: 0 0 12px; }
+  .gun ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .gun li { display: grid; grid-template-columns: 52px 1fr; gap: 6px 12px; align-items: start; padding-top: 10px; border-top: 1px solid #eef0f2; }
+  .gun li:first-child { border-top: 0; padding-top: 0; }
+  .gun .num { font-weight: 800; font-size: 1.05rem; color: #c2410c; font-variant-numeric: tabular-nums; line-height: 1.25; }
+  .gun .what b { display: block; font-size: .92rem; color: #14172b; line-height: 1.3; }
+  .gun .what small { display: block; color: rgb(42 45 68 / 62%); font-size: .8rem; text-transform: capitalize; }
+  .gun .tag { grid-column: 2; justify-self: start; font-size: .72rem; font-weight: 700; border-radius: 999px; padding: 2px 9px; background: #f3fbf6; color: rgb(42 45 68 / 80%); }
+  .gun .c-tatil { background: rgb(229 80 47 / 14%); color: #c2410c; }
+  .gun .note { margin: 24px 0 0; font-size: .85rem; color: rgb(42 45 68 / 66%); max-width: 760px; }
+  @media (max-width: 960px) { .gun .months { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .gun .months { grid-template-columns: 1fr; } .gun { padding-bottom: 56px; } }
+
+  @media print {
+    header.sh, footer.sf, .no-print { display: none !important; }
+    .gun { background: #fff; padding: 0; }
+    .gun .print-title { display: block; font-size: 1.3rem; font-weight: 800; margin: 0 0 14px; }
+    .gun .months { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .gun .month { border-radius: 8px; padding: 10px; }
+    .gun .tag { display: none; }
+    .gun .note { font-size: .7rem; margin-top: 10px; }
+  }
+</style>

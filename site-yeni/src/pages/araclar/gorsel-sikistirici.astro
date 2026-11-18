@@ -1,0 +1,146 @@
+---
+import ToolLayout from '~/layouts/ToolLayout.astro';
+
+const faq: [string, string][] = [
+  ['Görsel sıkıştırıcı ne işe yarar?', 'Görselin dosya boyutunu küçültür. Daha küçük dosya, daha hızlı yüklenen sayfa ve gönderi demektir.'],
+  ['Kalite düşer mi?', 'Küçültme, kalite ayarına bağlıdır. 80–90 aralığı çoğu fotoğraf için gözle fark edilmeyecek bir sonuç verir. Önizlemeye bakıp ayarı değiştirebilirsiniz.'],
+  ['Görselim bir yere yükleniyor mu?', 'Hayır. İşlem tamamen tarayıcınızda yapılır; görsel sunucuya gönderilmez ve saklanmaz.'],
+  ['Hangi biçimler destekleniyor?', 'Girdi olarak PNG, JPG ve WebP; çıktı olarak JPG ve WebP. Şeffaf alanlı PNG’yi JPG’ye çevirirseniz şeffaflık beyaz olur.'],
+  ['Bu aracı kullanmak ücretsiz mi?', 'Evet. Kayıt ya da kredi kartı gerekmez.'],
+];
+---
+
+<ToolLayout
+  slug="gorsel-sikistirici"
+  title="Görsel sıkıştırıcı"
+  description="Görselin dosya boyutunu tarayıcınızda küçültün. JPG veya WebP, ayarlanabilir kalite. Ücretsiz, görsel cihazınızdan çıkmaz."
+  sub="Görselinizi seçin, kaliteyi ayarlayın ve daha küçük dosyayı indirin."
+  faq={faq}
+>
+  <label for="c-file">Görsel</label>
+  <input id="c-file" type="file" accept="image/png,image/jpeg,image/webp" />
+  <p class="hint">PNG, JPG veya WebP. Görsel cihazınızdan çıkmaz.</p>
+
+  <div class="grid">
+    <div>
+      <label for="c-fmt">Çıktı biçimi</label>
+      <select id="c-fmt"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select>
+    </div>
+    <div>
+      <label for="c-q">Kalite: <b id="c-qv">80</b></label>
+      <input id="c-q" type="range" min="30" max="100" value="80" />
+    </div>
+    <div>
+      <label for="c-max">En fazla genişlik (px, isteğe bağlı)</label>
+      <input id="c-max" type="text" inputmode="numeric" placeholder="örn. 1600" />
+    </div>
+  </div>
+
+  <p id="c-msg" class="msg" role="status"></p>
+  <div id="c-out" hidden>
+    <div class="res">
+      <div><b id="c-before">—</b><span>önce</span></div>
+      <div><b id="c-after">—</b><span>sonra</span></div>
+      <div><b id="c-saved">—</b><span>tasarruf</span></div>
+    </div>
+    <img id="c-prev" alt="Sıkıştırılmış görsel önizlemesi" />
+    <button type="button" class="btn" id="c-dl">Görseli indir</button>
+  </div>
+</ToolLayout>
+
+<script>
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const file = $<HTMLInputElement>('c-file');
+  const fmt = $<HTMLSelectElement>('c-fmt');
+  const q = $<HTMLInputElement>('c-q');
+  const max = $<HTMLInputElement>('c-max');
+  const msg = $('c-msg');
+  const out = $('c-out');
+  const prev = $<HTMLImageElement>('c-prev');
+  let bitmap: ImageBitmap | null = null;
+  let name = 'gorsel';
+  let blobUrl = '';
+  let blob: Blob | null = null;
+  let origSize = 0;
+
+  const size = (n: number) => (n > 1048576 ? (n / 1048576).toFixed(2).replace('.', ',') + ' MB' : Math.round(n / 1024) + ' KB');
+
+  const run = () => {
+    if (!bitmap) return;
+    $('c-qv').textContent = q.value;
+    const limit = Number(max.value.replace(/\D/g, '')) || 0;
+    const scale = limit && bitmap.width > limit ? limit / bitmap.width : 1;
+    const w = Math.round(bitmap.width * scale);
+    const h = Math.round(bitmap.height * scale);
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext('2d')!;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, h);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(bitmap, 0, 0, w, h);
+    c.toBlob(
+      (b) => {
+        if (!b) return;
+        blob = b;
+        if (blobUrl) URL.revokeObjectURL(blobUrl);
+        blobUrl = URL.createObjectURL(b);
+        prev.src = blobUrl;
+        $('c-before').textContent = size(origSize);
+        $('c-after').textContent = size(b.size);
+        const saved = Math.round((1 - b.size / origSize) * 100);
+        $('c-saved').textContent = saved > 0 ? `%${saved}` : 'yok';
+        msg.textContent = saved > 0 ? '' : 'Sonuç özgün dosyadan küçük çıkmadı. Kaliteyi düşürmeyi ya da bir genişlik sınırı girmeyi deneyin; özgün dosya zaten sıkıştırılmış olabilir.';
+        msg.style.color = '#8a6a00';
+        out.hidden = false;
+      },
+      fmt.value,
+      Number(q.value) / 100
+    );
+  };
+
+  file.addEventListener('change', async () => {
+    msg.textContent = '';
+    const f = file.files?.[0];
+    if (!f) return;
+    if (!/^image\/(png|jpeg|webp)$/.test(f.type)) {
+      msg.textContent = 'Lütfen PNG, JPG veya WebP bir görsel seçin.';
+      return;
+    }
+    try {
+      bitmap?.close();
+      bitmap = await createImageBitmap(f);
+      origSize = f.size;
+      name = f.name.replace(/\.[^.]+$/, '') || 'gorsel';
+      run();
+    } catch {
+      msg.textContent = 'Görsel açılamadı. Başka bir dosya deneyin.';
+    }
+  });
+  [fmt, q, max].forEach((el) => el.addEventListener('input', run));
+  $('c-dl').addEventListener('click', () => {
+    if (!blob) return;
+    const a = document.createElement('a');
+    a.href = blobUrl;
+    a.download = `${name}-kucuk.${fmt.value === 'image/webp' ? 'webp' : 'jpg'}`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+</script>
+
+<style is:global>
+  .tool-card .hint { font-size: .8rem; color: rgb(42 45 68 / 62%); margin: 6px 0 0; }
+  .tool-card input[type='file'] { width: 100%; font: inherit; font-size: .9rem; padding: 10px; border: 1px dashed #cbd5d1; border-radius: 12px; background: #f3fbf6; }
+  .tool-card input[type='range'] { width: 100%; accent-color: #16a34a; }
+  .tool-card .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 18px; }
+  .tool-card .msg { min-height: 1.2em; font-size: .84rem; color: #b91c1c; margin: 10px 0 0; }
+  .tool-card #c-out { margin-top: 14px; display: grid; gap: 14px; justify-items: start; }
+  .tool-card #c-out[hidden] { display: none; }
+  .tool-card #c-prev { max-width: 100%; max-height: 360px; border: 1px solid #e5e7eb; border-radius: 12px; }
+  .tool-card .res { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; }
+  .tool-card .res div { background: #f3fbf6; border-radius: 14px; padding: 12px 14px; display: grid; }
+  .tool-card .res b { font-size: 1.2rem; font-weight: 800; color: #14172b; }
+  .tool-card .res span { font-size: .78rem; color: rgb(42 45 68 / 62%); }
+</style>

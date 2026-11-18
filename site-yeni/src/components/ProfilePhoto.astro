@@ -1,0 +1,155 @@
+---
+// Profil fotoğrafı oluşturucu: görseli kare ya da daire olarak kırpar, 1080×1080 indirir. Tarayıcıda çalışır.
+const { platform = 'profil' } = Astro.props as { platform?: string };
+---
+
+<div class="pp" data-platform={platform}>
+  <label for="pp-file">Fotoğraf</label>
+  <input id="pp-file" type="file" accept="image/png,image/jpeg,image/webp" />
+  <p class="pp-hint">PNG, JPG veya WebP. Fotoğraf cihazınızdan çıkmaz.</p>
+
+  <div class="pp-stage" hidden>
+    <div class="pp-view" id="pp-view">
+      <canvas id="pp-canvas" width="360" height="360"></canvas>
+    </div>
+    <div class="pp-ctrl">
+      <p class="pp-hint">Konumu değiştirmek için fotoğrafı sürükleyin.</p>
+      <label for="pp-zoom">Yakınlaştır</label>
+      <input id="pp-zoom" type="range" min="100" max="300" value="100" />
+      <label for="pp-shape">Biçim</label>
+      <select id="pp-shape">
+        <option value="circle">Daire (köşeler şeffaf)</option>
+        <option value="square">Kare</option>
+      </select>
+      <label for="pp-bg">Boş kalan yer</label>
+      <input id="pp-bg" type="color" value="#ffffff" />
+      <button type="button" class="btn" id="pp-dl">PNG indir (1080 × 1080)</button>
+    </div>
+  </div>
+  <p id="pp-msg" class="pp-msg" role="status"></p>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.pp');
+  if (root) {
+    const platform = root.dataset.platform || 'profil';
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const canvas = $<HTMLCanvasElement>('pp-canvas');
+    const view = $('pp-view');
+    const stage = root.querySelector<HTMLElement>('.pp-stage')!;
+    const zoom = $<HTMLInputElement>('pp-zoom');
+    const shape = $<HTMLSelectElement>('pp-shape');
+    const bg = $<HTMLInputElement>('pp-bg');
+    let bitmap: ImageBitmap | null = null;
+    let ox = 0; // merkezden kayma, çıktı karesine oranla (-1..1)
+    let oy = 0;
+
+    // size: çizim kenarı (piksel). Fotoğraf kareyi kaplayacak şekilde ölçeklenir, zoom ile büyütülür.
+    const render = (target: HTMLCanvasElement, size: number, withShape: boolean) => {
+      if (!bitmap) return;
+      target.width = size;
+      target.height = size;
+      const ctx = target.getContext('2d')!;
+      ctx.clearRect(0, 0, size, size);
+      if (withShape && shape.value === 'circle') {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+        ctx.clip();
+      }
+      ctx.fillStyle = bg.value;
+      ctx.fillRect(0, 0, size, size);
+      const base = Math.max(size / bitmap.width, size / bitmap.height);
+      const s = base * (Number(zoom.value) / 100);
+      const w = bitmap.width * s;
+      const h = bitmap.height * s;
+      // kaymayı fotoğrafın karenin dışına taşan payıyla sınırla
+      const maxX = Math.max(0, (w - size) / 2);
+      const maxY = Math.max(0, (h - size) / 2);
+      const x = (size - w) / 2 + Math.max(-1, Math.min(1, ox)) * maxX;
+      const y = (size - h) / 2 + Math.max(-1, Math.min(1, oy)) * maxY;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(bitmap, x, y, w, h);
+      if (withShape && shape.value === 'circle') ctx.restore();
+    };
+
+    const draw = () => {
+      render(canvas, 360, true);
+      view.classList.toggle('round', shape.value === 'circle');
+    };
+
+    $<HTMLInputElement>('pp-file').addEventListener('change', async (e) => {
+      $('pp-msg').textContent = '';
+      const f = (e.target as HTMLInputElement).files?.[0];
+      if (!f) return;
+      if (!/^image\/(png|jpeg|webp)$/.test(f.type)) {
+        $('pp-msg').textContent = 'Lütfen PNG, JPG veya WebP bir fotoğraf seçin.';
+        return;
+      }
+      try {
+        bitmap?.close();
+        bitmap = await createImageBitmap(f);
+        ox = 0;
+        oy = 0;
+        zoom.value = '100';
+        stage.hidden = false;
+        draw();
+      } catch {
+        $('pp-msg').textContent = 'Fotoğraf açılamadı. Başka bir dosya deneyin.';
+      }
+    });
+
+    [zoom, shape, bg].forEach((el) => el.addEventListener('input', draw));
+
+    // sürükleyerek konumlandırma
+    let drag: { x: number; y: number; ox: number; oy: number } | null = null;
+    canvas.addEventListener('pointerdown', (e) => {
+      drag = { x: e.clientX, y: e.clientY, ox, oy };
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!drag || !bitmap) return;
+      const rect = canvas.getBoundingClientRect();
+      // yaklaşık: tüm kayma aralığı yarım kenar uzunluğu kadar hareketle dolsun
+      ox = Math.max(-1, Math.min(1, drag.ox - ((e.clientX - drag.x) / rect.width) * 2));
+      oy = Math.max(-1, Math.min(1, drag.oy - ((e.clientY - drag.y) / rect.height) * 2));
+      draw();
+    });
+    canvas.addEventListener('pointerup', () => (drag = null));
+    canvas.addEventListener('pointercancel', () => (drag = null));
+
+    $('pp-dl').addEventListener('click', () => {
+      if (!bitmap) return;
+      const out = document.createElement('canvas');
+      render(out, 1080, true);
+      out.toBlob((blob) => {
+        if (!blob) return;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${platform}-profil-fotografi.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }, 'image/png');
+    });
+  }
+</script>
+
+<style is:global>
+  .pp .pp-hint { font-size: .8rem; color: rgb(42 45 68 / 62%); margin: 6px 0 0; }
+  .pp input[type='file'] { width: 100%; font: inherit; font-size: .9rem; padding: 10px; border: 1px dashed #cbd5d1; border-radius: 12px; background: #f3fbf6; }
+  .pp .pp-stage { display: grid; grid-template-columns: 360px 1fr; gap: 24px; margin-top: 20px; align-items: start; }
+  .pp .pp-stage[hidden] { display: none; }
+  .pp .pp-view { width: 360px; max-width: 100%; border-radius: 16px; overflow: hidden; background: repeating-conic-gradient(#f3f4f6 0% 25%, #fff 0% 50%) 50% / 16px 16px; border: 1px solid #e5e7eb; }
+  .pp .pp-view.round { border-radius: 50%; }
+  .pp canvas { display: block; width: 100%; height: auto; cursor: grab; touch-action: none; }
+  .pp canvas:active { cursor: grabbing; }
+  .pp .pp-ctrl { display: grid; gap: 6px; align-content: start; }
+  .pp .pp-ctrl label { margin-top: 8px; }
+  .pp .pp-ctrl input[type='range'] { width: 100%; accent-color: #16a34a; }
+  .pp .pp-ctrl input[type='color'] { width: 100%; height: 42px; padding: 3px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; cursor: pointer; }
+  .pp .pp-ctrl .btn { margin-top: 14px; justify-self: start; }
+  .pp .pp-msg { min-height: 1.2em; font-size: .84rem; color: #b91c1c; margin: 10px 0 0; }
+  @media (max-width: 760px) { .pp .pp-stage { grid-template-columns: 1fr; } .pp .pp-view { margin-inline: auto; } }
+</style>

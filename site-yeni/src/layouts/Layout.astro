@@ -1,0 +1,55 @@
+---
+import '~/assets/styles/tailwind.css';
+
+import { Font } from 'astro:assets';
+
+import { I18N } from 'astrowind:config';
+
+import CommonMeta from '~/components/common/CommonMeta.astro';
+import Favicons from '~/components/Favicons.astro';
+import CustomStyles from '~/components/CustomStyles.astro';
+import ApplyColorMode from '~/components/common/ApplyColorMode.astro';
+import Metadata from '~/components/common/Metadata.astro';
+import SiteVerification from '~/components/common/SiteVerification.astro';
+import Analytics from '~/components/common/Analytics.astro';
+import Intersect from '~/components/common/Intersect.astro';
+
+import type { MetaData as MetaDataType } from '~/types';
+
+export interface Props {
+  metadata?: MetaDataType;
+}
+
+const { metadata = {} } = Astro.props;
+const { language, textDirection } = I18N;
+---
+
+<!doctype html>
+<html lang={language} dir={textDirection} class="2xl:text-[20px]">
+  <head>
+    <CommonMeta />
+    <Favicons />
+    <Font cssVariable="--font-inter" preload />
+    <CustomStyles />
+    <ApplyColorMode />
+    <Metadata {...metadata} />
+    <SiteVerification />
+    <Analytics />
+
+    <meta name="theme-color" content="#fff" />
+    <meta name="color-scheme" content="light" />
+
+    <!-- Sayfa geçişi efekti (ClientRouter) bilinçli kapalı: menü ve araç komut dosyaları yalnızca ilk açılışta çalışıyor,
+         efektle başka sayfaya geçince menü ölüyordu. Site statik olduğu için tam sayfa yüklemesi yeterli. -->
+
+    <!-- Extra head content from pages: structured data, rel=prev/next, … -->
+    <slot name="head" />
+  </head>
+
+  <body class="antialiased text-default bg-page tracking-tight min-h-screen flex flex-col">
+    <a href="#icerik" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-heading focus:shadow-lg">Ana içeriğe geç</a>
+    <slot />
+
+    <Intersect />
+  </body>
+</html>

@@ -1,0 +1,146 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHead from '~/components/PageHead.astro';
+
+const metadata = {
+  title: 'Destek talepleri',
+  description: 'Postacı kullanıcılarının sorduğu ve yanıtlanan destek talepleri.',
+};
+---
+
+<Layout metadata={metadata}>
+  <PageHead kicker="Destek" title="Destek talepleri" sub="Talep sahibinin izin verdiği ve ekibimizin gözden geçirdiği talepler. Adlar kısaltılır, e-posta ve telefon numaraları gizlenir." />
+
+  <section class="bd not-prose">
+    <div class="wrap bd-in">
+      <div id="b-list">
+        <p id="b-state" class="state">Yükleniyor…</p>
+        <div id="b-rows" class="rows"></div>
+        <div id="b-pager" class="pager" hidden>
+          <button type="button" id="b-prev">← Önceki</button>
+          <span id="b-page"></span>
+          <button type="button" id="b-next">Sonraki →</button>
+        </div>
+        <p class="cta"><a class="go" href="/destek/yeni">Destek talebi oluştur</a></p>
+      </div>
+
+      <div id="b-detail" hidden>
+        <p><a href="/destek/talepler" class="back">← Tüm talepler</a></p>
+        <div class="t-head"><h2 id="d-subject"></h2><span id="d-status" class="chip"></span></div>
+        <p id="d-meta" class="meta"></p>
+        <div id="d-thread" class="thread"></div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { call, errorText, formatDate, STATUS, el } from '~/support-client';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const id = new URLSearchParams(location.search).get('id');
+  let page = Number(new URLSearchParams(location.search).get('sayfa') || 0) || 0;
+
+  const loadList = async () => {
+    const res = await call(`/board?page=${page}`, 'GET');
+    const state = $('b-state');
+    const rows = $('b-rows');
+    rows.replaceChildren();
+    if (!res.ok) {
+      state.textContent = errorText(res.status, 'Liste yüklenemedi.');
+      return;
+    }
+    const { tickets, total, pageSize } = res.data;
+    state.hidden = tickets.length > 0;
+    if (!tickets.length) state.textContent = 'Henüz herkese açık talep yok.';
+    for (const t of tickets) {
+      const a = el('a', 'row') as HTMLAnchorElement;
+      a.href = `/destek/talepler?id=${encodeURIComponent(t.id)}`;
+      const left = el('div', 'rl');
+      left.append(el('b', undefined, t.subject), el('small', undefined, `${t.author} · ${formatDate(t.createdAt)} · ${t.category}`));
+      const st = STATUS[t.status] || { label: t.status, tone: '' };
+      const right = el('div', 'rr');
+      right.append(el('span', 'cnt', `${t.replies} yanıt`), el('span', `chip ${st.tone}`, st.label));
+      a.append(left, right);
+      rows.append(a);
+    }
+    const pages = Math.max(1, Math.ceil(total / pageSize));
+    $('b-pager').hidden = pages <= 1;
+    $('b-page').textContent = `${page + 1} / ${pages}`;
+    $<HTMLButtonElement>('b-prev').disabled = page === 0;
+    $<HTMLButtonElement>('b-next').disabled = page + 1 >= pages;
+  };
+
+  const loadDetail = async (ticketId: string) => {
+    $('b-list').hidden = true;
+    $('b-detail').hidden = false;
+    const res = await call(`/board/${encodeURIComponent(ticketId)}`, 'GET');
+    if (!res.ok) {
+      $('d-subject').textContent = errorText(res.status, 'Talep yüklenemedi.');
+      return;
+    }
+    const t = res.data;
+    $('d-subject').textContent = t.subject;
+    const st = STATUS[t.status] || { label: t.status, tone: '' };
+    $('d-status').textContent = st.label;
+    $('d-status').className = `chip ${st.tone}`;
+    $('d-meta').textContent = `${t.author} · ${t.category} · ${formatDate(t.createdAt)}`;
+    const thread = $('d-thread');
+    thread.replaceChildren();
+    for (const r of t.replies) {
+      const box = el('div', `msgbox ${r.author === 'STAFF' ? 'staff' : 'user'}`);
+      box.append(el('div', 'who', `${r.authorName} · ${formatDate(r.createdAt, true)}`), el('p', 'txt', r.message));
+      thread.append(box);
+    }
+  };
+
+  $('b-prev').addEventListener('click', () => {
+    page = Math.max(0, page - 1);
+    loadList();
+  });
+  $('b-next').addEventListener('click', () => {
+    page += 1;
+    loadList();
+  });
+
+  if (id) loadDetail(id);
+  else loadList();
+</script>
+
+<style is:global>
+  .bd { background: #fff; padding: 8px 0 88px; }
+  .bd .bd-in { max-width: 980px; }
+  .bd .state { color: rgb(42 45 68 / 75%); }
+  .bd .state[hidden] { display: none; }
+  .bd .rows { background: #fff; border: 1px solid #e5e7eb; border-radius: 22px; overflow: hidden; box-shadow: 0 24px 50px -36px rgb(20 23 43 / 30%); }
+  .bd .rows:empty { display: none; }
+  .bd .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; border-top: 1px solid #eef0f2; transition: background-color .15s; }
+  .bd .row:first-child { border-top: 0; }
+  .bd .row:hover { background: #f3fbf6; }
+  .bd .rl { display: grid; gap: 3px; min-width: 0; }
+  .bd .rl b { font-size: .98rem; color: #14172b; word-break: break-word; }
+  .bd .rl small { font-size: .78rem; color: rgb(42 45 68 / 60%); }
+  .bd .rr { display: flex; align-items: center; gap: 14px; flex: none; }
+  .bd .cnt { font-size: .82rem; color: rgb(42 45 68 / 70%); white-space: nowrap; }
+  .bd .chip { font-size: .64rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
+  .st-support { color: #b91c1c; background: rgb(239 68 68 / 10%); }
+  .st-user { color: #0369a1; background: rgb(14 165 233 / 12%); }
+  .st-done { color: #166534; background: rgb(22 163 74 / 12%); }
+  .bd .pager { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 16px; font-size: .88rem; }
+  .bd .pager button { font: inherit; font-weight: 700; background: #fff; border: 1px solid #e5e7eb; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .bd .pager button:disabled { opacity: .4; cursor: not-allowed; }
+  .bd .cta { margin: 24px 0 0; }
+  .bd .go, .bd .back { font-weight: 700; }
+  .bd .go { display: inline-flex; background: #14172b; color: #fff; padding: 11px 24px; border-radius: 999px; }
+  .bd .back { color: #0b7a75; font-size: .88rem; }
+  .bd h2 { font-size: 1.4rem; font-weight: 800; color: #14172b; margin: 0; word-break: break-word; }
+  .bd .t-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+  .bd .meta { color: rgb(42 45 68 / 62%); font-size: .86rem; margin: 6px 0 20px; }
+  .bd .thread { display: grid; gap: 12px; }
+  .bd .msgbox { border: 1px solid #e5e7eb; border-radius: 16px; padding: 14px 16px; max-width: 88%; }
+  .bd .msgbox.staff { justify-self: end; background: #f3fbf6; border-color: #d6f0df; }
+  .bd .msgbox.user { justify-self: start; }
+  .bd .who { font-size: .76rem; color: rgb(42 45 68 / 60%); margin-bottom: 4px; }
+  .bd .txt { margin: 0; white-space: pre-wrap; word-break: break-word; line-height: 1.6; }
+  @media (max-width: 700px) { .bd .row { flex-direction: column; align-items: flex-start; } }
+</style>

@@ -1,0 +1,121 @@
+---
+const { compact = false, noHead = false } = Astro.props;
+---
+
+<section class="feat not-prose" id="ozellikler">
+  <div class="wrap">
+    {!noHead && (
+    <div class="head">
+      <p class="kicker">Özellikler</p>
+      <h2>Günlük işinize göre kuruldu.</h2>
+      <p>Genel bir paylaşım aracı değil: müşterisi olan, onay bekleyen, rapor veren herkes için.</p>
+    </div>
+    )}
+
+    <div class="bento">
+      <article class="t t-wide t-mint">
+        <div class="txt">
+          <h3>Onay WhatsApp’tan gelir <span class="pill-plan">Premium planda</span></h3>
+          <p>Müşteriniz uygulama indirmez, hesap açmaz. Bağlantıya dokunur, gönderiyi görür, onaylar ya da değişiklik ister. Kararı takvimde anında görürsünüz.</p>
+        </div>
+        <div class="chat" aria-hidden="true">
+          <div class="b me"><b>Siz</b>Cuma gönderisi hazır, onayınızı bekliyor.</div>
+          <div class="b you"><b>Ayşe · Mavi Butik</b>Fiyatı 890 TL yapalım, gerisi çok iyi.</div>
+          <div class="b me"><b>Siz</b>Güncelledim, yeniden gönderdim.</div>
+          <div class="b you"><b>Ayşe · Mavi Butik</b>Onaylandı ✓</div>
+        </div>
+      </article>
+
+      <article class="t t-coral">
+        <h3>Bütün ay tek bağlantıda</h3>
+        <p>Gönderi gönderi uğraşmayın. Ayın planını bir kez paylaşın, müşteri tek ekranda hepsini onaylasın.</p>
+        <div class="counts" aria-hidden="true"><div><b>9</b><span>gönderi</span></div><div><b>7</b><span>onaylandı</span></div><div><b>2</b><span>not var</span></div></div>
+      </article>
+
+      <article class="t">
+        <h3>Özel gün takvimi</h3>
+        <p>Millî ve dinî günler, indirim dönemleri takvimde hazır gelir; her biri için başlangıç taslağı da.</p>
+        <ul class="dates" aria-hidden="true"><li><b>24 Kas</b>Öğretmenler Günü</li><li><b>27 Kas</b>Efsane Cuma</li><li><b>31 Ara</b>Yılbaşı</li><li><b>14 Şub</b>Sevgililer Günü</li></ul>
+      </article>
+
+      <article class="t">
+        <h3>Logonuzla aylık rapor</h3>
+        <p>Yayımlanan gönderiler, kanallar ve onay sayıları tek sayfada. Bağlantı ya da PDF olarak gider.</p>
+        <div class="rep" aria-hidden="true"><div class="bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:100%"></i></div><small><span>Mavi Ajans · Kasım raporu</span><span>PDF</span></small></div>
+      </article>
+
+      <article class="t">
+        <h3>Mağazadaki yenilik gönderiye dönüşsün</h3>
+        <p>Müşterinizin e-ticaret sitesine yeni ürün girince Postacı haber verir, görseliyle birlikte taslağı hazırlar.</p>
+        <div class="flow" aria-hidden="true"><div class="box"><img src="/ornek/butik.jpg" alt="" width="700" height="520" loading="lazy" /><div><b>Yeni ürün</b><span>Keten gömlek · 890 TL</span></div></div><i>→</i><div class="box"><b>Gönderi taslağı</b><span>Görsel ve metin hazır</span></div></div>
+      </article>
+
+      {!compact && (
+        <>
+      <article class="t t-half t-sand">
+        <h3>Müşteriniz sizin markanızı görür</h3>
+        <p>Onay sayfalarında ve raporda sizin adınız, logonuz ve renginiz yer alır. Postacı arkada kalır.</p>
+        <div class="swap" aria-hidden="true"><span class="old">Postacı</span><i>→</i><span class="new">Mavi Ajans</span></div>
+      </article>
+
+      <article class="t t-half">
+        <h3>Bütün müşteriler tek takvimde</h3>
+        <p>Kanalları müşteriye göre gruplayın, takvimi müşteriye göre süzün. Ekip arkadaşlarınızı davet edin, herkes kendi kullanıcısıyla çalışsın.</p>
+        <div class="people" aria-hidden="true"><i style="background:#14172b">ZÇ</i><i style="background:#0b7a75">MK</i><i style="background:#0b7a75">EA</i><i style="background:#9aa3a0">+2</i><span>Ekip üyeleri Plus plandan itibaren</span></div>
+      </article>
+        </>
+      )}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .feat { background: #fff; padding: 88px 0; }
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .t { grid-column: span 2; background: #f6f3ec; border: 1px solid #e5e7eb; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+  .t.t-wide { grid-column: span 4; flex-direction: row; gap: 28px; align-items: center; }
+  .t.t-half { grid-column: span 3; }
+  .t h3 { font-size: 1.15rem; font-weight: 800; letter-spacing: -.01em; color: #14172b; margin: 0; }
+  .t p { color: rgb(42 45 68 / 74%); font-size: .98rem; margin: 0; }
+  .pill-plan { display: inline-block; margin-left: 6px; font-size: .68rem; font-weight: 700; background: #14172b; color: #fff; border-radius: 999px; padding: 2px 10px; vertical-align: middle; letter-spacing: .02em; }
+  .t-mint { background: #f3fbf6; border-color: #e5e7eb; }
+  .t-coral { background: #0b7a75; border-color: #0b7a75; }
+  .t-coral h3, .t-coral p { color: #fff; }
+  .t-coral p { opacity: .92; }
+  .t-sand { background: #f3fbf6; }
+  .t .txt { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .chat { flex: 1; display: grid; gap: 8px; max-width: 360px; }
+  .chat .b { padding: 10px 13px; border-radius: 14px; font-size: .88rem; max-width: 88%; line-height: 1.35; }
+  .chat .me { background: #cfe3df; color: #14172b; justify-self: end; border-bottom-right-radius: 4px; }
+  .chat .you { background: #fff; color: #14172b; border-bottom-left-radius: 4px; }
+  .chat b { display: block; font-size: .72rem; color: #0b7a75; margin-bottom: 2px; }
+  .counts { margin-top: auto; padding-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .counts div { background: rgb(255 255 255 / 20%); border-radius: 12px; padding: 12px 6px; text-align: center; color: #fff; }
+  .counts b { display: block; font-size: 1.7rem; line-height: 1.1; }
+  .counts span { font-size: .74rem; opacity: .9; }
+  .dates { list-style: none; margin: auto 0 0; padding: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .dates li { background: #fff; border: 1px solid #e5e7eb; border-radius: 999px; padding: 6px 12px; font-size: .8rem; font-weight: 600; color: #14172b; }
+  .dates b { color: #0b7a75; margin-right: 6px; }
+  .rep { margin-top: auto; padding-top: 14px; }
+  .rep .bars { display: flex; align-items: flex-end; gap: 7px; height: 76px; }
+  .rep .bars i { flex: 1; background: #f6cdbf; border-radius: 6px 6px 0 0; }
+  .rep .bars i:last-child { background: rgb(229 80 47 / 55%); }
+  .rep small { display: flex; justify-content: space-between; font-size: .74rem; color: rgb(42 45 68 / 65%); margin-top: 8px; }
+  .flow { margin-top: auto; padding-top: 14px; display: flex; align-items: center; gap: 8px; }
+  .flow i { font-style: normal; color: #0b7a75; font-weight: 800; }
+  .flow .box { flex: 1; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 9px; font-size: .78rem; display: flex; gap: 8px; align-items: center; }
+  .flow .box b { display: block; color: #14172b; }
+  .flow .box span { color: rgb(42 45 68 / 62%); font-size: .72rem; }
+  .flow img { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; flex: none; }
+  .swap { margin-top: auto; padding-top: 14px; display: flex; align-items: center; gap: 12px; }
+  .swap span { height: 44px; padding: 0 16px; border-radius: 12px; display: inline-flex; align-items: center; font-weight: 800; }
+  .swap .old { background: #fff; color: #a39d8c; text-decoration: line-through; }
+  .swap .new { background: #0b7a75; color: #fff; }
+  .swap i { font-style: normal; color: rgb(42 45 68 / 55%); font-size: 1.2rem; }
+  .people { margin-top: auto; padding-top: 14px; display: flex; align-items: center; }
+  .people i { width: 38px; height: 38px; border-radius: 50%; border: 3px solid #f6f3ec; margin-left: -9px; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: .78rem; color: #fff; }
+  .people i:first-child { margin-left: 0; }
+  .people span { margin-left: 12px; font-size: .84rem; color: rgb(42 45 68 / 70%); }
+  @media (max-width: 1020px) { .bento { grid-template-columns: repeat(2, 1fr); } .t, .t.t-half { grid-column: span 1; } .t.t-wide { grid-column: span 2; } }
+  @media (max-width: 700px) { .feat { padding: 64px 0; } .bento { grid-template-columns: 1fr; } .t, .t.t-half, .t.t-wide { grid-column: span 1; } .t.t-wide { flex-direction: column; align-items: stretch; } }
+</style>

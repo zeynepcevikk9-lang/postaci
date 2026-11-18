@@ -1,0 +1,88 @@
+---
+// Üç adım: Planlayın ve zamanlayın / Onaya gönderin, Postacı paylaşsın / Raporu iletin.
+
+---
+
+<section class="how not-prose" id="nasil-calisir">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Nasıl çalışır</p>
+      <h2>Bir ayın işi, üç adımda biter.</h2>
+      <p>Plan, onay, yayın ve rapor ayrı araçlarda ve WhatsApp gruplarında dağılmaz; aynı yoldan sırayla geçer.</p>
+    </div>
+
+    <ol class="steps">
+      <li class="step">
+        <div class="vis" aria-hidden="true">
+          <div class="mini">
+            <div class="col"><i>Pzt</i><img src="/ornek/butik.jpg" alt="" width="700" height="520" loading="lazy" /><span class="p ok">Yeni sezon</span></div>
+            <div class="col"><i>Sal</i><span class="p day">Öğretmenler Günü</span><span class="p">Hafta sonu etkinliği</span></div>
+            <div class="col"><i>Cum</i><img src="/ornek/pasta.jpg" alt="" width="700" height="520" loading="lazy" /><span class="p wait">Efsane Cuma</span></div>
+          </div>
+          <div class="pub"><span class="dots"><b class="ig"></b><b class="fb"></b><b class="gb"></b></span>Cuma · 10:00’da yayımlanır</div>
+        </div>
+        <div class="ttl"><span class="no">1</span><h3>Planlayın ve zamanlayın</h3></div>
+        <p>Özel günler ve hazır taslaklarla ayı takvime yerleştirin. Her gönderi için günü, saati ve kanalları seçin.</p>
+        <time>Ayın ilk haftası</time>
+      </li>
+
+      <li class="step">
+        <div class="vis" aria-hidden="true">
+          <div class="wa"><small>Mavi Ajans · 9 gönderi onayınızı bekliyor</small><span>Tümünü onayla</span></div>
+          <div class="pub"><span class="ok">7 onaylandı</span> → seçtiğiniz saatte yayımlanır</div>
+        </div>
+        <div class="ttl"><span class="no c2">2</span><h3>Onaya gönderin, Postacı paylaşsın</h3></div>
+        <p>Bütün ayı tek bağlantıyla WhatsApp’tan paylaşın. Müşteriniz onaylar ya da not yazar. Onaylananlar yayımlanır, onaylanmayanlar yayımlanmaz.</p>
+        <time>Tek mesaj, ay boyunca</time>
+      </li>
+
+      <li class="step">
+        <div class="vis" aria-hidden="true">
+          <div class="bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:72%"></i><i style="height:62%"></i><i style="height:100%"></i></div>
+          <div class="pub"><span>Mavi Ajans · Kasım raporu</span><span class="pdf">PDF</span></div>
+        </div>
+        <div class="ttl"><span class="no c3">3</span><h3>Raporu iletin</h3></div>
+        <p>Ay sonunda logonuzu taşıyan rapor hazırdır. Bağlantısını gönderin ya da PDF olarak kaydedin.</p>
+        <time>Ayın son günü</time>
+      </li>
+    </ol>
+
+  </div>
+</section>
+
+<style is:global>
+  .how { background: #fff; padding: 88px 0; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; list-style: none; padding: 0; margin: 0; }
+  .step { background: #fff; border: 1px solid #e5e7eb; border-radius: 22px; padding: 18px 18px 22px; display: flex; flex-direction: column; }
+  .step .vis { min-height: 176px; background: #f6f3ec; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; overflow: hidden; }
+  .step .ttl { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+  .step .no { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; background: #14172b; }
+  .step .no.c2 { background: rgb(229 80 47 / 14%); color: #c2410c; box-shadow: inset 0 0 0 1px rgb(229 80 47 / 40%); } .step .no.c3 { background: #14172b; }
+  .step h3 { font-size: 1.05rem; font-weight: 800; color: #14172b; margin: 0; letter-spacing: -.01em; line-height: 1.2; }
+  .step p { color: rgb(42 45 68 / 72%); font-size: .96rem; margin: 10px 0 0; }
+  .step time { margin-top: auto; padding-top: 14px; font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgb(42 45 68 / 55%); }
+  .step .mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .step .col { background: #fff; border-radius: 10px; padding: 6px; display: grid; gap: 4px; align-content: start; }
+  .step .col i { font-style: normal; font-size: .62rem; font-weight: 700; color: rgb(42 45 68 / 55%); }
+  .step .col img { width: 100%; height: 38px; object-fit: cover; border-radius: 6px; display: block; }
+  .step .p { display: block; font-size: .64rem; font-weight: 600; border-radius: 6px; padding: 4px 6px; background: #eef0f2; border-left: 3px solid #14172b; line-height: 1.2; }
+  .step .p.ok { background: #e8f3f1; color: #0b7a75; border-color: #0b7a75; }
+  .step .p.wait { background: #fbf1d4; color: #7a5a00; border-color: #e6b422; }
+  .step .p.day { background: rgb(229 80 47 / 14%); color: #c2410c; border-color: rgb(229 80 47 / 40%); }
+  .step .pub { display: flex; align-items: center; gap: 8px; font-size: .72rem; font-weight: 600; color: #14172b; background: #fff; border-radius: 10px; padding: 7px 10px; }
+  .step .pub .ok { color: #0b7a75; background: #e8f3f1; border-radius: 999px; padding: 2px 8px; }
+  .step .pub .pdf { margin-left: auto; color: #0b7a75; }
+  .step .dots { display: inline-flex; gap: 4px; }
+  .step .dots b { width: 14px; height: 14px; border-radius: 5px; display: block; }
+  .step .dots .ig { background: #e1306c; } .step .dots .fb { background: #1877f2; } .step .dots .gb { background: #4285f4; }
+  .step .wa { background: #f3fbf6; border-radius: 12px; padding: 12px; font-size: .76rem; color: #14172b; }
+  .step .wa span { display: block; background: #0b7a75; color: #fff; text-align: center; border-radius: 8px; padding: 7px; margin-top: 8px; font-weight: 700; }
+  .step .bars { display: flex; align-items: flex-end; gap: 7px; height: 96px; }
+  .step .bars i { flex: 1; background: #f6cdbf; border-radius: 6px 6px 0 0; }
+  .step .bars i:last-child { background: rgb(229 80 47 / 55%); }
+
+
+  @media (max-width: 1020px) { .steps { grid-template-columns: 1fr; } }
+  @media (max-width: 620px) { .how { padding: 64px 0; } }
+</style>

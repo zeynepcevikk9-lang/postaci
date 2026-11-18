@@ -1,0 +1,54 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import PageHead from '~/components/PageHead.astro';
+import { CONTACT_EMAIL } from '~/site-info';
+
+const metadata = {
+  title: 'İletişim',
+  description: 'Postacı ekibine ulaşın: destek talebi oluşturun, yanıtları özel bağlantınızdan takip edin. Türkçe yanıt veriyoruz.',
+};
+
+// E-posta adresi eklenince sayfada görünür; boşken hiçbir uyarı gösterilmez.
+const email = CONTACT_EMAIL.trim();
+---
+
+<Layout metadata={metadata}>
+  <PageHead kicker="İletişim" title="Bize ulaşın" sub="Soru, öneri ya da sorununuz için destek talebi oluşturun. Hesap gerekmez; yanıtı özel bağlantınızdan takip edersiniz." />
+
+  <section class="ct not-prose">
+    <div class="wrap ct-in">
+      <div class="ct-card">
+        <h2>Destek talebi oluşturun</h2>
+        <p>Talebinizi yazın, ekibimiz Türkçe yanıtlasın. Yanıtlar size verilen özel bağlantıda görünür; istediğiniz zaman yeni mesaj yazabilirsiniz.</p>
+        <p class="ct-cta"><a class="btn-primary" href="/destek/yeni">Destek talebi oluştur</a></p>
+        {email && <p class="mail">E-posta: <a href={`mailto:${email}`}>{email}</a></p>}
+      </div>
+
+      <aside>
+        <h2>Önce bunlara göz atın</h2>
+        <ul>
+          <li><a href="/destek">Sık sorulan sorular ve rehberler</a></li>
+          <li><a href="/destek/talepler">Herkese açık destek talepleri</a></li>
+          <li><a href="/entegrasyonlar">Entegrasyonlar</a></li>
+          <li><a href="/gizlilik">Gizlilik ve kişisel veriler</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+  .ct { background: #fff; padding: 8px 0 88px; }
+  .ct .ct-in { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; align-items: start; }
+  .ct .ct-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 22px; padding: 32px; box-shadow: 0 30px 60px -44px rgb(20 23 43 / 35%); }
+  .ct .ct-card h2 { font-size: 1.35rem; font-weight: 800; color: #14172b; margin: 0; }
+  .ct .ct-card p { color: rgb(42 45 68 / 78%); margin: 10px 0 0; }
+  .ct .ct-cta { margin-top: 22px; }
+  .ct .mail { font-size: .9rem; }
+  .ct .mail a { color: #0b7a75; font-weight: 600; text-decoration: underline; }
+  .ct aside { background: #f3fbf6; border: 1px solid #d6f0df; border-radius: 22px; padding: 24px; }
+  .ct aside h2 { font-size: 1.05rem; font-weight: 800; color: #14172b; margin: 0 0 10px; }
+  .ct aside ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .ct aside a { color: #0b7a75; font-weight: 600; text-decoration: underline; }
+  @media (max-width: 860px) { .ct .ct-in { grid-template-columns: 1fr; } }
+</style>

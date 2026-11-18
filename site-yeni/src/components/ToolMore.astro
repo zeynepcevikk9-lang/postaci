@@ -1,0 +1,69 @@
+---
+// Her araç sayfasının altı: diğer araçlar ve o araca özel sık sorulan sorular.
+import { tools } from '~/tools';
+
+const { current, faq = [] } = Astro.props as { current: string; faq?: [string, string][] };
+// Yalnızca üç ilgili araç gösterilir: önce aynı kategoridekiler, yetmezse genel araçlar.
+// Başlangıç noktası sayfaya göre kaydığı için her araç sayfasında farklı öneriler çıkar.
+const me = tools.find((t) => t.slug === current);
+const rotate = <T,>(list: T[], by: number) => (list.length ? [...list.slice(by % list.length), ...list.slice(0, by % list.length)] : list);
+const index = Math.max(0, tools.findIndex((t) => t.slug === current));
+const sameCat = tools.filter((t) => t.slug !== current && t.cat === me?.cat);
+const rest = tools.filter((t) => t.slug !== current && t.cat !== me?.cat && t.cat === 'genel');
+const others = [...rotate(sameCat, index), ...rotate(rest, index)].slice(0, 3);
+---
+
+<section class="tm not-prose">
+  <div class="wrap">
+    <div class="tm-head">
+      <h2>Tüm araçlar</h2>
+      <a href="/araclar">Tüm araçlar →</a>
+    </div>
+    <div class="tm-cards">
+      {others.map((t) => (
+        <a class="tm-card" href={`/araclar/${t.slug}`}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={t.icon} fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <b>{t.name}</b>
+          <span>{t.desc}</span>
+        </a>
+      ))}
+    </div>
+
+    {faq.length > 0 && (
+      <div class="tm-faq">
+        <p class="kicker">SSS</p>
+        <h2>Sık sorulan sorular</h2>
+        <div class="tm-list">
+          {faq.map(([q, a]) => (
+            <details>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<style is:global>
+  .tm { background: #fff; padding: 56px 0 80px; }
+  .tm .tm-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+  .tm h2 { font-size: 1.35rem; font-weight: 800; color: #14172b; margin: 0; }
+  .tm .tm-head a { font-size: .85rem; font-weight: 700; color: #0b7a75; }
+  .tm .tm-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .tm .tm-card { display: grid; gap: 6px; align-content: start; background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 18px; transition: border-color .15s, transform .15s; }
+  .tm .tm-card:hover { border-color: #14172b; transform: translateY(-2px); }
+  .tm .tm-card svg { width: 22px; height: 22px; color: #0b7a75; }
+  .tm .tm-card b { font-size: .95rem; color: #14172b; }
+  .tm .tm-card span { font-size: .82rem; color: rgb(42 45 68 / 68%); }
+  .tm .tm-faq { max-width: 760px; margin: 64px auto 0; text-align: center; }
+  .tm .tm-faq h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 10px 0 24px; letter-spacing: -.02em; }
+  .tm .tm-list { display: grid; gap: 10px; text-align: left; }
+  .tm .tm-list details { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 14px 18px; }
+  .tm .tm-list summary { cursor: pointer; font-weight: 700; font-size: .92rem; color: #14172b; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  .tm .tm-list summary::-webkit-details-marker { display: none; }
+  .tm .tm-list summary::after { content: '+'; font-size: 1.2rem; line-height: 1; color: #0b7a75; }
+  .tm .tm-list details[open] summary::after { content: '–'; }
+  .tm .tm-list details p { color: rgb(42 45 68 / 74%); font-size: .9rem; margin: 10px 0 0; }
+</style>

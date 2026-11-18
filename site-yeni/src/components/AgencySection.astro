@@ -1,0 +1,74 @@
+---
+import { APP_URL } from '~/navigation';
+const points = [
+  'Müşteri başına ayrı takvim, onay ve rapor',
+  'Onay sayfasında ve PDF raporda sizin logonuz, adınız ve renginiz',
+  'Müşteriye özel davet bağlantısı: hesabını kendisi bağlar',
+  'Ekip arkadaşlarınız kendi kullanıcısıyla girer (Plus plandan itibaren)',
+];
+---
+
+<section class="agency not-prose" id="ajanslar">
+  <div class="wrap grid">
+    <div class="copy">
+      <p class="kicker">Ajanslar için</p>
+      <h2>Müşterileriniz sizin markanızı görsün.</h2>
+      <p class="sub">Onay sayfaları, raporlar ve davet bağlantıları ajansınızın adı, logosu ve rengiyle gider. Postacı arkada kalır, müşteriniz yalnızca sizi görür.</p>
+      <ul>
+        {points.map((p) => <li>{p}</li>)}
+      </ul>
+      <a class="more" href="/#fiyatlar">Planları inceleyin →</a>
+    </div>
+
+    <div class="mock" aria-hidden="true">
+      <div class="bar"><i class="logo">MA</i><b>Mavi Ajans</b><span>Müşteri onay sayfası</span></div>
+      <div class="clients">
+        <span class="on"><img src="/ornek/butik.jpg" alt="" width="700" height="520" loading="lazy" />Mavi Butik</span>
+        <span><img src="/ornek/pasta.jpg" alt="" width="700" height="520" loading="lazy" />Gül Pastanesi</span>
+        <span><img src="/ornek/yoga.jpg" alt="" width="700" height="520" loading="lazy" />Sakin Yoga</span>
+      </div>
+      <div class="post">
+        <img src="/ornek/butik.jpg" alt="" width="700" height="520" loading="lazy" />
+        <div>
+          <b>Yeni sezon keten gömlekler mağazada.</b>
+          <small>Pzt 23 Kas · Instagram, Facebook</small>
+          <div class="btns"><span class="yes">Onayla</span><span class="note">Not yaz</span></div>
+        </div>
+      </div>
+      <div class="foot"><span>9 gönderi · 7 onaylandı</span><span class="pill">Kasım raporu hazır</span></div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .agency { background: #fff; padding: 88px 0; }
+  .agency .grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; }
+  .agency .kicker { color: #0b7a75; }
+  .agency h2 { font-size: clamp(1.55rem, 2.6vw, 2.15rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; color: #14172b; margin: 12px 0 0; }
+  .agency .sub { color: rgb(42 45 68 / 76%); font-size: 1rem; margin: 16px 0 0; }
+  .agency ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+  .agency li { display: flex; gap: 12px; color: #14172b; font-weight: 600; }
+  .agency li::before { content: '✓'; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #0b7a75; color: #fff; display: grid; place-items: center; font-size: .8rem; margin-top: 1px; }
+  .agency .more { display: inline-block; margin-top: 26px; font-weight: 700; color: #0b7a75; }
+  .agency .more:hover { text-decoration: underline; }
+  .agency .mock { background: #fff; border: 1px solid #e5e7eb; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 60px -36px rgb(20 23 43 / 30%); }
+  .agency .bar { background: #0b7a75; color: #fff; display: flex; align-items: center; gap: 10px; padding: 12px 16px; }
+  .agency .logo { width: 30px; height: 30px; border-radius: 8px; background: #fff; color: #0b7a75; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: .78rem; }
+  .agency .bar span { margin-left: auto; font-size: .8rem; opacity: .85; }
+  .agency .clients { display: flex; gap: 8px; padding: 14px 16px 0; flex-wrap: wrap; }
+  .agency .clients span { display: inline-flex; align-items: center; gap: 8px; background: #f3fbf6; border: 1px solid #e5e7eb; border-radius: 999px; padding: 5px 12px 5px 5px; font-size: .8rem; font-weight: 600; color: #14172b; }
+  .agency .clients span.on { background: #fff; border-color: #0b7a75; }
+  .agency .clients img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+  .agency .post { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 16px; align-items: center; }
+  .agency .post img { width: 150px; height: 120px; border-radius: 14px; object-fit: cover; }
+  .agency .post b { display: block; font-size: .98rem; color: #14172b; }
+  .agency .post small { display: block; color: rgb(42 45 68 / 60%); margin: 6px 0 12px; }
+  .agency .btns { display: flex; gap: 8px; }
+  .agency .btns span { font-size: .8rem; font-weight: 700; border-radius: 9px; padding: 7px 14px; }
+  .agency .btns .yes { background: #0b7a75; color: #fff; }
+  .agency .btns .note { background: #fff; border: 1px solid #e5e7eb; color: #14172b; }
+  .agency .foot { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-top: 1px solid #e5e7eb; font-size: .82rem; color: rgb(42 45 68 / 70%); }
+  .agency .pill { background: #e8f3f1; color: #0b7a75; border-radius: 999px; padding: 3px 10px; font-weight: 700; }
+  @media (max-width: 960px) { .agency .grid { grid-template-columns: 1fr; gap: 36px; } .agency { padding: 64px 0; } }
+  @media (max-width: 520px) { .agency .post { grid-template-columns: 1fr; } .agency .post img { width: 100%; height: 150px; } }
+</style>
