@@ -46,6 +46,8 @@ export async function proxy(request: NextRequest) {
   if (
     nextUrl.pathname.startsWith('/uploads/') ||
     nextUrl.pathname.startsWith('/p/') ||
+    // Postacı: herkese açık bio link sayfaları
+    nextUrl.pathname.startsWith('/b/') ||
     nextUrl.pathname.startsWith('/provider/') ||
     nextUrl.pathname.startsWith('/icons/') ||
     // the consent screen of MCP / OAuth clients handles signed-out visitors
@@ -183,5 +185,6 @@ export async function proxy(request: NextRequest) {
 
 // See "Matching Paths" below to learn more
 export const config = {
-  matcher: '/((?!api/|_next/|_static/|_vercel|[\\w-]+\\.\\w+).*)',
+  // Postacı: .well-known (Android uygulama bağlantı doğrulaması) girişsiz erişilebilir olmalı
+  matcher: '/((?!api/|_next/|_static/|_vercel|\\.well-known/|[\\w-]+\\.\\w+).*)',
 };
