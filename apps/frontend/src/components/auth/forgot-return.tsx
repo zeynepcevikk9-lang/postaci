@@ -30,23 +30,26 @@ export function ForgotReturn({ token }: { token: string }) {
   const fetchData = useFetch();
   const onSubmit: SubmitHandler<Inputs> = async (data) => {
     setLoading(true);
-    const { reset } = await (
-      await fetchData('/auth/forgot-return', {
-        method: 'POST',
-        body: JSON.stringify({
-          ...data,
-        }),
-      })
-    ).json();
-    setState(true);
-    if (!reset) {
-      form.setError('password', {
-        type: 'manual',
-        message: t('password_reset_link_expired', 'Your password reset link has expired. Please try again.'),
-      });
-      return false;
+    try {
+      const { reset } = await (
+        await fetchData('/auth/forgot-return', {
+          method: 'POST',
+          body: JSON.stringify({
+            ...data,
+          }),
+        })
+      ).json();
+      setState(true);
+      if (!reset) {
+        form.setError('password', {
+          type: 'manual',
+          message: t('password_reset_link_expired', 'Your password reset link has expired. Please try again.'),
+        });
+        return false;
+      }
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
   return (
     <FormProvider {...form}>
@@ -64,6 +67,7 @@ export function ForgotReturn({ token }: { token: string }) {
                 translationKey="label_new_password"
                 {...form.register('password')}
                 type="password"
+                autoComplete="new-password"
                 placeholder={t('label_password', 'Password')}
               />
               <Input
@@ -71,6 +75,7 @@ export function ForgotReturn({ token }: { token: string }) {
                 translationKey="label_repeat_password"
                 {...form.register('repeatPassword')}
                 type="password"
+                autoComplete="new-password"
                 placeholder={t('label_repeat_password', 'Repeat Password')}
               />
             </div>

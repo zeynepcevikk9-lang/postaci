@@ -25,15 +25,18 @@ export function Forgot() {
   const fetchData = useFetch();
   const onSubmit: SubmitHandler<Inputs> = async (data) => {
     setLoading(true);
-    await fetchData('/auth/forgot', {
-      method: 'POST',
-      body: JSON.stringify({
-        ...data,
-        provider: 'LOCAL',
-      }),
-    });
-    setState(true);
-    setLoading(false);
+    try {
+      await fetchData('/auth/forgot', {
+        method: 'POST',
+        body: JSON.stringify({
+          ...data,
+          provider: 'LOCAL',
+        }),
+      });
+      setState(true);
+    } finally {
+      setLoading(false);
+    }
   };
   return (
     <div className="flex flex-1 flex-col">
@@ -52,6 +55,7 @@ export function Forgot() {
                   translationKey="label_email"
                   {...form.register('email')}
                   type="email"
+                  autoComplete="email"
                   placeholder={t('email_address', 'Email Address')}
                 />
               </div>

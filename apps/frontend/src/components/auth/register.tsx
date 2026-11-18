@@ -141,6 +141,7 @@ export function RegisterAfter({
         }
       })
       .catch((e) => {
+        setLoading(false);
         form.setError('email', {
           message:
             'General error: ' +
@@ -199,13 +200,14 @@ export function RegisterAfter({
                       translationKey="label_email"
                       {...form.register('email')}
                       type="email"
+                      autoComplete="email"
                       placeholder={t('email_address', 'Email Address')}
                     />
                     <Input
                       label="Password"
                       translationKey="label_password"
                       {...form.register('password')}
-                      autoComplete="off"
+                      autoComplete="new-password"
                       type="password"
                       placeholder={t('label_password', 'Password')}
                     />
@@ -215,7 +217,7 @@ export function RegisterAfter({
                   label="Company"
                   translationKey="label_company"
                   {...form.register('company')}
-                  autoComplete="off"
+                  autoComplete="organization"
                   type="text"
                   placeholder={t('label_company', 'Company')}
                 />
