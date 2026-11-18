@@ -869,6 +869,22 @@ const ViewCustomers = () => {
   );
 };
 
+// Postacı: yönetim panelindeki destek talepleri.
+const ViewSupport = () => {
+  const t = useT();
+  const handleClick = useCallback(() => {
+    window.location.href = '/admin/support';
+  }, []);
+  return (
+    <div
+      className="px-[10px] rounded-[4px] bg-teal-700 text-white cursor-pointer whitespace-nowrap"
+      onClick={handleClick}
+    >
+      {t('admin_support', 'Destek talepleri')}
+    </div>
+  );
+};
+
 const ImportDebugPost = () => {
   const { openModal } = useModals();
   const t = useT();
@@ -1157,6 +1173,7 @@ export const Impersonate = () => {
                 <ViewErrors />
                 <ViewStats />
                 <ViewCustomers />
+                <ViewSupport />
               </div>
             )}
           </div>
