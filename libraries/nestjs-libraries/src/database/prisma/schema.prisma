@@ -1984,3 +1984,99 @@ model AdminNote {
 
   @@index([organizationId, createdAt])
 }
+
+// Postacı: yapılacaklar. Hesabın (organizasyonun) görev listesi.
+model TodoItem {
+  id             String    @id @default(uuid())
+  organizationId String
+  title          String
+  dueDate        DateTime?
+  done           Boolean   @default(false)
+  doneAt         DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  deletedAt      DateTime?
+
+  @@index([organizationId, done])
+  @@index([deletedAt])
+}
+
+// Postacı: bio link sayfası. Herkese açık adres: /b/<slug>
+model BioPage {
+  id             String    @id @default(uuid())
+  organizationId String
+  slug           String    @unique
+  title          String
+  description    String?
+  avatar         String?
+  color          String?
+  published      Boolean   @default(false)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  deletedAt      DateTime?
+  links          BioLink[]
+
+  @@index([organizationId, deletedAt])
+}
+
+model BioLink {
+  id        String   @id @default(uuid())
+  bioPageId String
+  bioPage   BioPage  @relation(fields: [bioPageId], references: [id], onDelete: Cascade)
+  title     String
+  url       String
+  position  Int      @default(0)
+  clicks    Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([bioPageId, position])
+}
+
+// Postacı: destek talepleri. Ziyaretçi siteden talep açar (hesap gerekmez), özel bağlantıyla takip eder;
+// destek ekibi yönetici panelinden yanıtlar. Yalnızca talep sahibi onay verdiyse ve yönetici işaretlediyse
+// talep sitedeki herkese açık listede görünür. Talebin ilk mesajı da bir "yanıt" satırıdır.
+enum SupportStatus {
+  WAITING_SUPPORT
+  WAITING_USER
+  RESOLVED
+}
+
+enum SupportAuthor {
+  USER
+  STAFF
+}
+
+model SupportTicket {
+  id            String         @id @default(uuid())
+  name          String
+  email         String
+  category      String
+  subject       String
+  status        SupportStatus  @default(WAITING_SUPPORT)
+  // Talep sahibi herkese açık listede yayımlanmasını kabul etti mi
+  publicConsent Boolean        @default(false)
+  // Yönetici listede göstermeye karar verdi mi (yalnızca publicConsent doğruysa)
+  isPublic      Boolean        @default(false)
+  lastReplyAt   DateTime       @default(now())
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  deletedAt     DateTime?
+  replies       SupportReply[]
+
+  @@index([status, deletedAt])
+  @@index([isPublic, deletedAt, lastReplyAt])
+  @@index([email])
+}
+
+model SupportReply {
+  id         String        @id @default(uuid())
+  ticketId   String
+  ticket     SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  author     SupportAuthor
+  authorName String
+  message    String
+  createdAt  DateTime      @default(now())
+
+  @@index([ticketId, createdAt])
+}

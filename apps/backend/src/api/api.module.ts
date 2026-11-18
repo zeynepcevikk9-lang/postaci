@@ -37,6 +37,17 @@ import {
   BrandPublicController,
 } from '@gitroom/backend/api/routes/brand.controller';
 import { ProductFeedsController } from '@gitroom/backend/api/routes/product.feeds.controller';
+import { TodosController } from '@gitroom/backend/api/routes/todos.controller';
+import { AiToolsController } from '@gitroom/backend/api/routes/ai-tools.controller';
+import { SiteSessionController } from '@gitroom/backend/api/routes/site.session.controller';
+import {
+  AdminSupportController,
+  SupportPublicController,
+} from '@gitroom/backend/api/routes/support.controller';
+import {
+  BioController,
+  BioPublicController,
+} from '@gitroom/backend/api/routes/bio.controller';
 import {
   IyzicoController,
   IyzicoPublicController,
@@ -97,9 +108,12 @@ const authenticatedController = [
   AdminController,
   ApprovalsController,
   BrandController,
+  TodosController,
+  BioController,
   ProductFeedsController,
   IyzicoController,
   AdminCustomersController,
+  AdminSupportController,
   BankTransferController,
   AdminTransfersController,
   InviteLinkController,
@@ -121,6 +135,10 @@ const authenticatedController = [
         PublicController,
         ApprovalsPublicController,
         BrandPublicController,
+        BioPublicController,
+        AiToolsController,
+        SupportPublicController,
+        SiteSessionController,
         IyzicoPublicController,
         MonitorController,
         EnterpriseController,

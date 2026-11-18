@@ -41,6 +41,13 @@ import { ApprovalRepository } from '@gitroom/nestjs-libraries/database/prisma/ap
 import { ApprovalService } from '@gitroom/nestjs-libraries/database/prisma/approvals/approval.service';
 import { BrandRepository } from '@gitroom/nestjs-libraries/database/prisma/brand/brand.repository';
 import { BrandService } from '@gitroom/nestjs-libraries/database/prisma/brand/brand.service';
+import { TodoRepository } from '@gitroom/nestjs-libraries/database/prisma/todos/todo.repository';
+import { TodoService } from '@gitroom/nestjs-libraries/database/prisma/todos/todo.service';
+import { BioRepository } from '@gitroom/nestjs-libraries/database/prisma/bio/bio.repository';
+import { BioService } from '@gitroom/nestjs-libraries/database/prisma/bio/bio.service';
+import { AiToolsService } from '@gitroom/nestjs-libraries/ai-tools/ai-tools.service';
+import { SupportRepository } from '@gitroom/nestjs-libraries/database/prisma/support/support.repository';
+import { SupportService } from '@gitroom/nestjs-libraries/database/prisma/support/support.service';
 import { ProductFeedRepository } from '@gitroom/nestjs-libraries/database/prisma/feeds/product.feed.repository';
 import { ProductFeedService } from '@gitroom/nestjs-libraries/database/prisma/feeds/product.feed.service';
 import { IyzicoRepository } from '@gitroom/nestjs-libraries/database/prisma/iyzico/iyzico.repository';
@@ -104,6 +111,13 @@ import { AdminStatsService } from '@gitroom/nestjs-libraries/database/prisma/adm
     ApprovalService,
     BrandRepository,
     BrandService,
+    TodoRepository,
+    TodoService,
+    BioRepository,
+    BioService,
+    AiToolsService,
+    SupportRepository,
+    SupportService,
     ProductFeedRepository,
     ProductFeedService,
     IyzicoRepository,
