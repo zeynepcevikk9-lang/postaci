@@ -30,6 +30,14 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     <html lang="tr">
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        {/* Postacı: yüklenebilir uygulama (PWA). Telefona ya da bilgisayara "uygulama" olarak eklenir. */}
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <meta name="theme-color" content="#ffffff" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="Postacı" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         {!!process.env.DATAFAST_WEBSITE_ID && (
           <Script
             data-website-id={process.env.DATAFAST_WEBSITE_ID}
@@ -43,6 +51,10 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       <body
         className={clsx(jakartaSans.className, 'light text-primary !bg-primary')}
       >
+        {/* Postacı: yüklenebilir uygulama için hizmet işçisini kaydeder (çevrimdışı önbellek tutmaz) */}
+        <Script id="postaci-sw" strategy="afterInteractive">
+          {`if ('serviceWorker' in navigator) { var reg = function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); }; if (document.readyState === 'complete') { reg(); } else { window.addEventListener('load', reg); } }`}
+        </Script>
         <VariableContextComponent
           storageProvider={
             process.env.STORAGE_PROVIDER! as 'local' | 'cloudflare'

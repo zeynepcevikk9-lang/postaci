@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.pointcraft.postaci",
+      "sha256_cert_fingerprints": [
+        "EA:1E:1D:94:15:CE:1D:04:33:37:25:7B:1A:F7:82:BF:6C:A9:1C:1C:30:5C:EC:08:EA:C7:84:7D:F8:10:AC:47"
+      ]
+    }
+  }
+]
