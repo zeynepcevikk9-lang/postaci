@@ -23,7 +23,7 @@ export const WrapcasterProvider: FC<Web3ProviderInterface> = (props) => {
           <LoadingComponent width={100} height={100} />
         </div>
       ) : (
-        <div className="w-[500px]">
+        <div className="w-full max-w-[500px]">
           <FarcasterApproval login={auth} onFail={modal.closeCurrent} />
         </div>
       )}
