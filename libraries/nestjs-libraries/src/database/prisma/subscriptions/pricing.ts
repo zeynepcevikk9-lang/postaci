@@ -58,7 +58,7 @@ export const pricing: PricingInterface = {
     public_api: true,
     webhooks: 2,
     autoPost: false,
-    generate_videos: 3,
+    generate_videos: 0,
     clipping_minutes: 60,
   },
   TEAM: {
@@ -77,7 +77,7 @@ export const pricing: PricingInterface = {
     public_api: true,
     webhooks: 10,
     autoPost: true,
-    generate_videos: 10,
+    generate_videos: 3,
     clipping_minutes: 120,
   },
   PRO: {
@@ -96,7 +96,7 @@ export const pricing: PricingInterface = {
     public_api: true,
     webhooks: 30,
     autoPost: true,
-    generate_videos: 30,
+    generate_videos: 10,
     clipping_minutes: 300,
   },
   ULTIMATE: {
@@ -115,7 +115,7 @@ export const pricing: PricingInterface = {
     public_api: true,
     webhooks: 10000,
     autoPost: true,
-    generate_videos: 60,
+    generate_videos: 20,
     clipping_minutes: 600,
   },
 };
