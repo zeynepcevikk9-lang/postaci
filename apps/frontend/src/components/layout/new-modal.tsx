@@ -164,6 +164,13 @@ export const Component: FC<{
                   ? 'w-full h-full flex-1 mobile:min-w-0 mobile:h-auto'
                   : 'mx-auto py-[48px] mobile:max-w-[100vw] mobile:py-[16px]'
               )}
+              role="dialog"
+              aria-modal="true"
+              aria-label={
+                typeof modal.title === 'string' && modal.title
+                  ? modal.title
+                  : undefined
+              }
               {...(modal.size && { style: { width: modal.size } })}
             >
               {typeof modal.children === 'function'
