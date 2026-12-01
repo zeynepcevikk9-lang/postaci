@@ -3,6 +3,7 @@ import { ProductFeedRepository } from '@gitroom/nestjs-libraries/database/prisma
 import {
   parsePrice,
   parseProductFeed,
+  priceCurrency,
 } from '@gitroom/nestjs-libraries/database/prisma/feeds/product.feed.parser';
 import { CreateProductFeedDto } from '@gitroom/nestjs-libraries/dtos/feeds/product.feed.dto';
 import { isSafePublicHttpsUrl } from '@gitroom/nestjs-libraries/dtos/webhooks/webhook.url.validator';
@@ -243,20 +244,43 @@ export class ProductFeedService implements OnModuleInit {
       }
       const before = parsePrice(item.price);
       const now = parsePrice(product.price);
+      // "100" ile "100.00" gibi yalnızca yazım farkı olan fiyatlar için yazma yapılmaz
+      if (before !== null && now !== null && before === now) {
+        continue;
+      }
+      // Para birimi değiştiyse (TRY → USD gibi) fiyatlar karşılaştırılmaz
+      const currencyA = priceCurrency(item.price);
+      const currencyB = priceCurrency(product.price);
+      const sameCurrency = !currencyA || !currencyB || currencyA === currencyB;
       const dropped =
-        before !== null && now !== null && now <= before * (1 - MIN_DROP_RATIO);
-      const cooledDown =
-        !item.priceChangedAt ||
-        Date.now() - item.priceChangedAt.getTime() > PRICE_SUGGEST_COOLDOWN_MS;
-      if (dropped && cooledDown && discounted < MAX_DROPS_PER_SYNC) {
-        // Önerisi hâlâ açık olan ürünün ilk (en yüksek) fiyatı korunur.
-        const pending = item.isNew && !item.dismissedAt && item.previousPrice;
-        await this._feedRepository.markPriceDrop(
-          item.id,
-          pending ? item.previousPrice : item.price,
-          product.price
-        );
-        discounted++;
+        sameCurrency &&
+        before !== null &&
+        now !== null &&
+        now <= before * (1 - MIN_DROP_RATIO);
+      if (dropped) {
+        const cooledDown =
+          !item.priceChangedAt ||
+          Date.now() - item.priceChangedAt.getTime() > PRICE_SUGGEST_COOLDOWN_MS;
+        if (cooledDown && discounted < MAX_DROPS_PER_SYNC) {
+          // Önerisi hâlâ açık olan ürünün ilk (en yüksek) fiyatı korunur.
+          const pending = item.isNew && !item.dismissedAt && item.previousPrice;
+          await this._feedRepository.markPriceDrop(
+            item.id,
+            pending ? item.previousPrice : item.price,
+            product.price
+          );
+          discounted++;
+        }
+        // Sınır dolduysa ya da bekleme süresindeyse taban fiyat güncellenmez: düşüş
+        // bir sonraki okumada yeniden denenir, kaybolmaz.
+        continue;
+      }
+      // Düşüş değil: fiyat güncellenir. Açık bir indirim önerisi varsa ve fiyat önerideki
+      // eski fiyata geri çıktıysa (ya da karşılaştırılamıyorsa) öneri geri çekilir.
+      const pendingDrop = item.isNew && !item.dismissedAt && item.previousPrice;
+      const previous = parsePrice(item.previousPrice);
+      if (pendingDrop && (now === null || previous === null || now >= previous)) {
+        await this._feedRepository.clearPriceDrop(item.id, product.price);
       } else {
         await this._feedRepository.updatePrice(item.id, product.price);
       }

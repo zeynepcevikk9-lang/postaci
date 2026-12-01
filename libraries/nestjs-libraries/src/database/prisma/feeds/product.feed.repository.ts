@@ -139,6 +139,15 @@ export class ProductFeedRepository {
     });
   }
 
+  // Fiyat önerideki eski fiyata geri çıktıysa indirim önerisi geri çekilir.
+  clearPriceDrop(id: string, price: string | null) {
+    return this._items.model.productFeedItem.update({
+      where: { id },
+      data: { previousPrice: null, priceChangedAt: null, price, isNew: false },
+      select: { id: true },
+    });
+  }
+
   // Düşüş olmayan fiyat değişiklikleri sessizce güncellenir (sonraki düşüş bununla kıyaslanır).
   updatePrice(id: string, price: string | null) {
     return this._items.model.productFeedItem.update({

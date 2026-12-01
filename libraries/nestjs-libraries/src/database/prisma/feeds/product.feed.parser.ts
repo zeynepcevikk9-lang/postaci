@@ -122,7 +122,12 @@ export function parsePrice(value: string | null | undefined): number | null {
   if (!value) {
     return null;
   }
-  const cleaned = value.replace(/[^\d.,]/g, '');
+  // "100 - 200" gibi aralıklar tek fiyat değildir
+  if (/\d\s*[-–—]\s*\d/.test(value)) {
+    return null;
+  }
+  // Baştaki/sondaki noktalama ("199,90 TL.", "Rs.1,299") sayıya karışmaz
+  const cleaned = value.replace(/[^\d.,]/g, '').replace(/^[.,]+|[.,]+$/g, '');
   if (!/\d/.test(cleaned)) {
     return null;
   }
@@ -149,6 +154,26 @@ export function parsePrice(value: string | null | undefined): number | null {
   }
   const number = Number(normalized);
   return Number.isFinite(number) && number > 0 ? number : null;
+}
+
+// Fiyat metnindeki para birimi (bilinmiyorsa null). Para birimi değişirse fiyatlar karşılaştırılmaz.
+export function priceCurrency(value: string | null | undefined): string | null {
+  if (!value) {
+    return null;
+  }
+  if (/₺|\btry\b|\btl\b/i.test(value)) {
+    return 'TRY';
+  }
+  if (/\$|\busd\b/i.test(value)) {
+    return 'USD';
+  }
+  if (/€|\beur\b/i.test(value)) {
+    return 'EUR';
+  }
+  if (/£|\bgbp\b/i.test(value)) {
+    return 'GBP';
+  }
+  return null;
 }
 
 const isHttpUrl = (value: string | null) =>
