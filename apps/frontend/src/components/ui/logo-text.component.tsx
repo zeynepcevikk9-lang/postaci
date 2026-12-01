@@ -22,7 +22,7 @@ export const LogoTextComponent = () => {
         />
         <circle cx="31.5" cy="10.5" r="6" fill="#FFB224" stroke="white" strokeWidth="2" />
       </svg>
-      <span className="text-[26px] font-[800] tracking-[-0.03em] leading-none">
+      <span className="font-display text-[26px] font-[700] leading-none">
         Postacı
       </span>
     </div>

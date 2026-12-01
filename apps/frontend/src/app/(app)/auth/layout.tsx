@@ -4,6 +4,7 @@ export const dynamic = 'force-dynamic';
 import { ReactNode } from 'react';
 import loadDynamic from 'next/dynamic';
 import { AttributionComponent } from '@gitroom/frontend/components/auth/attribution.component';
+import { LogoTextComponent } from '@gitroom/frontend/components/ui/logo-text.component';
 import { MantineWrapper } from '@gitroom/react/helpers/mantine.wrapper';
 import { Toaster } from '@gitroom/react/toaster/toaster';
 import './auth.turkuaz.scss';
@@ -47,25 +48,7 @@ export default async function AuthLayout({
         <AttributionComponent />
         <div className="flex flex-col flex-1 lg:flex-none lg:w-[620px] bg-newBgColorInner px-[24px] py-[48px] lg:px-[72px]">
           <div className="w-full max-w-[476px] mx-auto my-auto flex flex-col gap-[26px]">
-            <div className="flex items-center gap-[10px]">
-              <div
-                className="w-[36px] h-[36px] rounded-[11px] bg-[#0A7F72] flex items-center justify-center"
-                aria-hidden="true"
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M5 12.5l4.5 4.5L19 7.5"
-                    stroke="#fff"
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
-              <span className="auth-display text-[26px] font-[700] leading-none">
-                Postacı
-              </span>
-            </div>
+            <LogoTextComponent />
             <div className="flex">{children}</div>
           </div>
         </div>

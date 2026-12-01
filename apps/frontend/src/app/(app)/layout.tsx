@@ -33,7 +33,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
         {/* Postacı: yüklenebilir uygulama (PWA). Telefona ya da bilgisayara "uygulama" olarak eklenir. */}
         <link rel="manifest" href="/manifest.webmanifest" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <meta name="theme-color" content="#ffffff" />
+        <meta name="theme-color" content="#0a7f72" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-title" content="Postacı" />
