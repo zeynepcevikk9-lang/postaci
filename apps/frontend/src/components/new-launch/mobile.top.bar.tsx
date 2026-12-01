@@ -17,7 +17,7 @@ export interface MobileTopBarAction {
 
 const actionColors = {
   primary: 'bg-btnPrimary text-white',
-  secondary: 'bg-[#FF6B4A] text-white',
+  secondary: 'bg-[#0A7F72] text-white',
   tertiary: 'bg-btnSimple text-btnText',
 };
 

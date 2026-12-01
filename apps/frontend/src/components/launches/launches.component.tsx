@@ -79,8 +79,8 @@ export const SVGLine = () => {
           gradientUnits="userSpaceOnUse"
           gradientTransform="translate(1.19333 7.45342) rotate(21.2064) scale(16.1503 188.627)"
         >
-          <stop stopColor="#FF6B4A" />
-          <stop offset="1" stopColor="#FF6B4A" stopOpacity="0" />
+          <stop stopColor="#0A7F72" />
+          <stop offset="1" stopColor="#0A7F72" stopOpacity="0" />
         </radialGradient>
       </defs>
     </svg>

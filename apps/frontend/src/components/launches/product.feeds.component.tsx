@@ -267,7 +267,7 @@ const ProductFeedsModal: FC<{
             <div className="flex-1 min-w-0">
               <div className="text-[14px] font-[600] truncate">
                 {item.previousPrice && (
-                  <span className="me-[6px] px-[6px] py-[1px] rounded-[6px] bg-[#FF6B4A] text-white text-[11px] font-bold">
+                  <span className="me-[6px] px-[6px] py-[1px] rounded-[6px] bg-[#0A7F72] text-white text-[11px] font-bold">
                     {t('feeds_discount', 'Discount')}
                   </span>
                 )}
@@ -401,7 +401,7 @@ export const ProductFeedsButton: FC = () => {
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
       {t('feeds_button', 'Store')}
       {!!items?.length && (
-        <span className="absolute -top-[6px] -end-[6px] min-w-[18px] h-[18px] px-[4px] rounded-full bg-[#FF6B4A] text-white text-[11px] font-bold flex items-center justify-center">
+        <span className="absolute -top-[6px] -end-[6px] min-w-[18px] h-[18px] px-[4px] rounded-full bg-[#0A7F72] text-white text-[11px] font-bold flex items-center justify-center">
           {items.length}
         </span>
       )}

@@ -172,7 +172,7 @@ export const AccountDetailModal: FC<{
                       </span>
                       <span
                         className={clsx(
-                          transfer.status === 'APPROVED' && 'text-[#12B76A]',
+                          transfer.status === 'APPROVED' && 'text-[#0A7F72]',
                           transfer.status === 'REJECTED' && 'text-[#F97066]',
                           transfer.status === 'PENDING' && 'text-[#B26A00]'
                         )}

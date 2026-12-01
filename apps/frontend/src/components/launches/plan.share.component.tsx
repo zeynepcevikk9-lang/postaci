@@ -318,7 +318,7 @@ export const PlanShareButton: FC = () => {
         {t('approval_plan_button', 'Send for approval')}
         {!!waiting && (
           <span
-            className="absolute -top-[6px] -end-[6px] min-w-[18px] h-[18px] px-[4px] rounded-full bg-[#F5A524] text-white text-[11px] font-bold flex items-center justify-center"
+            className="absolute -top-[6px] -end-[6px] min-w-[18px] h-[18px] px-[4px] rounded-full bg-[#FFB224] text-white text-[11px] font-bold flex items-center justify-center"
             data-tooltip-id="tooltip"
             data-tooltip-content={t(
               'sent_plans_waiting_tooltip',

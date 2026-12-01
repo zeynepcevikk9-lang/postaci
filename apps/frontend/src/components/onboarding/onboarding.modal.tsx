@@ -242,7 +242,7 @@ const OnboardingStep1: FC<{ onNext: () => void; onSkip: () => void }> = ({
       <div className="flex justify-end pt-[24px] mt-[8px]">
         <button
           onClick={onNext}
-          className="group flex items-center gap-[12px] bg-gradient-to-r from-[#ff6b4a] to-[#ff8a66] hover:from-[#f25a39] hover:to-[#ff7d5c] text-white font-semibold px-[32px] py-[14px] rounded-[12px] text-[16px] transition-all shadow-lg shadow-black/10 hover:shadow-black/20"
+          className="group flex items-center gap-[12px] bg-gradient-to-r from-[#0a7f72] to-[#ff8a66] hover:from-[#f25a39] hover:to-[#ff7d5c] text-white font-semibold px-[32px] py-[14px] rounded-[12px] text-[16px] transition-all shadow-lg shadow-black/10 hover:shadow-black/20"
         >
           {sortedIntegrations.length > 0
             ? t('continue', 'Continue')
@@ -679,7 +679,7 @@ const OnboardingStep2: FC<{ onBack: () => void; onNext: () => void }> = ({
         </div>
         <button
           onClick={onNext}
-          className="group flex items-center gap-[12px] bg-gradient-to-r from-[#ff6b4a] to-[#ff8a66] hover:from-[#f25a39] hover:to-[#ff7d5c] text-white font-semibold px-[32px] py-[14px] rounded-[12px] text-[16px] transition-all shadow-lg shadow-black/10 hover:shadow-black/20"
+          className="group flex items-center gap-[12px] bg-gradient-to-r from-[#0a7f72] to-[#ff8a66] hover:from-[#f25a39] hover:to-[#ff7d5c] text-white font-semibold px-[32px] py-[14px] rounded-[12px] text-[16px] transition-all shadow-lg shadow-black/10 hover:shadow-black/20"
         >
           {t('continue_skip', 'Continue / Skip')}
           <svg

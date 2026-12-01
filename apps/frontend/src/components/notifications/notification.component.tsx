@@ -55,7 +55,7 @@ export const ShowNotification: FC<{
         </div>
       </div>
       {newNotification && (
-        <div className="w-[8px] h-[8px] mt-[6px] rounded-full bg-[#FF6B4A] shrink-0" />
+        <div className="w-[8px] h-[8px] mt-[6px] rounded-full bg-[#0A7F72] shrink-0" />
       )}
     </div>
   );
@@ -99,7 +99,7 @@ export const NotificationOpenComponent = () => {
           {t('notifications', 'Notifications')}
         </div>
         {!!newCount && (
-          <div className="h-[20px] min-w-[20px] px-[6px] rounded-full bg-[#FF6B4A] text-white text-[12px] font-[600] flex items-center justify-center">
+          <div className="h-[20px] min-w-[20px] px-[6px] rounded-full bg-[#0A7F72] text-white text-[12px] font-[600] flex items-center justify-center">
             {newCount}
           </div>
         )}
@@ -193,7 +193,7 @@ const NotificationComponent = () => {
               cx="17.0625"
               cy="5"
               r="4"
-              fill="#FF6B4A"
+              fill="#0A7F72"
               stroke="currentColor"
               strokeWidth="2"
               className="text-newBgColorInner"

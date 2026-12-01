@@ -89,7 +89,7 @@ export const DelayComponent: FC<{
         }
         className={clsx(
           'cursor-pointer flex items-center gap-[4px]',
-          currentDelay > 0 && 'bg-[#FF6B4A] text-white rounded-full'
+          currentDelay > 0 && 'bg-[#0A7F72] text-white rounded-full'
         )}
       >
         <DelayIcon />

@@ -36,7 +36,7 @@ export const CustomerGroup: FC<{
             !!index && 'mt-[4px] pt-[14px] border-t border-newTableBorder'
           )}
         >
-          <span className="w-[7px] h-[7px] rounded-full bg-[#FF6B4A] shrink-0 group-[.sidebar]:mx-auto" />
+          <span className="w-[7px] h-[7px] rounded-full bg-[#0A7F72] shrink-0 group-[.sidebar]:mx-auto" />
           <span className="group-[.sidebar]:hidden text-[12px] font-[700] uppercase tracking-[0.08em] text-textItemBlur truncate">
             {customer?.name || t('customer_group_none', 'No customer')}
           </span>

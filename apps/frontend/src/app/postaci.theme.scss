@@ -2,57 +2,82 @@
 // dokunulmaz, böylece Postiz güncellemesiyle çakışmaz. global.scss içinden,
 // colors.scss'ten sonra yüklenir.
 //
-// Palet: sıcak açık zemin, beyaz kartlar, mürekkep rengi (lacivert-siyah) yazı ve
-// düğmeler, mercan vurgu. Mavi-mor tonlar kullanılmaz. Tanıtım sitesiyle aynı aile.
+// Palet (1 Ara 2026, Figma "Postacı — Yeni Tasarım", Palet B Turkuaz): açık nane zemin, beyaz kartlar,
+// koyu yeşilimsi mürekkep yazı, turkuaz (#0a7f72) düğmeler, amber (#ffb224) vurgu.
+
+// Başlık yazı tipi: Bricolage Grotesque (sitedeki dosyalar, kendi sunucumuzdan yüklenir; SIL OFL).
+/* latin-ext */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(/fonts/bricolage-grotesque-latin-ext-fdb6b064.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(/fonts/bricolage-grotesque-latin-40c2cb34.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.font-display {
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
 
 :root {
   .light {
     // Zeminler ve çizgiler (sıcak nötr)
-    --new-bgColor: #f5f2ec;
-    --new-bgColorInner: #ffffff;
-    --new-settings: #f1ede5;
-    --new-sep: #ddd7ca;
-    --new-border: #e9e4d9;
-    --new-bgLineColor: #e9e4d9;
-    --new-blockSeparator: #f4f1ea;
-    --new-box-hover: #f8f5ef;
-    --new-col-color: #f1ede5;
-    --new-table-border: #e9e4d9;
-    --new-table-header: #faf8f3;
+    --new-bgColor:#eef9f6;
+    --new-bgColorInner:#ffffff;
+    --new-settings:#e6f3ef;
+    --new-sep:#c9ded8;
+    --new-border:#d3e6e1;
+    --new-bgLineColor:#d3e6e1;
+    --new-blockSeparator:#e9f5f1;
+    --new-box-hover:#f2faf8;
+    --new-col-color:#e6f3ef;
+    --new-table-border:#d3e6e1;
+    --new-table-header:#f4fbf9;
     // Geçmiş saatlerin çizgili zemini: neredeyse görünmez
-    --new-big-strips: #fbfaf6;
-    --new-back-drop: #14172b;
+    --new-big-strips:#f6fcfa;
+    --new-back-drop:#0b2527;
 
     // Yazı
-    --new-textColor: 20 23 43;
-    --new-textItemBlur: #77726a;
-    --new-table-text: #77726a;
-    --new-menu-dots: #9a958c;
-    --new-menu-hover: #14172b;
+    --new-textColor:11 37 39;
+    --new-textItemBlur:#55726f;
+    --new-table-text:#55726f;
+    --new-menu-dots:#7f9a96;
+    --new-menu-hover:#0b2527;
 
     // Vurgu: düğmeler mürekkep rengi, işaretler mercan
-    --new-textItemFocused: #14172b;
-    --new-boxFocused: #f1ece1;
-    --new-btn-simple: #f1ede5;
-    --new-btn-text: #14172b;
-    --new-btn-primary: #14172b;
-    --new-ai-btn: #ff6b4a;
-    --new-table-text-focused: #ff6b4a;
+    --new-textItemFocused:#0b2527;
+    --new-boxFocused:#ddf1ec;
+    --new-btn-simple:#e3f1ed;
+    --new-btn-text:#0b2527;
+    --new-btn-primary:#0a7f72;
+    --new-ai-btn:#0a7f72;
+    --new-table-text-focused:#0a7f72;
 
     // Eski değişkenler
-    --color-primary: #f5f2ec;
-    --color-text: #14172b;
-    --color-forth: #14172b;
-    --color-seventh: #14172b;
-    --color-custom4: #14172b;
-    --color-custom7: #14172b;
-    --color-custom45: #14172b;
-    --color-custom51: #14172b;
-    --color-custom28: #e7dfd0;
-    --color-custom41: #e7dfd0;
-    --color-custom29: #14172b;
-    --color-custom50: #14172b;
-    --color-table-border: #e9e4d9;
+    --color-primary:#eef9f6;
+    --color-text:#0b2527;
+    --color-forth:#0a7f72;
+    --color-seventh:#0a7f72;
+    --color-custom4:#0a7f72;
+    --color-custom7:#0a7f72;
+    --color-custom45:#0a7f72;
+    --color-custom51:#0a7f72;
+    --color-custom28:#cfe5df;
+    --color-custom41:#cfe5df;
+    --color-custom29:#0a7f72;
+    --color-custom50:#0a7f72;
+    --color-table-border:#d3e6e1;
   }
 
   .dark {
@@ -77,157 +102,69 @@
 
     --new-textItemFocused: #1c1a18;
     --new-btn-simple: #2c2925;
-    --new-btn-primary: #ff6b4a;
-    --new-ai-btn: #ff6b4a;
+    --new-btn-primary: #12b5a3;
+    --new-ai-btn: #12b5a3;
 
     --color-primary: #121110;
     --color-secondary: #121110;
     --color-third: #121110;
-    --color-forth: #ff6b4a;
-    --color-seventh: #ff6b4a;
-    --color-custom4: #ff6b4a;
-    --color-custom7: #ff6b4a;
-    --color-custom45: #ff6b4a;
-    --color-custom51: #ff6b4a;
-    --color-custom30: #d6472a;
+    --color-forth: #12b5a3;
+    --color-seventh: #12b5a3;
+    --color-custom4: #12b5a3;
+    --color-custom7: #12b5a3;
+    --color-custom45: #12b5a3;
+    --color-custom51: #12b5a3;
+    --color-custom30: #0a7f72;
     --color-custom40: #121110;
     --color-custom48: #121110;
   }
 }
 
-// Yönetici çubuğu (yalnızca süper yönetici görür): tek renk koyu zemin, aynı
-// biçimde düğmeler. Postiz'de her düğme ayrı bir parlak renkteydi.
+// Yönetici çubuğu (yalnızca süper yönetici görür). Düğmeleri Impersonate bileşeninin kendisi çizer
+// (components/layout/impersonate.tsx); burada yalnızca çubuğun kutusu ve "hesabına girilmiş" kipindeki
+// eski küçük düğmelerin sakin hâli durur.
 .postaci-admin-bar {
-  // Mürekkep renginden sıcak tona geçen zemin; panelin geri kalanından ayrı bir "yönetim
-  // şeridi" olduğu ilk bakışta anlaşılır.
-  background: linear-gradient(100deg, #14172b 0%, #1f2340 58%, #4a2c33 140%) !important;
+  background: #0b2527 !important;
   border: 0 !important;
-  border-radius: 14px !important;
-  color: #fff;
+  border-radius: 16px !important;
   height: auto !important;
-  min-height: 56px;
-  padding: 10px 16px !important;
-  box-shadow: 0 14px 30px -18px rgba(14, 19, 48, 0.75);
+  min-height: 52px;
+  padding: 8px 14px !important;
+  color: #fff;
+  box-shadow: 0 12px 28px -18px rgba(11, 37, 39, 0.85);
 
-  // İçerik çubuğun tamamına yayılır (Postiz'de 600 piksele sıkışıktı)
   > div {
     width: 100% !important;
   }
 
-  // Sıra: etiket, sayfalar (Müşteriler, İstatistikler, Hatalar), araçlar, arama
-  [class*='gap-[10px]'] {
-    gap: 8px;
-    flex-wrap: wrap;
-
-    &::before {
-      content: 'Yönetim';
-      order: -2;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #ff6b4a;
-      padding-inline-end: 14px;
-      margin-inline-end: 6px;
-      border-inline-end: 1px solid rgba(255, 255, 255, 0.16);
-      line-height: 28px;
-    }
-  }
-
-  // Düğmeler: Postiz'de her biri ayrı parlak renkteydi; burada tek aile
+  // "Hesabına girilmiş" kipindeki Postiz düğmeleri: tek aile, yuvarlak
   [class*='rounded-[4px]'][class*='bg-'] {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: rgba(255, 255, 255, 0.1) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14);
     color: #fff !important;
     font-size: 13px;
     font-weight: 600;
-    line-height: 1;
-    padding: 9px 14px !important;
+    padding: 7px 14px !important;
     border-radius: 999px !important;
-    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    transition: background 0.15s ease;
 
     &:hover {
-      background: #ff6b4a !important;
-      border-color: #ff6b4a;
-      transform: translateY(-1px);
-    }
-
-    &::before {
-      content: '';
-      width: 14px;
-      height: 14px;
-      background: currentColor;
-      -webkit-mask: var(--postaci-icon) center / contain no-repeat;
-      mask: var(--postaci-icon) center / contain no-repeat;
+      background: #0a7f72 !important;
     }
   }
 
-  // Sayfalar öne alınır
-  [class*='gap-[10px]'] > [class*='rounded-[4px]']:nth-last-child(1) {
-    order: -1;
-    --postaci-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M2.5 20a6.5 6.5 0 0 1 13 0'/%3E%3Cpath d='M16 4.6a3.5 3.5 0 0 1 0 6.8'/%3E%3Cpath d='M18.5 14.2A6.5 6.5 0 0 1 21.5 20'/%3E%3C/svg%3E");
-  }
-  [class*='gap-[10px]'] > [class*='rounded-[4px]']:nth-last-child(2) {
-    order: -1;
-    --postaci-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V11'/%3E%3Cpath d='M10 20V4'/%3E%3Cpath d='M16 20v-6'/%3E%3Cpath d='M22 20H2'/%3E%3C/svg%3E");
-  }
-  [class*='gap-[10px]'] > [class*='rounded-[4px]']:nth-last-child(3) {
-    order: -1;
-    --postaci-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 2.5 19.5h19L12 3Z'/%3E%3Cpath d='M12 10v4.5'/%3E%3Cpath d='M12 17.2v.3'/%3E%3C/svg%3E");
+  [class*='bg-red-'] {
+    background: #0a7f72 !important;
+    border-color: #0a7f72;
   }
 
-  // Araçlar (duyuru, hata ayıklama): daha sakin, çerçeveli
-  [class*='gap-[10px]'] > [class*='rounded-[4px]']:nth-last-child(4),
-  [class*='gap-[10px]'] > [class*='rounded-[4px]']:nth-last-child(5) {
-    background: transparent !important;
-    border-color: rgba(255, 255, 255, 0.22);
-    color: rgba(255, 255, 255, 0.78) !important;
-    font-weight: 500;
-
-    &::before {
+  // Dar ekranda araç düğmelerinin yazısı gizlenir (simge ve ipucu kalır), arama daralır
+  @media (max-width: 1280px) {
+    .bar-tool-label {
       display: none;
     }
-  }
-
-  // Arama kutusu sağda, koyu ve yuvarlak
-  [class*='gap-[10px]'] > .flex-1 {
-    order: 5;
-    flex: 0 1 300px;
-    margin-inline-start: auto;
-
-    > div > div {
-      background: rgba(255, 255, 255, 0.09) !important;
-      border: 1px solid rgba(255, 255, 255, 0.16) !important;
-      border-radius: 999px !important;
-      height: 36px !important;
-      padding: 0 14px;
-    }
-
-    input {
-      background: transparent !important;
-      color: #fff !important;
-      font-size: 13px;
-
-      &::placeholder {
-        color: rgba(255, 255, 255, 0.55);
-      }
-    }
-  }
-
-  // Kullanıcı olarak girilmişken çıkış düğmesi belirgin kalsın
-  [class*='bg-red-'] {
-    background: #ff6b4a !important;
-    border-color: #ff6b4a;
-  }
-
-  // Dar ekranda arama kendi satırına iner
-  @media (max-width: 1025px) {
-    [class*='gap-[10px]'] > .flex-1 {
-      flex: 1 1 100%;
-      margin-inline-start: 0;
+    .bar-search {
+      width: 200px;
     }
   }
 }
@@ -237,13 +174,13 @@
 // rengi kalan öğeler (ana sayfanın karşılama kartı gibi) `postaci-ink` sınıfını taşır.
 .dark {
   [class~='bg-[#14172b]' i]:not(.postaci-ink) {
-    background-color: #ff6b4a !important;
+    background-color: #12b5a3 !important;
   }
   [class~='text-[#14172b]' i]:not(.postaci-ink) {
-    color: #ff8a66 !important;
+    color: #5fd8c9 !important;
   }
   [class~='border-[#14172b]' i]:not(.postaci-ink) {
-    border-color: #ff6b4a !important;
+    border-color: #12b5a3 !important;
   }
 }
 

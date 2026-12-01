@@ -158,7 +158,7 @@ export const DatePickerPanel: FC<{
                   : modifiers.outside
                   ? '!text-newTextColor/20 !font-[400]'
                   : dayjs(day).isSame(toPickerDate(newDayjs()), 'day')
-                  ? '!text-[#FF6B4A] !font-[600]'
+                  ? '!text-[#0A7F72] !font-[600]'
                   : '!text-textItemBlur !font-[400]'
               )
             }

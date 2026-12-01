@@ -92,11 +92,11 @@ const SelectCustomerInner: FC<{
               <div
                 className={clsx(
                   'w-[24px] h-[24px] min-w-[24px] rounded-full border-[1.5px] flex justify-center items-center',
-                  selected ? 'border-[#FF6B4A]' : 'border-newTextColor/20'
+                  selected ? 'border-[#0A7F72]' : 'border-newTextColor/20'
                 )}
               >
                 {selected && (
-                  <div className="w-[12px] h-[12px] rounded-full bg-[#FF6B4A]" />
+                  <div className="w-[12px] h-[12px] rounded-full bg-[#0A7F72]" />
                 )}
               </div>
             </div>

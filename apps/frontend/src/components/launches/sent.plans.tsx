@@ -135,8 +135,8 @@ export const SentPlans: FC = () => {
 
             {!!plan.total && (
               <div className="flex h-[8px] rounded-full overflow-hidden bg-newBgColor">
-                <div className="bg-[#12B76A]" style={{ width: percent(plan.approved) }} />
-                <div className="bg-[#F5A524]" style={{ width: percent(plan.changes) }} />
+                <div className="bg-[#0A7F72]" style={{ width: percent(plan.approved) }} />
+                <div className="bg-[#FFB224]" style={{ width: percent(plan.changes) }} />
               </div>
             )}
 

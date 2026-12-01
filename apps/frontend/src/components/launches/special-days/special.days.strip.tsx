@@ -24,10 +24,10 @@ const MAX_CHIPS = 8;
 
 // Günün türü küçük bir noktayla gösterilir; etiketlerin kendisi tek tiptir.
 const kindDot: Record<SpecialDayKind, string> = {
-  resmi: 'bg-[#FF6B4A]',
-  dini: 'bg-[#12B76A]',
-  ozel: 'bg-[#14172B]',
-  ticari: 'bg-[#F5A524]',
+  resmi: 'bg-[#0A7F72]',
+  dini: 'bg-[#12B5A3]',
+  ozel: 'bg-[#0B2527]',
+  ticari: 'bg-[#FFB224]',
 };
 
 export const SpecialDaysStrip: FC = () => {

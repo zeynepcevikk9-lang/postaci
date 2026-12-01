@@ -12,7 +12,7 @@ export const LogoTextComponent = () => {
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
-        <rect x="3" y="8" width="34" height="24" rx="6" fill="#FF6B4A" />
+        <rect x="3" y="8" width="34" height="24" rx="6" fill="#0A7F72" />
         <path
           d="M6.5 12.5L20 23L33.5 12.5"
           stroke="white"
@@ -20,7 +20,7 @@ export const LogoTextComponent = () => {
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="31.5" cy="10.5" r="6" fill="#14172B" stroke="white" strokeWidth="2" />
+        <circle cx="31.5" cy="10.5" r="6" fill="#FFB224" stroke="white" strokeWidth="2" />
       </svg>
       <span className="text-[26px] font-[800] tracking-[-0.03em] leading-none">
         Postacı

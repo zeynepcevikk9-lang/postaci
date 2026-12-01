@@ -688,7 +688,7 @@ export const AdminCustomersComponent: FC = () => {
                   customer.plan !== 'FREE' &&
                     !customer.cancelAt &&
                     !customer.trialing &&
-                    'text-[#12B76A]'
+                    'text-[#0A7F72]'
                 )}
               >
                 {status(customer)}

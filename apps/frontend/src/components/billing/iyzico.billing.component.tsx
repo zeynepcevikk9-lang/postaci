@@ -613,7 +613,7 @@ const IyzicoCurrent: FC<{
                 className={clsx(
                   'w-[110px] text-end',
                   payment.status === 'paid'
-                    ? 'text-[#12B76A]'
+                    ? 'text-[#0A7F72]'
                     : 'text-[#F97066]'
                 )}
               >
