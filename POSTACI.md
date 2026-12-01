@@ -95,11 +95,15 @@ node araclar/postaci-marka.mjs
 - [x] Müşteri onayı, gönderilen planlar: "Onaya gönder" penceresinde gönderilen planların listesi
       (kaç gönderi onaylandı, kaçı bekliyor, kaçında değişiklik istendi), bekleyene WhatsApp'tan
       hatırlatma, planı kaldırma; düğmede yanıt bekleyen plan sayısı
-- [x] Panel teması: renkler `apps/frontend/src/app/postaci.theme.scss` içinde (Postiz'in
-      `colors.scss` dosyasına dokunulmaz); sıcak açık zemin, beyaz kartlar, mürekkep rengi
-      (`#14172b`) yazı ve düğmeler, mercan (`#ff6b4a`) vurgu; mavi-mor tonlar kullanılmaz; koyu tema
-      sıcak koyu zemin ve mercan düğmeler; logo mercan zarf; takvim varsayılan olarak ay görünümünde
-      açılır
+- [x] Panel teması (1 Ara 2026, Turkuaz): renkler `apps/frontend/src/app/postaci.theme.scss` içinde (Postiz'in
+      `colors.scss` dosyasına dokunulmaz). Palet: nane zemin `#eef9f6`, beyaz kartlar, koyu yeşilimsi mürekkep
+      `#0b2527`, ana renk turkuaz `#0a7f72`, vurgu amber `#ffb224`. Renk kuralı: turkuaz ana (düğme, bağlantı,
+      olumlu durum), amber yalnızca ana düğme ve dikkat isteyen durumlar, durumlar için yeşil/kırmızı/turuncu
+      ayrı ton açılmaz; hata kırmızısı `#e5484d`. Koyu tema turkuaz-siyah (`#091719`). Başlıklar Bricolage
+      Grotesque (`.font-display`, dosyalar `public/fonts`, kendi sunucumuzdan), gövde Plus Jakarta Sans.
+      Giriş/kayıt sayfalarının kendi kutusu `auth.turkuaz.scss`. Logo: turkuaz zarf + amber nokta
+      (`new-layout/logo.tsx`, `ui/logo-text.component.tsx`); simgeler ve manifest yeni palette.
+      Figma dosyası: "Postacı — Yeni Tasarım" (giriş ekranı, üç palet).
 - [x] Ana sayfa (`/home`): giriş yapan kullanıcı buraya düşer; üstte "Gönderi oluştur" ve
       "Asistana hazırlat", özet sayılar (bağlı kanal, 7 günde paylaşılacak, yanıt bekleyen plan, yeni
       ürün), hızlı işlemler, önümüzdeki 7 gün, son paylaşılanlar ve her birinin etkileşimi
