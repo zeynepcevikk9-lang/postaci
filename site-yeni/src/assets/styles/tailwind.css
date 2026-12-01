@@ -157,7 +157,7 @@ html { color-scheme: light; -webkit-tap-highlight-color: rgb(20 23 43 / 8%); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 h1, h2, h3 { text-wrap: balance; }
 a, button, summary { touch-action: manipulation; }
-:focus-visible { outline: 2px solid #0b7a75; outline-offset: 2px; }
+:focus-visible { outline: 2px solid #0a7f72; outline-offset: 2px; }
 .price strong, .counts b, .nums b { font-variant-numeric: tabular-nums; }
 
 /* Daha küçük ve sakin yazı ölçeği */
@@ -166,8 +166,8 @@ html { font-size: 14px; }
 /* postaci-ortak: bölüm kapsayıcı ve başlık kuralları (her sayfada geçerli) */
 .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
 .head { max-width: 680px; margin: 0 auto 48px; text-align: center; }
-.kicker { font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #0b7a75; margin: 0; }
-.head h2 { font-size: clamp(1.55rem, 2.6vw, 2.2rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; color: #14172b; margin: 12px 0 0; }
+.kicker { font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #0a7f72; margin: 0; }
+.head h2 { font-size: clamp(1.55rem, 2.6vw, 2.2rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; color: #0b2527; margin: 12px 0 0; }
 .head p:last-child { color: rgb(42 45 68 / 72%); font-size: 1rem; margin: 14px 0 0; }
 
 /* Beyaz bölümlerin üstünde yumuşak yeşil + şeftali ışıma (Fiyatlar bölümündeki gibi).
@@ -176,10 +176,10 @@ html { font-size: 14px; }
 .how, .feat, .agency, .rev, .closing, .ar, .tm, .tool-box, .legal, .sf { position: relative; overflow: hidden; }
 .how::before, .feat::before, .agency::before, .rev::before, .closing::before, .ar::before, .tm::before, .tool-box::before, .legal::before {
   content: ''; position: absolute; left: 8%; right: 8%; top: -70px; height: 420px; pointer-events: none;
-  background: radial-gradient(50% 65% at 45% 0%, rgb(37 211 102 / 16%), transparent 72%), radial-gradient(32% 50% at 88% 8%, rgb(229 80 47 / 8%), transparent 72%);
+  background: radial-gradient(50% 65% at 45% 0%, rgb(37 211 102 / 16%), transparent 72%), radial-gradient(32% 50% at 88% 8%, rgb(10 127 114 / 8%), transparent 72%);
   filter: blur(6px);
 }
-.feat::before, .closing::before { background: radial-gradient(50% 65% at 55% 0%, rgb(37 211 102 / 14%), transparent 72%), radial-gradient(32% 50% at 10% 8%, rgb(229 80 47 / 8%), transparent 72%); }
+.feat::before, .closing::before { background: radial-gradient(50% 65% at 55% 0%, rgb(37 211 102 / 14%), transparent 72%), radial-gradient(32% 50% at 10% 8%, rgb(10 127 114 / 8%), transparent 72%); }
 .sf::before { content: ''; position: absolute; left: 20%; right: 20%; bottom: -80px; height: 280px; pointer-events: none; background: radial-gradient(50% 60% at 50% 100%, rgb(37 211 102 / 14%), transparent 72%); filter: blur(6px); }
 
 
@@ -187,5 +187,5 @@ html { font-size: 14px; }
    koyu yüzeyde dolgun %84 (hover %96). Yazı rengi #c2410c, koyu yüzeyde beyaz. Yeni turuncu eklerken bu değerleri kullanın. */
 
 /* Ana düğmeler (hero "Hemen başlayın", plan kartı, üst menü "Kaydol"): eski düz turuncu. Geri kalan turuncular saydam (ölçek yukarıda). */
-.btn-primary { background: #e5502f; color: #fff; border-color: #e5502f; }
-.btn-primary:hover { background: #cc4222; color: #fff; border-color: #cc4222; }
+.btn-primary { background: #0a7f72; color: #fff; border-color: #0a7f72; }
+.btn-primary:hover { background: #086a5f; color: #fff; border-color: #086a5f; }

@@ -152,20 +152,20 @@ const has = (r: Row, i: number) => (typeof r.t === 'function' ? true : r.v[i] ==
 <style is:global>
   .plans { background: #fff; padding: 88px 0; }
   .plans { position: relative; overflow: hidden; }
-  .plans::before { content: ''; position: absolute; left: 8%; right: 8%; top: -60px; height: 460px; pointer-events: none; background: radial-gradient(50% 65% at 45% 0%, rgb(11 122 117 / 20%), transparent 72%), radial-gradient(32% 50% at 88% 8%, rgb(229 80 47 / 8%), transparent 72%); filter: blur(6px); }
+  .plans::before { content: ''; position: absolute; left: 8%; right: 8%; top: -60px; height: 460px; pointer-events: none; background: radial-gradient(50% 65% at 45% 0%, rgb(11 122 117 / 20%), transparent 72%), radial-gradient(32% 50% at 88% 8%, rgb(10 127 114 / 8%), transparent 72%); filter: blur(6px); }
   .plans .wrap { position: relative; }
   .plans .plan.main { box-shadow: 0 0 0 1px rgb(11 122 117 / 55%), 0 24px 70px -22px rgb(11 122 117 / 60%); }
   .plans .toggle { display: inline-flex; background: #fff; border: 1px solid #e5e7eb; border-radius: 999px; padding: 4px; margin-top: 24px; }
   .plans .toggle button { border: 0; background: transparent; height: 38px; padding: 0 20px; border-radius: 999px; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; color: rgb(42 45 68 / 70%); }
-  .plans .toggle button:hover:not(.on) { color: #14172b; }
-  .plans .toggle button.on { background: #14172b; color: #fff; }
-  .plans .toggle em { font-style: normal; font-size: .7rem; background: #e8f3f1; color: #0b7a75; border-radius: 999px; padding: 2px 8px; margin-left: 6px; }
+  .plans .toggle button:hover:not(.on) { color: #0b2527; }
+  .plans .toggle button.on { background: #0b2527; color: #fff; }
+  .plans .toggle em { font-style: normal; font-size: .7rem; background: #e8f3f1; color: #0a7f72; border-radius: 999px; padding: 2px 8px; margin-left: 6px; }
   .plans .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: stretch; }
   .plans .plan { position: relative; background: #fff; border: 1px solid #e5e7eb; border-radius: 20px; padding: 22px 20px; display: flex; flex-direction: column; }
-  .plans .plan.main { background: #14172b; border-color: #14172b; color: #fff; }
-  .plans .badge { position: absolute; top: -12px; right: 20px; background: #e5502f; color: #fff; font-size: .68rem; font-weight: 800; letter-spacing: .06em; padding: 4px 12px; border-radius: 999px; }
+  .plans .plan.main { background: #0b2527; border-color: #0b2527; color: #fff; }
+  .plans .badge { position: absolute; top: -12px; right: 20px; background: #0a7f72; color: #fff; font-size: .68rem; font-weight: 800; letter-spacing: .06em; padding: 4px 12px; border-radius: 999px; }
   .plans .top { display: flex; gap: 12px; align-items: center; }
-  .plans .ic { flex: none; width: 40px; height: 40px; border-radius: 12px; background: #f3fbf6; color: #0b7a75; display: grid; place-items: center; }
+  .plans .ic { flex: none; width: 40px; height: 40px; border-radius: 12px; background: #f3fbf6; color: #0a7f72; display: grid; place-items: center; }
   .plans .ic svg { width: 20px; height: 20px; }
   .plans .main .ic { background: rgb(255 255 255 / 12%); color: #7fe0d5; }
   .plans h3 { font-size: 1.12rem; font-weight: 800; margin: 0; color: inherit; line-height: 1.15; }
@@ -185,7 +185,7 @@ const has = (r: Row, i: number) => (typeof r.t === 'function' ? true : r.v[i] ==
   .plans .plan > a { width: 100%; font-size: .9rem; padding-top: 11px; padding-bottom: 11px; }
   .plans .plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; font-size: .8rem; }
   .plans .plan li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.3; }
-  .plans .plan li::before { content: '✓'; flex: none; color: #0b7a75; font-weight: 800; width: 14px; }
+  .plans .plan li::before { content: '✓'; flex: none; color: #0a7f72; font-weight: 800; width: 14px; }
   .plans .main li::before { color: #7fe0d5; }
   .plans .plan li.no { color: #b2ab9a; }
   .plans .plan li.no::before { content: '×'; color: #c8c1b0; font-size: 1rem; line-height: 1.1; }
@@ -195,18 +195,18 @@ const has = (r: Row, i: number) => (typeof r.t === 'function' ? true : r.v[i] ==
   .plans .main em.soon { background: rgb(255 255 255 / 16%); color: #fbf1d4; }
 
   .plans .compare { margin: 28px auto 0; max-width: 980px; }
-  .plans .compare summary { display: table; margin: 0 auto; cursor: pointer; list-style: none; background: #fff; border: 1px solid #d9d3c3; border-radius: 999px; padding: 10px 24px; font-weight: 700; font-size: .9rem; color: #14172b; transition: background-color .2s; }
+  .plans .compare summary { display: table; margin: 0 auto; cursor: pointer; list-style: none; background: #fff; border: 1px solid #d9d3c3; border-radius: 999px; padding: 10px 24px; font-weight: 700; font-size: .9rem; color: #0b2527; transition: background-color .2s; }
   .plans .compare summary::-webkit-details-marker { display: none; }
   .plans .compare summary:hover { background: #fff; }
   .plans .compare[open] summary { margin-bottom: 18px; }
   .plans .scroll { overflow-x: auto; background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; }
   .plans table { width: 100%; border-collapse: collapse; font-size: .84rem; min-width: 640px; }
   .plans th, .plans td { padding: 10px 14px; text-align: center; border-bottom: 1px solid #f0ebde; }
-  .plans thead th { background: #faf7f0; font-weight: 800; color: #14172b; }
-  .plans tbody th { text-align: left; font-weight: 600; color: #14172b; }
+  .plans thead th { background: #faf7f0; font-weight: 800; color: #0b2527; }
+  .plans tbody th { text-align: left; font-weight: 600; color: #0b2527; }
   .plans tbody tr:last-child th, .plans tbody tr:last-child td { border-bottom: 0; }
-  .plans td { color: #14172b; font-variant-numeric: tabular-nums; }
-  .plans .yes { color: #0b7a75; font-weight: 800; }
+  .plans td { color: #0b2527; font-variant-numeric: tabular-nums; }
+  .plans .yes { color: #0a7f72; font-weight: 800; }
   .plans .nope { color: #b9b2a0; }
   .plans .note { text-align: center; color: rgb(42 45 68 / 65%); font-size: .86rem; margin: 24px auto 0; max-width: 760px; }
   @media (max-width: 1180px) { .plans .grid { grid-template-columns: repeat(2, 1fr); } }

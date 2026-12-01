@@ -13,7 +13,7 @@ type Cat = { k: string; n: string; color: string; svg?: string; ic?: string; ite
 type Mega = { cats: Cat[]; all: [string, string] };
 
 const iconOf = (name: string) => channels.find((c) => c.n === name)?.svg;
-const COLORS: Record<string, string> = { genel: '#16a34a', instagram: '#e1306c', facebook: '#1877f2', linkedin: '#0a66c2', youtube: '#e00000', tiktok: '#14172b', x: '#14172b', pinterest: '#e60023' };
+const COLORS: Record<string, string> = { genel: '#16a34a', instagram: '#e1306c', facebook: '#1877f2', linkedin: '#0a66c2', youtube: '#e00000', tiktok: '#0b2527', x: '#0b2527', pinterest: '#e60023' };
 const GRID = 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z';
 const firstSentence = (t: string) => t.split('. ')[0].replace(/\.$/, '');
 
@@ -167,7 +167,7 @@ const nav: NavItem[] = [
 </header>
 
 <style is:global>
-  .sh-bar { background: #0b7a75; color: #fff; text-align: center; font-size: .78rem; padding: 8px 16px; }
+  .sh-bar { background: #0a7f72; color: #fff; text-align: center; font-size: .78rem; padding: 8px 16px; }
   .sh-bar p { margin: 0; display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; }
   .sh-bar .tag { font-size: .66rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border: 1px solid rgb(255 255 255 / 55%); border-radius: 999px; padding: 2px 10px; }
   .sh-bar b { font-weight: 800; font-size: .9rem; }
@@ -179,8 +179,8 @@ const nav: NavItem[] = [
   .sh-logo { flex: none; }
   .sh-menu { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 20px; }
   .sh-nav { display: flex; align-items: center; gap: 4px; margin-left: 8px; }
-  .sh-nav > a, .dd-btn { font: inherit; font-size: .92rem; font-weight: 600; color: #14172b; background: transparent; border: 0; padding: 8px 9px; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background-color .15s, color .15s; }
-  .sh-nav > a:hover, .dd-btn:hover, .dd-btn[aria-expanded="true"] { background: #f3fbf6; color: #0b7a75; }
+  .sh-nav > a, .dd-btn { font: inherit; font-size: .92rem; font-weight: 600; color: #0b2527; background: transparent; border: 0; padding: 8px 9px; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background-color .15s, color .15s; }
+  .sh-nav > a:hover, .dd-btn:hover, .dd-btn[aria-expanded="true"] { background: #f3fbf6; color: #0a7f72; }
   .dd-btn svg { width: 11px; height: 11px; transition: transform .2s; }
   .dd-btn[aria-expanded="true"] svg:not(.flag) { transform: rotate(180deg); }
   .dd { position: relative; }
@@ -194,10 +194,10 @@ const nav: NavItem[] = [
   @keyframes dd-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   .dd-pop a { display: grid; gap: 1px; padding: 9px 12px; border-radius: 10px; }
   .dd-pop a:hover { background: #f3fbf6; }
-  .dd-pop b { font-size: .86rem; color: #14172b; }
+  .dd-pop b { font-size: .86rem; color: #0b2527; }
   .dd-pop a span { font-size: .76rem; color: rgb(42 45 68 / 65%); }
   .dd-pop .cur, .dd-pop .off { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: .84rem; font-weight: 700; border-radius: 10px; }
-  .dd-pop .cur { background: #e8f3f1; color: #0b7a75; }
+  .dd-pop .cur { background: #e8f3f1; color: #0a7f72; }
   .dd-pop .off { color: rgb(42 45 68 / 50%); }
   .dd-pop small { font-weight: 500; font-size: .72rem; margin-left: auto; }
   .flag { width: 20px; height: 14px; border-radius: 3px; flex: none; }
@@ -205,12 +205,12 @@ const nav: NavItem[] = [
   .lang-flag { display: inline-flex; align-items: center; padding: 0 6px; }
   .lang-flag .flag { width: 30px; height: 21px; }
   .sh-right { display: flex; align-items: center; gap: 10px; }
-  .login { font-size: 1.02rem; font-weight: 600; color: #14172b; padding: 10px 13px; border-radius: 10px; }
+  .login { font-size: 1.02rem; font-weight: 600; color: #0b2527; padding: 10px 13px; border-radius: 10px; }
   .login:hover { background: #f3fbf6; }
-  .signup { font-size: 1.02rem; font-weight: 700; color: #fff; background: #e5502f; border: 1px solid #e5502f; padding: 11px 24px; border-radius: 999px; transition: background-color .2s; }
-  .signup:hover { background: #cc4222; border-color: #cc4222; }
+  .signup { font-size: 1.02rem; font-weight: 700; color: #fff; background: #0a7f72; border: 1px solid #0a7f72; padding: 11px 24px; border-radius: 999px; transition: background-color .2s; }
+  .signup:hover { background: #086a5f; border-color: #086a5f; }
   .sh-burger { display: none; width: 42px; height: 42px; margin-left: auto; background: transparent; border: 0; cursor: pointer; padding: 10px; }
-  .sh-burger span { display: block; height: 2px; background: #14172b; margin: 5px 0; border-radius: 2px; }
+  .sh-burger span { display: block; height: 2px; background: #0b2527; margin: 5px 0; border-radius: 2px; }
 
   /* Simgeli iki sütunlu menü (Ürün) */
   .dd.open > .dd-pop.two { grid-template-columns: 1fr 1fr; min-width: 540px; gap: 2px 6px; }
@@ -218,16 +218,16 @@ const nav: NavItem[] = [
   .dd-pop.two .pi { flex: none; width: 36px; height: 36px; padding: 9px; border-radius: 11px; background: #eaf7ee; color: #16a34a; transition: background-color .15s, color .15s, transform .15s; }
   .dd-pop.two a:hover .pi { background: #16a34a; color: #fff; transform: scale(1.06); }
   .dd-pop.two .px { display: grid; gap: 1px; }
-  .dd-pop.two .px b { font-size: .86rem; color: #14172b; }
+  .dd-pop.two .px b { font-size: .86rem; color: #0b2527; }
   .dd-pop.two .px span { font-size: .74rem; color: rgb(42 45 68 / 65%); }
-  .dd-pop.two a:hover .px b { color: #0b7a75; }
+  .dd-pop.two a:hover .px b { color: #0a7f72; }
 
   /* Geniş menü: solda kategoriler, sağda öğeler. Başlığın ortasına hizalanır, ekrandan taşmaz. */
   .dd-pop.mega { padding: 0; min-width: 0; width: min(780px, 94vw); overflow: hidden; left: 50%; right: auto; top: calc(100% - 2px); transform: translateX(-50%); border-radius: 18px; }
   .dd.open > .dd-pop.mega { display: grid; grid-template-columns: 230px 1fr; gap: 0; animation: mg-in .18s ease-out; }
   @keyframes mg-in { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translate(-50%, 0); } }
   .mg-cats { display: flex; flex-direction: column; gap: 2px; padding: 12px; background: linear-gradient(180deg, #f6fbf8, #fff); border-right: 1px solid #e5e7eb; max-height: 400px; overflow: auto; }
-  .mg-cat { font: inherit; font-size: .86rem; font-weight: 700; color: #14172b; text-align: left; background: transparent; border: 0; border-radius: 11px; padding: 9px 10px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: background-color .15s, box-shadow .15s; }
+  .mg-cat { font: inherit; font-size: .86rem; font-weight: 700; color: #0b2527; text-align: left; background: transparent; border: 0; border-radius: 11px; padding: 9px 10px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: background-color .15s, box-shadow .15s; }
   .mg-cat .cn { flex: 1; }
   .mg-cat small { font-size: .68rem; font-weight: 700; color: rgb(42 45 68 / 50%); background: #eef0f2; border-radius: 999px; padding: 1px 7px; margin: 0; }
   .mg-cat .ci { flex: none; width: 24px; height: 24px; display: grid; place-items: center; }
@@ -237,7 +237,7 @@ const nav: NavItem[] = [
   .mg-cat:hover { background: color-mix(in srgb, var(--c) 9%, #fff); }
   .mg-cat.on { background: #fff; box-shadow: 0 1px 6px rgb(20 23 43 / 12%), inset 3px 0 0 var(--c); }
   .mg-cat.on small { background: color-mix(in srgb, var(--c) 14%, #fff); color: var(--c); }
-  .mg-all { margin-top: auto; padding: 12px 10px 4px; font-size: .84rem; font-weight: 700; color: #0b7a75; }
+  .mg-all { margin-top: auto; padding: 12px 10px 4px; font-size: .84rem; font-weight: 700; color: #0a7f72; }
   .mg-all:hover { text-decoration: underline; }
   .mg-panels { padding: 12px; max-height: 400px; overflow: auto; }
   .mg-panel { display: none; grid-template-columns: 1fr 1fr; gap: 4px; align-content: start; }
@@ -252,7 +252,7 @@ const nav: NavItem[] = [
   .mg-panel a:hover .ib { background: var(--c); color: #fff; transform: scale(1.07); }
   .mg-panel a:hover .ib.brand { background: #fff; border-color: color-mix(in srgb, var(--c) 40%, #fff); }
   .mg-tx { display: grid; gap: 1px; min-width: 0; flex: 1; }
-  .mg-tx b { font-size: .85rem; line-height: 1.25; color: #14172b; transition: color .15s; }
+  .mg-tx b { font-size: .85rem; line-height: 1.25; color: #0b2527; transition: color .15s; }
   .mg-tx small { font-size: .72rem; color: rgb(42 45 68 / 58%); margin-left: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .mg-panel a:hover .mg-tx b { color: var(--c); }
   .mg-panel .ar { font-style: normal; font-weight: 800; color: var(--c); opacity: 0; transform: translateX(-4px); transition: opacity .15s, transform .15s; }

@@ -7,7 +7,7 @@ const faq: [string, string][] = [
   ['Emoji kullanabilir miyim?', 'Evet. Simge alanına bir emoji ya da en fazla iki harf yazabilirsiniz. Emojinin görünümü cihazınızın yazı tipine göre değişir.'],
   ['Bu aracı kullanmak ücretsiz mi?', 'Evet. Kayıt ya da kredi kartı gerekmez; her şey tarayıcınızda yapılır.'],
 ];
-const swatches = ['#14172b', '#0ea5e9', '#16a34a', '#0b7a75', '#e6b422', '#6d28d9', '#e1306c', '#ffffff'];
+const swatches = ['#0b2527', '#0ea5e9', '#16a34a', '#0a7f72', '#e6b422', '#6d28d9', '#e1306c', '#ffffff'];
 ---
 
 <ToolLayout
@@ -25,7 +25,7 @@ const swatches = ['#14172b', '#0ea5e9', '#16a34a', '#0b7a75', '#e6b422', '#6d28d
       <label>Arka plan rengi</label>
       <div class="sw" id="cv-sw">
         {swatches.map((c) => <button type="button" class="s" data-c={c} style={`background:${c}`} aria-label={`Renk ${c}`}></button>)}
-        <input id="cv-bg" type="color" value="#14172b" aria-label="Özel renk" />
+        <input id="cv-bg" type="color" value="#0b2527" aria-label="Özel renk" />
       </div>
       <label for="cv-fg">Simge rengi</label>
       <input id="cv-fg" type="color" value="#ffffff" />
