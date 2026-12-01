@@ -478,7 +478,12 @@ export class OrganizationRepository {
   ) {
     return this._organization.model.organization.create({
       data: {
-        name: body.company,
+        // Şirket adı isteğe bağlı: boşsa e-postanın @ öncesi kısmı hesap adı olur.
+        name: (
+          body.company?.trim() ||
+          body.email?.split('@')[0] ||
+          'Hesabım'
+        ).slice(0, 128),
         apiKey: AuthService.fixedEncryption(makeSecureId(20)),
         allowTrial: true,
         isTrailing: true,

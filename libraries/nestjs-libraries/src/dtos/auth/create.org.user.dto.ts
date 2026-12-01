@@ -10,7 +10,7 @@ import { Provider } from '@prisma/client';
 
 export class CreateOrgUserDto {
   @IsString()
-  @MinLength(3)
+  @MinLength(8, { message: 'Şifre en az 8 karakter olmalı' })
   @MaxLength(64)
   @IsDefined()
   @ValidateIf((o) => !o.providerToken)
@@ -30,11 +30,12 @@ export class CreateOrgUserDto {
   @ValidateIf((o) => !o.providerToken)
   email: string;
 
+  // Bireysel kullanıcılar şirket adı yazmak zorunda değil; boşsa hesap adı e-postadan türetilir.
+  @ValidateIf((o) => !!o.company)
   @IsString()
-  @IsDefined()
-  @MinLength(3)
+  @MinLength(3, { message: 'Şirket adı en az 3 karakter olmalı' })
   @MaxLength(128)
-  company: string;
+  company?: string;
 
   datafast_visitor_id: string;
 

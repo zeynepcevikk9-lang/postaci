@@ -5,7 +5,7 @@ import { useFetch } from '@gitroom/helpers/utils/custom.fetch';
 import Link from 'next/link';
 import { Button } from '@gitroom/react/form/button';
 import { Input } from '@gitroom/react/form/input';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { classValidatorResolver } from '@hookform/resolvers/class-validator';
 import { CreateOrgUserDto } from '@gitroom/nestjs-libraries/dtos/auth/create.org.user.dto';
 import { GithubProvider } from '@gitroom/frontend/components/auth/providers/github.provider';
@@ -26,6 +26,7 @@ import { useAttribution } from '@gitroom/frontend/components/auth/attribution.co
 type Inputs = {
   email: string;
   password: string;
+  passwordConfirm: string;
   company: string;
   providerToken: string;
   provider: string;
@@ -67,6 +68,74 @@ export function Register() {
     <RegisterAfter token={code} provider={provider?.toUpperCase() || 'LOCAL'} />
   );
 }
+const COMMON_PASSWORDS = [
+  '12345678',
+  '123456789',
+  '1234567890',
+  'password',
+  'password1',
+  'qwerty123',
+  '11111111',
+  'abc12345',
+  'iloveyou',
+  'sifre123',
+  'parola123',
+];
+
+// 0: boş, 1: zayıf, 2: orta, 3: güçlü. Yalnızca uyarı içindir; engelleyen kural en az 8 karakterdir.
+const passwordStrength = (password: string) => {
+  if (!password) {
+    return 0;
+  }
+  if (password.length < 8 || COMMON_PASSWORDS.includes(password.toLowerCase())) {
+    return 1;
+  }
+  const score = [
+    password.length >= 12,
+    /[a-zçğıöşü]/.test(password) && /[A-ZÇĞİÖŞÜ]/.test(password),
+    /\d/.test(password),
+    /[^A-Za-z0-9çğıöşüÇĞİÖŞÜ]/.test(password),
+  ].filter(Boolean).length;
+  return score >= 3 ? 3 : score === 2 ? 2 : 1;
+};
+
+const PasswordStrength: FC<{ value: string }> = ({ value }) => {
+  const t = useT();
+  const level = passwordStrength(value);
+  if (!level) {
+    return null;
+  }
+  const color = ['', 'bg-[#E5484D]', 'bg-[#F5A623]', 'bg-[#12A150]'][level];
+  const text = [
+    '',
+    t(
+      'password_strength_weak',
+      'Zayıf şifre: en az 8 karakter kullanın; büyük-küçük harf, rakam ve sembol karıştırın.'
+    ),
+    t(
+      'password_strength_medium',
+      'Orta güçte: bir sembol ya da daha uzun bir şifre daha güvenli olur.'
+    ),
+    t('password_strength_strong', 'Güçlü şifre.'),
+  ][level];
+  return (
+    <div className="flex flex-col gap-[6px] -mt-[4px] mb-[8px]" aria-live="polite">
+      <div className="flex gap-[4px]" aria-hidden="true">
+        {[1, 2, 3].map((n) => (
+          <div
+            key={n}
+            className={clsx(
+              'h-[4px] flex-1 rounded-full',
+              n <= level ? color : 'bg-newTableBorder'
+            )}
+          />
+        ))}
+      </div>
+      <div className="text-[12px]">{text}</div>
+    </div>
+  );
+};
+
 function getHelpfulReasonForRegistrationFailure(httpCode: number) {
   switch (httpCode) {
     case 400:
@@ -114,11 +183,19 @@ export function RegisterAfter({
   });
   const fetchData = useFetch();
   const onSubmit: SubmitHandler<Inputs> = async (data) => {
+    const { passwordConfirm, ...values } = data;
+    if (!isAfterProvider && values.password !== passwordConfirm) {
+      form.setError('passwordConfirm', {
+        message: t('passwords_not_match', 'Şifreler aynı değil'),
+      });
+      return;
+    }
     setLoading(true);
     await fetchData('/auth/register', {
       method: 'POST',
       body: JSON.stringify({
-        ...data,
+        ...values,
+        company: values.company?.trim() || undefined,
         datafast_visitor_id,
         attribution: getAttribution(),
       }),
@@ -211,15 +288,27 @@ export function RegisterAfter({
                       type="password"
                       placeholder={t('label_password', 'Password')}
                     />
+                    <PasswordStrength value={form.watch('password') || ''} />
+                    <Input
+                      label="Password (repeat)"
+                      translationKey="label_password_repeat"
+                      {...form.register('passwordConfirm')}
+                      autoComplete="new-password"
+                      type="password"
+                      placeholder={t('label_password_repeat', 'Password (repeat)')}
+                    />
                   </>
                 )}
                 <Input
-                  label="Company"
-                  translationKey="label_company"
+                  label="Company (optional)"
+                  translationKey="label_company_optional"
                   {...form.register('company')}
                   autoComplete="organization"
                   type="text"
-                  placeholder={t('label_company', 'Company')}
+                  placeholder={t(
+                    'company_optional_placeholder',
+                    'Bireysel kullanıyorsanız boş bırakın'
+                  )}
                 />
               </div>
               <div className={clsx('text-[12px]')}>
