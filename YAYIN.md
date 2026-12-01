@@ -130,3 +130,19 @@ sahibinin notlarındadır; yeni sunucuya taşırken aynı mantık yeniden kurulm
 
 **Canlıya geçerken** `main` push'unun otomatik canlıya inmesi kapatılmalı: iş akışında yalnızca `imaj-derle`
 bırakın ve canlıya almayı bilinçli bir adım yapın (ör. ayrı bir `:canli` etiketi ve onay).
+
+## Yeni tasarım sürümü: ilk yayın kontrol listesi
+Turkuaz tasarım, indirim önerisi, yapılacaklar, bio link ve destek sayfaları aynı sürümde gelir
+(eski canlı sürümün 30 commit ilerisi). Yayından önce:
+
+- [ ] **Yedek:** `postgres-volume` yedeği alındı (güncelleme betiği zaten döküm alır, yine de elle bir kopya saklayın).
+- [ ] **Şema:** Bu sürümdeki şema değişiklikleri yalnızca ekleme yapar (yeni tablolar, boş bırakılabilir yeni sütunlar);
+      `prisma db push` veri silmez ve otomatik geri dönüş eski imajla uyumlu kalır.
+- [ ] **Ortam:** `.env.canli` içinde `ENCRYPTION_KEY`, `JWT_SECRET` dolu. Google girişi için `GOOGLE_LOGIN_CLIENT_ID/SECRET`
+      (boşsa "Google ile devam et" düğmesi görünmez, giriş e-postayla çalışır).
+- [ ] **Derleme:** ön yüz üretim derlemesi (`next build`), ön yüz/arka yüz/orkestratör tip denetimi temiz.
+      (Not: `jest` bu depoda çalışmıyor, upstream'den kalma eksik `@nx/jest` paketi.)
+- [ ] **İlk imaj denemesi:** imaj yerelde `docker-compose.canli.yaml` ile açılıp kayıt (şirketsiz), giriş,
+      gönderi kaydetme, onay sayfası denendi.
+- [ ] **Görsel kontrol:** giriş, ana sayfa, takvim ve yönetim çubuğu açık ve koyu temada, bir de telefon genişliğinde bakıldı.
+- [ ] **Alan adı e-postası:** SPF/DKIM/DMARC ayarlı (yukarıdaki listeyle aynı madde).
