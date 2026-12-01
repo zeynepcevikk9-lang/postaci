@@ -1233,7 +1233,7 @@ export const Impersonate = () => {
                 <SwitchUser />
               </div>
             ) : (
-              <div className="flex items-center gap-[4px] flex-wrap">
+              <div className="bar-row flex items-center gap-[4px] flex-wrap">
                 <span className="me-[8px] rounded-full bg-[#FFB224] px-[11px] py-[5px] text-[11px] font-[800] tracking-[0.12em] uppercase text-[#0B2527]">
                   {t('admin_bar_label', 'Yönetim')}
                 </span>
@@ -1244,7 +1244,7 @@ export const Impersonate = () => {
                 <span className="mx-[6px] h-[20px] w-px bg-white/20 mobile:hidden" />
                 <AddAnnouncement />
                 <ImportDebugPost />
-                <label className="relative ms-auto flex items-center mobile:basis-full mobile:ms-0 mobile:mt-[6px]">
+                <label className="relative ms-auto flex items-center">
                   <span className="absolute start-[12px] text-white/55 pointer-events-none">
                     {barIcons.search}
                   </span>
@@ -1257,7 +1257,7 @@ export const Impersonate = () => {
                     )}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="bar-search h-[36px] w-[280px] mobile:w-full rounded-full bg-white/10 border border-white/15 ps-[36px] pe-[14px] text-[13px] text-white placeholder:text-white/50 outline-none focus:border-[#12B5A3] focus:bg-white/15"
+                    className="bar-search h-[36px] w-[280px] rounded-full bg-white/10 border border-white/15 ps-[36px] pe-[14px] text-[13px] text-white placeholder:text-white/50 outline-none focus:border-[#12B5A3] focus:bg-white/15"
                   />
                 </label>
               </div>

@@ -82,32 +82,32 @@
 
   .dark {
     // Koyu tema: sıcak koyu zemin; düğmeler mercan
-    --new-bgColor: #121110;
-    --new-bgColorInner: #1c1a18;
-    --new-settings: #24211e;
-    --new-sep: #46423c;
-    --new-border: #2c2925;
-    --new-bgLineColor: #262320;
-    --new-blockSeparator: #262320;
-    --new-box-hover: #22201d;
-    --new-col-color: #2c2925;
-    --new-table-border: #302d28;
-    --new-table-header: #1f1d1a;
-    --new-big-strips: #181614;
+    --new-bgColor: #091719;
+    --new-bgColorInner: #0f2326;
+    --new-settings: #14302f;
+    --new-sep: #2c4a4b;
+    --new-border: #1d3739;
+    --new-bgLineColor: #1a3234;
+    --new-blockSeparator: #1a3234;
+    --new-box-hover: #14292b;
+    --new-col-color: #1d3739;
+    --new-table-border: #214042;
+    --new-table-header: #112629;
+    --new-big-strips: #0d1f21;
     --new-back-drop: #000000;
 
-    --new-textItemBlur: #a39e94;
-    --new-table-text: #a39e94;
-    --new-menu-dots: #8f8a80;
+    --new-textItemBlur: #8fb0ad;
+    --new-table-text: #8fb0ad;
+    --new-menu-dots: #7fa09d;
 
-    --new-textItemFocused: #1c1a18;
-    --new-btn-simple: #2c2925;
+    --new-textItemFocused: #0f2326;
+    --new-btn-simple: #1d3739;
     --new-btn-primary: #12b5a3;
     --new-ai-btn: #12b5a3;
 
-    --color-primary: #121110;
-    --color-secondary: #121110;
-    --color-third: #121110;
+    --color-primary: #091719;
+    --color-secondary: #091719;
+    --color-third: #091719;
     --color-forth: #12b5a3;
     --color-seventh: #12b5a3;
     --color-custom4: #12b5a3;
@@ -115,8 +115,8 @@
     --color-custom45: #12b5a3;
     --color-custom51: #12b5a3;
     --color-custom30: #0a7f72;
-    --color-custom40: #121110;
-    --color-custom48: #121110;
+    --color-custom40: #091719;
+    --color-custom48: #091719;
   }
 }
 
@@ -156,6 +156,22 @@
   [class*='bg-red-'] {
     background: #0a7f72 !important;
     border-color: #0a7f72;
+  }
+
+  // Telefonda çubuk tek satır olur ve yana kaydırılır
+  @media (max-width: 767px) {
+    .bar-row {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      > * {
+        flex-shrink: 0;
+      }
+    }
+    .bar-search {
+      width: 190px;
+    }
   }
 
   // Dar ekranda araç düğmelerinin yazısı gizlenir (simge ve ipucu kalır), arama daralır
