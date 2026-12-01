@@ -1,5 +1,12 @@
 import { Input } from '@gitroom/react/form/input';
-import { ChangeEventHandler, FC, useCallback, useMemo, useState } from 'react';
+import {
+  ChangeEventHandler,
+  FC,
+  ReactNode,
+  useCallback,
+  useMemo,
+  useState,
+} from 'react';
 import useSWR, { useSWRConfig } from 'swr';
 import { useFetch } from '@gitroom/helpers/utils/custom.fetch';
 import { useUser } from '@gitroom/frontend/components/layout/user.context';
@@ -728,12 +735,9 @@ const AddAnnouncement = () => {
   }, []);
 
   return (
-    <div
-      className="px-[10px] rounded-[4px] bg-green-700 text-white cursor-pointer whitespace-nowrap"
-      onClick={handleClick}
-    >
+    <BarButton subtle onClick={handleClick} icon={barIcons.announce}>
       {t('add_announcement', 'Add Announcement')}
-    </div>
+    </BarButton>
   );
 };
 
@@ -823,18 +827,104 @@ const AddTeamMember = () => {
   );
 };
 
+// Yönetim çubuğunun ortak düğmesi: simge + yazı, sakin; üzerine gelince açılır.
+const barIcon = (path: ReactNode) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    {path}
+  </svg>
+);
+
+const barIcons = {
+  stats: barIcon(
+    <>
+      <path d="M4 20V11" />
+      <path d="M10 20V4" />
+      <path d="M16 20v-6" />
+      <path d="M22 20H2" />
+    </>
+  ),
+  customers: barIcon(
+    <>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+      <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8" />
+      <path d="M18.5 14.2A6.5 6.5 0 0 1 21.5 20" />
+    </>
+  ),
+  support: barIcon(
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="3.5" />
+      <path d="m5.6 5.6 3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9" />
+    </>
+  ),
+  errors: barIcon(
+    <>
+      <path d="M12 3 2.5 19.5h19L12 3Z" />
+      <path d="M12 10v4.5" />
+      <path d="M12 17.2v.3" />
+    </>
+  ),
+  announce: barIcon(
+    <>
+      <path d="M4 10v4h3l6 4V6L7 10H4Z" />
+      <path d="M17 9.5a4 4 0 0 1 0 5" />
+    </>
+  ),
+  download: barIcon(
+    <>
+      <path d="M12 4v11" />
+      <path d="m7 11 5 5 5-5" />
+      <path d="M4 20h16" />
+    </>
+  ),
+  search: barIcon(
+    <>
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="m20 20-4-4" />
+    </>
+  ),
+};
+
+const BarButton: FC<{
+  onClick: () => void;
+  icon: ReactNode;
+  children: ReactNode;
+  subtle?: boolean;
+}> = ({ onClick, icon, children, subtle }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    title={typeof children === 'string' ? children : undefined}
+    className={`h-[36px] px-[12px] rounded-[10px] inline-flex items-center gap-[8px] text-[13px] font-[600] whitespace-nowrap cursor-pointer transition-colors hover:bg-white/12 hover:text-white ${
+      subtle ? 'text-white/60' : 'text-white/90'
+    }`}
+  >
+    {icon}
+    <span className={subtle ? 'bar-tool-label' : undefined}>{children}</span>
+  </button>
+);
+
 const ViewErrors = () => {
   const t = useT();
   const handleClick = useCallback(() => {
     window.location.href = '/admin/errors';
   }, []);
   return (
-    <div
-      className="px-[10px] rounded-[4px] bg-blue-700 text-white cursor-pointer whitespace-nowrap"
-      onClick={handleClick}
-    >
+    <BarButton onClick={handleClick} icon={barIcons.errors}>
       {t('view_errors', 'View Errors')}
-    </div>
+    </BarButton>
   );
 };
 
@@ -844,12 +934,9 @@ const ViewStats = () => {
     window.location.href = '/admin/stats';
   }, []);
   return (
-    <div
-      className="px-[10px] rounded-[4px] bg-purple-700 text-white cursor-pointer whitespace-nowrap"
-      onClick={handleClick}
-    >
+    <BarButton onClick={handleClick} icon={barIcons.stats}>
       {t('view_stats', 'View Stats')}
-    </div>
+    </BarButton>
   );
 };
 
@@ -860,12 +947,9 @@ const ViewCustomers = () => {
     window.location.href = '/admin/customers';
   }, []);
   return (
-    <div
-      className="px-[10px] rounded-[4px] bg-green-700 text-white cursor-pointer whitespace-nowrap"
-      onClick={handleClick}
-    >
+    <BarButton onClick={handleClick} icon={barIcons.customers}>
       {t('admin_customers', 'Customers')}
-    </div>
+    </BarButton>
   );
 };
 
@@ -876,12 +960,9 @@ const ViewSupport = () => {
     window.location.href = '/admin/support';
   }, []);
   return (
-    <div
-      className="px-[10px] rounded-[4px] bg-teal-700 text-white cursor-pointer whitespace-nowrap"
-      onClick={handleClick}
-    >
+    <BarButton onClick={handleClick} icon={barIcons.support}>
       {t('admin_support', 'Destek talepleri')}
-    </div>
+    </BarButton>
   );
 };
 
@@ -898,12 +979,9 @@ const ImportDebugPost = () => {
   }, []);
 
   return (
-    <div
-      className="px-[10px] rounded-[4px] bg-yellow-600 text-white cursor-pointer whitespace-nowrap"
-      onClick={handleClick}
-    >
+    <BarButton subtle onClick={handleClick} icon={barIcons.download}>
       {t('import_debug_post', 'Import Debug Post')}
-    </div>
+    </BarButton>
   );
 };
 
@@ -1132,7 +1210,7 @@ export const Impersonate = () => {
       <div className="postaci-admin-bar bg-forth h-[52px] mobile:h-auto mobile:py-[8px] mobile:px-[8px] flex justify-center items-center border-input border rounded-[8px] text-white">
         <div
           className={`relative flex flex-col ${
-            user?.impersonate ? 'w-full px-[20px] mobile:px-0' : 'w-[600px] mobile:w-full'
+            user?.impersonate ? 'w-full px-[20px] mobile:px-0' : 'w-full'
           }`}
         >
           <div className="relative z-[1]">
@@ -1155,25 +1233,33 @@ export const Impersonate = () => {
                 <SwitchUser />
               </div>
             ) : (
-              <div className="flex items-center gap-[10px] mobile:flex-wrap">
-                <div className="flex-1 mobile:basis-full">
-                  <Input
-                    autoComplete="off"
-                    placeholder="Kullanıcı adı ya da e-postası yazın"
-                    name="impersonate"
-                    disableForm={true}
-                    label=""
-                    removeError={true}
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                  />
-                </div>
-                <ImportDebugPost />
-                <AddAnnouncement />
-                <ViewErrors />
+              <div className="flex items-center gap-[4px] flex-wrap">
+                <span className="me-[8px] rounded-full bg-[#FFB224] px-[11px] py-[5px] text-[11px] font-[800] tracking-[0.12em] uppercase text-[#0B2527]">
+                  {t('admin_bar_label', 'Yönetim')}
+                </span>
                 <ViewStats />
                 <ViewCustomers />
                 <ViewSupport />
+                <ViewErrors />
+                <span className="mx-[6px] h-[20px] w-px bg-white/20 mobile:hidden" />
+                <AddAnnouncement />
+                <ImportDebugPost />
+                <label className="relative ms-auto flex items-center mobile:basis-full mobile:ms-0 mobile:mt-[6px]">
+                  <span className="absolute start-[12px] text-white/55 pointer-events-none">
+                    {barIcons.search}
+                  </span>
+                  <input
+                    autoComplete="off"
+                    aria-label={t('admin_search_account', 'Hesap ara')}
+                    placeholder={t(
+                      'admin_search_account_placeholder',
+                      'Hesap ara…'
+                    )}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="bar-search h-[36px] w-[280px] mobile:w-full rounded-full bg-white/10 border border-white/15 ps-[36px] pe-[14px] text-[13px] text-white placeholder:text-white/50 outline-none focus:border-[#12B5A3] focus:bg-white/15"
+                  />
+                </label>
               </div>
             )}
           </div>
