@@ -907,7 +907,7 @@ const BarButton: FC<{
     type="button"
     onClick={onClick}
     title={typeof children === 'string' ? children : undefined}
-    className={`h-[36px] px-[12px] rounded-[10px] inline-flex items-center gap-[8px] text-[13px] font-[600] whitespace-nowrap cursor-pointer transition-colors hover:bg-white/12 hover:text-white ${
+    className={`h-[36px] px-[12px] rounded-[10px] inline-flex items-center gap-[8px] text-[13px] font-[600] whitespace-nowrap cursor-pointer transition-colors hover:bg-white/15 hover:text-white ${
       subtle ? 'text-white/60' : 'text-white/90'
     }`}
   >

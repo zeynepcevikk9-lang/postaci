@@ -299,7 +299,10 @@ export function RegisterAfter({
                 <Input
                   label="Company (optional)"
                   translationKey="label_company_optional"
-                  {...form.register('company')}
+                  {...form.register('company', {
+                    setValueAs: (value) =>
+                      typeof value === 'string' ? value.trim() : value,
+                  })}
                   autoComplete="organization"
                   type="text"
                   className="!h-[52px] !rounded-[14px] !bg-newBgColor !border-[1.5px]"

@@ -102,18 +102,18 @@
 
     --new-textItemFocused: #0f2326;
     --new-btn-simple: #1d3739;
-    --new-btn-primary: #12b5a3;
-    --new-ai-btn: #12b5a3;
+    --new-btn-primary: #0a8a7d;
+    --new-ai-btn: #0a8a7d;
 
     --color-primary: #091719;
     --color-secondary: #091719;
     --color-third: #091719;
-    --color-forth: #12b5a3;
-    --color-seventh: #12b5a3;
-    --color-custom4: #12b5a3;
-    --color-custom7: #12b5a3;
-    --color-custom45: #12b5a3;
-    --color-custom51: #12b5a3;
+    --color-forth: #0a8a7d;
+    --color-seventh: #0a8a7d;
+    --color-custom4: #0a8a7d;
+    --color-custom7: #0a8a7d;
+    --color-custom45: #0a8a7d;
+    --color-custom51: #0a8a7d;
     --color-custom30: #0a7f72;
     --color-custom40: #091719;
     --color-custom48: #091719;
@@ -185,18 +185,15 @@
   }
 }
 
-// Koyu tema: bileşenlere doğrudan yazılmış mürekkep rengi (#14172b) koyu zeminde
-// kaybolur; düğme ve çerçevelerde mercana, yazıda açık mercana döner. Bilerek mürekkep
-// rengi kalan öğeler (ana sayfanın karşılama kartı gibi) `postaci-ink` sınıfını taşır.
+// Koyu tema: bileşenlere doğrudan yazılmış koyu mürekkep yazı (#0b2527) koyu zeminde kaybolur;
+// açık turkuaza döner. Zemini turkuaz (#0a7f72) olanlar olduğu gibi kalır. Bilerek koyu kalan öğeler
+// (karşılama kartı gibi) `postaci-ink` sınıfını taşır.
 .dark {
-  [class~='bg-[#14172b]' i]:not(.postaci-ink) {
-    background-color: #12b5a3 !important;
-  }
-  [class~='text-[#14172b]' i]:not(.postaci-ink) {
+  [class~='text-[#0b2527]' i]:not(.postaci-ink) {
     color: #5fd8c9 !important;
   }
-  [class~='border-[#14172b]' i]:not(.postaci-ink) {
-    border-color: #12b5a3 !important;
+  [class~='border-[#0b2527]' i]:not(.postaci-ink) {
+    border-color: #5fd8c9 !important;
   }
 }
 

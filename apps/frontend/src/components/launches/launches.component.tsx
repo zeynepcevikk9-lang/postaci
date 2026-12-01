@@ -69,7 +69,7 @@ export const SVGLine = () => {
           gradientUnits="userSpaceOnUse"
         >
           <stop stopColor="#14172B" />
-          <stop offset="1" stopColor="#262A45" />
+          <stop offset="1" stopColor="#086A5F" />
         </linearGradient>
         <radialGradient
           id="paint1_radial_1930_1119"
