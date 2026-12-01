@@ -188,14 +188,14 @@ export const InformationComponent: FC<{
         'group rounded-[6px] gap-[4px] mobile:gap-[6px] h-[30px] px-[6px] mobile:px-0 flex justify-center items-center relative',
         isValid
           ? 'border border-newColColor mobile:border-0'
-          : 'bg-[#FF3F3F] mobile:bg-transparent',
+          : 'bg-[#E5484D] mobile:bg-transparent',
         !selectedIntegrations.length && 'mobile:hidden'
       )}
     >
       {isValid ? (
         <Valid />
       ) : (
-        <Invalid className="text-white mobile:text-[#FF3F3F]" />
+        <Invalid className="text-white mobile:text-[#E5484D]" />
       )}
 
       {!isGlobal && (
@@ -204,7 +204,7 @@ export const InformationComponent: FC<{
             'text-[10px] mobile:text-[12px] font-[600] mobile:font-[500] flex justify-center items-center',
             isValid
               ? 'mobile:text-newTextColor/40'
-              : 'text-white mobile:text-[#FF3F3F]'
+              : 'text-white mobile:text-[#E5484D]'
           )}
         >
           {currentChars}/{totalAllowedChars}
@@ -216,7 +216,7 @@ export const InformationComponent: FC<{
             'text-[10px] mobile:text-[12px] font-[600] mobile:font-[500] flex justify-center items-center',
             isValid
               ? 'mobile:text-newTextColor/40'
-              : 'text-white mobile:text-[#FF3F3F]'
+              : 'text-white mobile:text-[#E5484D]'
           )}
         >
           {globalDisplayLimit.count}/{globalDisplayLimit.limit}
@@ -228,7 +228,7 @@ export const InformationComponent: FC<{
             'group-hover:rotate-180',
             isValid
               ? 'mobile:text-newTextColor/40'
-              : 'text-white mobile:text-[#FF3F3F]'
+              : 'text-white mobile:text-[#E5484D]'
           )}
           xmlns="http://www.w3.org/2000/svg"
           width="16"
@@ -246,13 +246,13 @@ export const InformationComponent: FC<{
         <div
           className={clsx(
             'z-[300] hidden rounded-[12px] bg-newBgColorInner group-hover:flex absolute end-0 bottom-[100%] mb-[5px] p-[12px] flex-col',
-            isValid ? 'border border-newColColor' : 'border border-[#FF3F3F]'
+            isValid ? 'border border-newColColor' : 'border border-[#E5484D]'
           )}
         >
           {!isPicture && !totalChars && (
             <div
               className={clsx(
-                'text-sm text-[#FF3F3F] whitespace-nowrap',
+                'text-sm text-[#E5484D] whitespace-nowrap',
                 isGlobal && selectedIntegrations.length && 'mb-[12px]'
               )}
             >
@@ -278,7 +278,7 @@ export const InformationComponent: FC<{
                         ? ''
                         : countFor(p.integration.identifier) >
                           (chars?.[p.integration.id] || 0)
-                        ? 'text-[#FF3F3F]'
+                        ? 'text-[#E5484D]'
                         : ''
                     )}
                   >
@@ -292,7 +292,7 @@ export const InformationComponent: FC<{
                         ? ''
                         : countFor(p.integration.identifier) >
                           (chars?.[p.integration.id] || 0)
-                        ? 'text-[#FF3F3F]'
+                        ? 'text-[#E5484D]'
                         : ''
                     )}
                   >
@@ -309,7 +309,7 @@ export const InformationComponent: FC<{
           {showStripLinkWarning && (
             <div
               className={clsx(
-                'text-sm text-[#FF3F3F] whitespace-nowrap',
+                'text-sm text-[#E5484D] whitespace-nowrap',
                 ((isGlobal && selectedIntegrations.length) ||
                   (!isPicture && !totalChars)) &&
                   'mt-[12px]'

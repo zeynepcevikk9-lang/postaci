@@ -15,7 +15,7 @@ export const MenuItem: FC<{ label: string; icon: ReactNode; path: string; onClic
 
   const className = clsx(
     'group w-full minCustom:h-[54px] custom:h-[44px] py-[8px] px-[6px] minCustom:gap-[4px] custom:gap-[2px] flex flex-col font-[600] items-center justify-center rounded-[12px] hover:text-textItemFocused hover:bg-boxFocused transition-colors',
-    isActive ? 'text-textItemFocused bg-boxFocused' : 'text-textItemBlur'
+    isActive ? 'text-[#0A7F72] bg-boxFocused' : 'text-textItemBlur'
   );
 
   const inner = (

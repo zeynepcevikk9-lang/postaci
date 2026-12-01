@@ -99,7 +99,7 @@ ${style}
               className={clsx(
                 'cursor-pointer rounded-[4px] px-[10px] h-[30px] flex items-center text-[12px] border',
                 style === p
-                  ? 'bg-[#14172B] border-[#14172B] text-white'
+                  ? 'bg-[#0A7F72] border-[#0A7F72] text-white'
                   : 'bg-newColColor border-newBgLineColor'
               )}
             >

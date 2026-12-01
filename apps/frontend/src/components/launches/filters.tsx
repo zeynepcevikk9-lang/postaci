@@ -472,13 +472,13 @@ export const Filters = () => {
           className={clsx(
             'hidden mobile:flex mobile:order-2 relative w-[42px] h-[42px] rounded-[8px] border justify-center items-center cursor-pointer',
             calendar.selectedChannels
-              ? 'border-[#14172B] text-[#14172B]'
+              ? 'border-[#0A7F72] text-[#0B2527]'
               : 'border-newTableBorder'
           )}
         >
           <FilterIcon />
           {calendar.selectedChannels && (
-            <div className="absolute top-[6px] end-[6px] w-[6px] h-[6px] rounded-full bg-[#14172B]" />
+            <div className="absolute top-[6px] end-[6px] w-[6px] h-[6px] rounded-full bg-[#0A7F72]" />
           )}
         </button>
       )}

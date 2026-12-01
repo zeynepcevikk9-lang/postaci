@@ -1,6 +1,6 @@
 'use client';
 
-import { FC, ReactNode } from 'react';
+import { FC, Fragment, ReactNode } from 'react';
 import { useUser } from '@gitroom/frontend/components/layout/user.context';
 import { useVariables } from '@gitroom/react/helpers/variable.context';
 import { useT } from '@gitroom/react/translation/get.transation.service.client';
@@ -316,13 +316,21 @@ export const TopMenu: FC = () => {
                 return true;
               })
               .map((item, index) => (
-                <MenuItem
-                  path={item.path}
-                  label={item.name}
-                  icon={item.icon}
-                  key={item.name}
-                  onClick={item.onClick}
-                />
+                <Fragment key={item.name}>
+                  {/* Sık kullanılanlar (Ana Sayfa, Takvim, Asistan, Analitik) ile araçlar arasına ince çizgi */}
+                  {item.path === '/media' && (
+                    <div
+                      className="h-px bg-newTableBorder mx-[12px] -my-[6px]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <MenuItem
+                    path={item.path}
+                    label={item.name}
+                    icon={item.icon}
+                    onClick={item.onClick}
+                  />
+                </Fragment>
               ))
         }
       </div>

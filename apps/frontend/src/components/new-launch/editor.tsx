@@ -589,7 +589,7 @@ export const EditorWrapper: FC<{
                       'delete_post_tooltip',
                       'Delete Post'
                     )}
-                    className="cursor-pointer text-[#FF3F3F]"
+                    className="cursor-pointer text-[#E5484D]"
                   />
                 )}
                 {index > 0 && (
