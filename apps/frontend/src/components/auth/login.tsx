@@ -79,17 +79,18 @@ export function Login() {
     <FormProvider {...form}>
       <form className="flex-1 flex" onSubmit={form.handleSubmit(onSubmit)}>
         <div className="flex flex-col flex-1">
-          <div>
-            <h1 className="text-[40px] font-[500] -tracking-[0.8px] text-start cursor-pointer">
-              {t('sign_in', 'Sign In')}
+          <div className="flex flex-col gap-[10px]">
+            <h1 className="auth-display text-[42px] leading-[48px] font-[700] text-start">
+              {t('auth_login_title', 'Tekrar hoş geldin')}
             </h1>
+            <p className="text-[16px] leading-[24px] text-textItemBlur">
+              {t(
+                'auth_login_subtitle',
+                'Takvimine, onaylara ve raporlara kaldığın yerden devam et.'
+              )}
+            </p>
           </div>
-          {hasProviders && (
-            <div className="text-[14px] mt-[32px] mb-[12px]">
-              {t('continue_with', 'Continue With')}
-            </div>
-          )}
-          <div className={`flex flex-col ${hasProviders ? '' : 'mt-[32px]'}`}>
+          <div className="flex flex-col mt-[26px]">
             {hasProviders &&
               (isGeneral && genericOauth ? (
                 <OauthProvider />
@@ -103,13 +104,10 @@ export function Login() {
                 </div>
               ))}
             {hasProviders && (
-              <div className="h-[20px] mb-[24px] mt-[24px] relative">
-                <div className="absolute w-full h-[1px] bg-fifth top-[50%] -translate-y-[50%]" />
-                <div
-                  className={`absolute z-[1] justify-center items-center w-full start-0 -top-[4px] flex`}
-                >
-                  <div className="px-[16px]">{t('or', 'or')}</div>
-                </div>
+              <div className="flex items-center gap-[14px] my-[26px] text-[13px] font-[500] text-textItemBlur">
+                <div className="flex-1 h-[1px] bg-fifth" />
+                {t('auth_or_email', 'veya e-posta ile')}
+                <div className="flex-1 h-[1px] bg-fifth" />
               </div>
             )}
             <div className="flex flex-col gap-[12px]">
@@ -120,6 +118,7 @@ export function Login() {
                   {...form.register('email')}
                   type="email"
                   autoComplete="email"
+                  className="!h-[52px] !rounded-[14px] !bg-newBgColor !border-[1.5px]"
                   placeholder={t('email_address', 'Email Address')}
                 />
                 <Input
@@ -128,8 +127,17 @@ export function Login() {
                   {...form.register('password')}
                   autoComplete="current-password"
                   type="password"
+                  className="!h-[52px] !rounded-[14px] !bg-newBgColor !border-[1.5px]"
                   placeholder={t('label_password', 'Password')}
                 />
+                <div className="flex justify-end -mt-[2px]">
+                  <Link
+                    href="/auth/forgot"
+                    className="text-[13px] font-[600] text-forth hover:underline"
+                  >
+                    {t('forgot_password', 'Forgot password')}
+                  </Link>
+                </div>
               </div>
               {notActivated && (
                 <div className="bg-amber-500/10 border border-amber-500/30 rounded-[10px] p-4 mb-4">
@@ -147,28 +155,23 @@ export function Login() {
                   </Link>
                 </div>
               )}
-              <div className="text-center mt-6">
+              <div className="text-center mt-2">
                 <div className="w-full flex">
                   <Button
                     type="submit"
-                    className="flex-1 rounded-[10px] !h-[52px]"
+                    className="flex-1 !rounded-[14px] !h-[56px] text-[16px] font-[700]"
                     loading={loading}
                   >
                     {t('sign_in_1', 'Sign in')}
                   </Button>
                 </div>
-                <p className="mt-4 text-sm">
+                <p className="mt-6 text-[15px] text-textItemBlur">
                   {t('don_t_have_an_account', "Don't Have An Account?")}&nbsp;
-                  <Link href="/auth" className="underline cursor-pointer">
-                    {t('sign_up', 'Sign Up')}
-                  </Link>
-                </p>
-                <p className="mt-4 text-sm">
                   <Link
-                    href="/auth/forgot"
-                    className="underline hover:font-bold cursor-pointer"
+                    href="/auth"
+                    className="font-[700] text-forth hover:underline cursor-pointer"
                   >
-                    {t('forgot_password', 'Forgot password')}
+                    {t('auth_try_free', 'Ücretsiz dene')}
                   </Link>
                 </p>
               </div>

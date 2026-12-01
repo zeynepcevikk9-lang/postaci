@@ -231,21 +231,18 @@ export function RegisterAfter({
     <FormProvider {...form}>
       <form className="flex-1 flex" onSubmit={form.handleSubmit(onSubmit)}>
         <div className="flex flex-col flex-1">
-          <div>
-            <h1 className="text-[40px] font-[500] -tracking-[0.8px] text-start cursor-pointer">
-              {t('sign_up', 'Sign Up')}
+          <div className="flex flex-col gap-[10px]">
+            <h1 className="auth-display text-[42px] leading-[48px] font-[700] text-start">
+              {t('auth_register_title', 'Hesabını oluştur')}
             </h1>
+            <p className="text-[16px] leading-[24px] text-textItemBlur">
+              {t(
+                'auth_register_subtitle',
+                'Takvim, müşteri onayı ve raporlar tek yerde.'
+              )}
+            </p>
           </div>
-          {hasProviders && (
-            <div className="text-[14px] mt-[32px] mb-[12px]">
-              {t('continue_with', 'Continue With')}
-            </div>
-          )}
-          <div
-            className={`flex flex-col text-[14px] ${
-              hasProviders ? '' : 'mt-[32px]'
-            }`}
-          >
+          <div className="flex flex-col text-[14px] mt-[26px]">
             {!isAfterProvider &&
               hasProviders &&
               (!isGeneral ? (
@@ -259,13 +256,10 @@ export function RegisterAfter({
                 </div>
               ))}
             {!isAfterProvider && hasProviders && (
-              <div className="h-[20px] mb-[24px] mt-[24px] relative">
-                <div className="absolute w-full h-[1px] bg-fifth top-[50%] -translate-y-[50%]" />
-                <div
-                  className={`absolute z-[1] justify-center items-center w-full start-0 -top-[4px] flex`}
-                >
-                  <div className="px-[16px]">{t('or', 'or')}</div>
-                </div>
+              <div className="flex items-center gap-[14px] my-[26px] text-[13px] font-[500] text-textItemBlur">
+                <div className="flex-1 h-[1px] bg-fifth" />
+                {t('auth_or_email', 'veya e-posta ile')}
+                <div className="flex-1 h-[1px] bg-fifth" />
               </div>
             )}
             <div className="flex flex-col gap-[12px]">
@@ -278,6 +272,7 @@ export function RegisterAfter({
                       {...form.register('email')}
                       type="email"
                       autoComplete="email"
+                      className="!h-[52px] !rounded-[14px] !bg-newBgColor !border-[1.5px]"
                       placeholder={t('email_address', 'Email Address')}
                     />
                     <Input
@@ -286,6 +281,7 @@ export function RegisterAfter({
                       {...form.register('password')}
                       autoComplete="new-password"
                       type="password"
+                      className="!h-[52px] !rounded-[14px] !bg-newBgColor !border-[1.5px]"
                       placeholder={t('label_password', 'Password')}
                     />
                     <PasswordStrength value={form.watch('password') || ''} />
@@ -295,6 +291,7 @@ export function RegisterAfter({
                       {...form.register('passwordConfirm')}
                       autoComplete="new-password"
                       type="password"
+                      className="!h-[52px] !rounded-[14px] !bg-newBgColor !border-[1.5px]"
                       placeholder={t('label_password_repeat', 'Password (repeat)')}
                     />
                   </>
@@ -305,6 +302,7 @@ export function RegisterAfter({
                   {...form.register('company')}
                   autoComplete="organization"
                   type="text"
+                  className="!h-[52px] !rounded-[14px] !bg-newBgColor !border-[1.5px]"
                   placeholder={t(
                     'company_optional_placeholder',
                     'Bireysel kullanıyorsanız boş bırakın'
@@ -335,22 +333,22 @@ export function RegisterAfter({
                 </a>
                 &nbsp;
               </div>
-              <div className="text-center mt-6">
+              <div className="text-center mt-2">
                 <div className="w-full flex">
                   <Button
                     type="submit"
-                    className="flex-1 rounded-[10px] !h-[52px]"
+                    className="flex-1 !rounded-[14px] !h-[56px] text-[16px] font-[700]"
                     loading={loading}
                   >
                     {t('create_account', 'Create Account')}
                   </Button>
                 </div>
-                <p className="mt-4 text-sm">
+                <p className="mt-6 text-[15px] text-textItemBlur">
                   {t('already_have_an_account', 'Already Have An Account?')}
                   &nbsp;
                   <Link
                     href="/auth/login"
-                    className="underline  cursor-pointer"
+                    className="font-[700] text-forth hover:underline cursor-pointer"
                   >
                     {t('sign_in', 'Sign In')}
                   </Link>

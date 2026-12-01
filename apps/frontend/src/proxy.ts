@@ -50,6 +50,8 @@ export async function proxy(request: NextRequest) {
     nextUrl.pathname.startsWith('/b/') ||
     nextUrl.pathname.startsWith('/provider/') ||
     nextUrl.pathname.startsWith('/icons/') ||
+    // Postacı: giriş sayfasının yazı tipleri (oturumsuz ziyaretçiye de açık)
+    nextUrl.pathname.startsWith('/fonts/') ||
     // the consent screen of MCP / OAuth clients handles signed-out visitors
     // itself (sign in and come back, or connect a self-hosted instance)
     nextUrl.pathname.startsWith('/oauth/authorize')
