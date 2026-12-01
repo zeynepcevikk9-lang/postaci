@@ -1,8 +1,8 @@
 'use client';
 
-// Postacı: ana sayfa. İçerik oluşturma öndedir; altında özet sayılar, bu haftanın
-// gönderileri, son paylaşılanlar ve etkileşimleri, müşterilerden gelen onay ve
-// notlar, yanıt bekleyen planlar ve yaklaşan özel günler tek bakışta görünür.
+// Postacı: ana sayfa (Turkuaz tasarım). Üstte içerik oluşturma, altında iş akışı
+// (hazırla → onaya gönder → yayınla) ve her adımda bekleyenler; daha aşağıda bu haftanın
+// gönderileri, son paylaşılanlar, müşterilerden gelen onay ve notlar, yaklaşan özel günler.
 
 import { FC, ReactNode, useCallback, useMemo } from 'react';
 import useSWR from 'swr';
@@ -137,12 +137,12 @@ const plainText = (html: string) =>
     .replace(/\s+/g, ' ')
     .trim();
 
-// Simge kutularının dört tonu: mercan, yeşil, kehribar, mürekkep
+// Küçük durum rozetlerinin tonları
 const tones = {
-  coral: 'bg-[#FFEDE7] text-[#D6472A]',
-  green: 'bg-[#E2F5EF] text-[#0B7A63]',
-  amber: 'bg-[#FFF3D9] text-[#9A5B00]',
-  ink: 'postaci-ink bg-[#EEEAE1] text-[#14172B]',
+  teal: 'bg-[#DDF1EC] text-[#0A7F72]',
+  green: 'bg-[#DDF1EC] text-[#0A7F72]',
+  amber: 'bg-[#FFF6E0] text-[#8A5A00]',
+  ink: 'postaci-ink bg-[#E3F1ED] text-[#0B2527]',
 } as const;
 
 const svg = (path: ReactNode, size = 20) => (
@@ -175,38 +175,6 @@ const icons = {
       <path d="M19 15l.8 1.9 1.9.8-1.9.8L19 20.4l-.8-1.9-1.9-.8 1.9-.8L19 15Z" />
     </>
   ),
-  media: svg(
-    <>
-      <rect x="3" y="5" width="18" height="14" rx="3" />
-      <path d="m10 9 5 3-5 3V9Z" />
-    </>
-  ),
-  calendar: svg(
-    <>
-      <rect x="3.5" y="5" width="17" height="15" rx="3" />
-      <path d="M8 3v4M16 3v4M3.5 10h17" />
-    </>
-  ),
-  channel: svg(
-    <>
-      <circle cx="6" cy="12" r="2.5" />
-      <circle cx="18" cy="6" r="2.5" />
-      <circle cx="18" cy="18" r="2.5" />
-      <path d="m8.2 10.9 7.6-3.8M8.2 13.1l7.6 3.8" />
-    </>
-  ),
-  check: svg(
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="m8.5 12.5 2.5 2.5 4.5-5" />
-    </>
-  ),
-  bag: svg(
-    <>
-      <path d="M5 8h14l-1 12H6L5 8Z" />
-      <path d="M9 8V6a3 3 0 0 1 6 0v2" />
-    </>
-  ),
   chart: svg(
     <>
       <path d="M4 20V11" />
@@ -226,16 +194,16 @@ const Card: FC<{
 }> = ({ title, action, children, className }) => (
   <section
     className={clsx(
-      'bg-newBgColorInner border border-newTableBorder rounded-[18px] p-[20px] flex flex-col gap-[14px] shadow-[0_18px_40px_-34px_rgba(20,23,43,0.55)]',
+      'bg-newBgColorInner border border-newTableBorder rounded-[20px] p-[22px] flex flex-col gap-[14px]',
       className
     )}
   >
     <div className="flex items-center justify-between gap-[12px]">
-      <h2 className="text-[16px] font-[700]">{title}</h2>
+      <h2 className="font-display text-[18px] font-[700]">{title}</h2>
       {action && (
         <Link
           href={action.href}
-          className="text-[13px] font-[600] text-[#D6472A] whitespace-nowrap hover:underline"
+          className="text-[13px] font-[600] text-[#0A7F72] whitespace-nowrap hover:underline"
         >
           {action.label} →
         </Link>
@@ -249,72 +217,13 @@ const Empty: FC<{ children: ReactNode }> = ({ children }) => (
   <p className="text-[14px] text-textItemBlur">{children}</p>
 );
 
-const Stat: FC<{
-  value: number;
-  label: string;
-  tone: keyof typeof tones;
-  icon: ReactNode;
-  href: string;
-}> = ({ value, label, tone, icon, href }) => (
-  <Link
-    href={href}
-    className="bg-newBgColorInner border border-newTableBorder rounded-[16px] p-[16px] flex items-center gap-[14px] hover:-translate-y-[1px] transition-transform"
-  >
-    <span
-      className={clsx(
-        'w-[44px] h-[44px] rounded-[12px] flex items-center justify-center shrink-0',
-        tones[tone]
-      )}
-    >
-      {icon}
-    </span>
-    <span className="flex flex-col min-w-0">
-      <span className="text-[26px] font-[700] leading-none">{value}</span>
-      <span className="text-[13px] text-textItemBlur mt-[4px] truncate mobile:whitespace-normal mobile:leading-[1.25]">
-        {label}
-      </span>
-    </span>
-  </Link>
-);
-
-const QuickAction: FC<{
-  href: string;
-  title: string;
-  text: string;
-  tone: keyof typeof tones;
-  icon: ReactNode;
-}> = ({ href, title, text, tone, icon }) => (
-  <Link
-    href={href}
-    className="group bg-newBgColorInner border border-newTableBorder rounded-[16px] p-[18px] flex flex-col gap-[12px] hover:border-[#FF6B4A] hover:-translate-y-[1px] transition-all"
-  >
-    <span
-      className={clsx(
-        'w-[46px] h-[46px] rounded-[14px] flex items-center justify-center',
-        tones[tone]
-      )}
-    >
-      {icon}
-    </span>
-    <span className="flex flex-col gap-[4px]">
-      <span className="text-[16px] font-[700] flex items-center gap-[6px]">
-        {title}
-        <span className="opacity-0 group-hover:opacity-100 transition-opacity">
-          →
-        </span>
-      </span>
-      <span className="text-[13px] text-textItemBlur">{text}</span>
-    </span>
-  </Link>
-);
-
 // Gün ve ay, takvim yaprağı gibi küçük bir kutuda
 const DateTile: FC<{ date: string; language: string }> = ({ date, language }) => {
   const value = newDayjs(date);
   return (
-    <span className="postaci-ink w-[46px] h-[50px] rounded-[12px] bg-[#EEEAE1] text-[#14172B] flex flex-col items-center justify-center shrink-0 leading-none">
+    <span className="postaci-ink w-[46px] h-[50px] rounded-[12px] bg-[#E3F1ED] text-[#0B2527] flex flex-col items-center justify-center shrink-0 leading-none">
       <span className="text-[17px] font-[700]">{value.date()}</span>
-      <span className="text-[10px] font-[600] uppercase text-[#77726A] mt-[3px]">
+      <span className="text-[10px] font-[600] uppercase text-[#55726F] mt-[3px]">
         {value.toDate().toLocaleDateString(language, {
           month: 'short',
           timeZone: getTimezone(),
@@ -323,6 +232,53 @@ const DateTile: FC<{ date: string; language: string }> = ({ date, language }) =>
     </span>
   );
 };
+
+// İş akışının bir adımı: numara, başlık, büyük sayı, birkaç örnek satır ve bağlantı
+const FlowStep: FC<{
+  step: number;
+  title: string;
+  value: number;
+  hint: string;
+  lines: string[];
+  action: { label: string; href: string };
+  highlight?: boolean;
+}> = ({ step, title, value, hint, lines, action, highlight }) => (
+  <Link
+    href={action.href}
+    className={clsx(
+      'group rounded-[20px] border p-[22px] flex flex-col gap-[14px] transition-all hover:-translate-y-[2px]',
+      highlight
+        ? 'bg-newBgColorInner border-[#FFB224] ring-1 ring-[#FFB224]/40'
+        : 'bg-newBgColorInner border-newTableBorder'
+    )}
+  >
+    <span className="flex items-center gap-[10px]">
+      <span className="w-[28px] h-[28px] rounded-full bg-[#0A7F72] text-white text-[14px] font-[700] flex items-center justify-center">
+        {step}
+      </span>
+      <span className="font-display text-[18px] font-[700]">{title}</span>
+    </span>
+    <span className="flex items-end gap-[10px]">
+      <span className="font-display text-[48px] leading-none font-[700]">
+        {value}
+      </span>
+      <span className="text-[13px] text-textItemBlur pb-[6px]">{hint}</span>
+    </span>
+    <span className="flex flex-col gap-[6px] min-h-[44px]">
+      {lines.map((line, index) => (
+        <span
+          key={line + index}
+          className="text-[13px] truncate before:content-['•'] before:me-[8px] before:text-[#12B5A3]"
+        >
+          {line}
+        </span>
+      ))}
+    </span>
+    <span className="text-[13px] font-[700] text-[#0A7F72] group-hover:underline">
+      {action.label} →
+    </span>
+  </Link>
+);
 
 export const HomeComponent: FC = () => {
   const t = useT();
@@ -347,6 +303,11 @@ export const HomeComponent: FC = () => {
     (plan) => plan.pending > 0 || plan.changes > 0
   );
   const channelCount = (integrations || []).length;
+  const drafts = (posts || []).filter((post) => post.state === 'DRAFT');
+  const scheduled = (posts || []).filter((post) => post.state !== 'DRAFT');
+  const productCount = (products || []).length;
+  const label = (post: HomePost) =>
+    plainText(post.content) || t('home_post_no_text', 'Post without text');
 
   const time = (value: string) =>
     newDayjs(value).toDate().toLocaleString(language, {
@@ -380,13 +341,19 @@ export const HomeComponent: FC = () => {
   );
 
   return (
-    <div className="flex flex-col gap-[18px] text-newTextColor w-full max-w-[1240px] mx-auto">
+    <div className="flex flex-col gap-[20px] text-newTextColor w-full max-w-[1240px] mx-auto">
       {/* Karşılama ve içerik oluşturma */}
-      <section className="postaci-ink relative overflow-hidden rounded-[22px] bg-[#14172B] border border-white/10 text-white p-[28px] mobile:p-[20px] flex items-center justify-between gap-[24px] mobile:flex-col mobile:items-start">
-        <div className="absolute -end-[60px] -top-[80px] w-[260px] h-[260px] rounded-full border border-dashed border-white/15 pointer-events-none" />
-        <div className="absolute end-[120px] -bottom-[120px] w-[220px] h-[220px] rounded-full border border-dashed border-white/10 pointer-events-none" />
+      <section className="postaci-ink relative overflow-hidden rounded-[26px] bg-[#0A7F72] text-white p-[32px] mobile:p-[22px] flex items-center justify-between gap-[24px] mobile:flex-col mobile:items-start">
+        <div
+          className="absolute -end-[70px] -top-[110px] w-[300px] h-[300px] rounded-full bg-[#12B5A3] opacity-55 pointer-events-none"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute end-[200px] -bottom-[90px] w-[150px] h-[150px] rounded-full bg-[#0B6F64] pointer-events-none"
+          aria-hidden="true"
+        />
         <div className="relative">
-          <p className="text-[12px] font-[700] tracking-[0.14em] uppercase text-[#FF6B4A]">
+          <p className="text-[12px] font-[700] tracking-[0.14em] uppercase text-white/70">
             {new Date().toLocaleDateString(language, {
               weekday: 'long',
               day: 'numeric',
@@ -394,27 +361,43 @@ export const HomeComponent: FC = () => {
               timeZone: getTimezone(),
             })}
           </p>
-          <h1 className="text-[30px] mobile:text-[24px] font-[700] mt-[8px] leading-tight">
+          <h1 className="font-display text-[38px] mobile:text-[28px] font-[700] mt-[8px] leading-[1.1] tracking-[-0.02em]">
             {t('home_title', 'What are we sharing today?')}
           </h1>
-          <p className="text-[14px] text-white/70 mt-[6px] max-w-[520px]">
+          <p className="text-[15px] text-white/80 mt-[8px] max-w-[520px]">
             {t(
               'home_subtitle',
               'Create a post, let the assistant prepare it, or pick up where you left off.'
             )}
           </p>
+          <div className="flex gap-[8px] flex-wrap mt-[16px]">
+            <Link
+              href="/launches"
+              className="rounded-full bg-white/15 hover:bg-white/25 px-[12px] py-[5px] text-[12px] font-[600] transition-colors"
+            >
+              {channelCount} {t('home_chip_channels', 'bağlı kanal')}
+            </Link>
+            {!!productCount && (
+              <Link
+                href="/launches"
+                className="rounded-full bg-white text-[#0A7F72] px-[12px] py-[5px] text-[12px] font-[700]"
+              >
+                {productCount} {t('home_chip_products', 'yeni mağaza ürünü')}
+              </Link>
+            )}
+          </div>
         </div>
         <div className="relative flex gap-[10px] flex-wrap shrink-0">
           <Link
             href="/launches?new=1"
-            className="h-[48px] px-[20px] rounded-[12px] bg-[#FF6B4A] hover:bg-[#F25A39] text-white font-[700] text-[15px] flex items-center gap-[8px] transition-colors"
+            className="h-[52px] px-[22px] rounded-[14px] bg-[#FFB224] hover:bg-[#FFC24D] text-[#0B2527] font-[700] text-[15px] flex items-center gap-[8px] transition-colors"
           >
             {icons.plus}
             {t('home_create_post', 'Create a post')}
           </Link>
           <Link
             href="/agents"
-            className="h-[48px] px-[20px] rounded-[12px] border border-white/30 hover:border-white text-white font-[600] text-[15px] flex items-center gap-[8px] transition-colors"
+            className="h-[52px] px-[22px] rounded-[14px] border border-white/40 hover:border-white text-white font-[600] text-[15px] flex items-center gap-[8px] transition-colors"
           >
             {icons.spark}
             {t('home_create_ai_short', 'Ask the assistant')}
@@ -422,79 +405,65 @@ export const HomeComponent: FC = () => {
         </div>
       </section>
 
-      {/* Özet sayılar */}
-      <div className="grid grid-cols-4 mobile:grid-cols-2 gap-[12px]">
-        <Stat
-          value={channelCount}
-          label={t('home_stat_channels', 'Connected channels')}
-          tone="ink"
-          icon={icons.channel}
-          href="/launches"
-        />
-        <Stat
-          value={(posts || []).length}
-          label={t('home_stat_upcoming', 'Posts in the next 7 days')}
-          tone="coral"
-          icon={icons.calendar}
-          href="/launches"
+      {/* İş akışı: hazırla → onaya gönder → yayınla */}
+      <div className="grid grid-cols-3 mobile:grid-cols-1 gap-[14px]">
+        <FlowStep
+          step={1}
+          title={t('home_step_prepare', 'Hazırla')}
+          value={drafts.length}
+          hint={t('home_step_prepare_hint', 'taslak (7 gün)')}
+          lines={drafts.slice(0, 2).map(label)}
+          action={{
+            label: t('home_step_prepare_action', 'Taslakları aç'),
+            href: '/launches',
+          }}
         />
         {business ? (
-          <Stat
-            value={publishedData?.total || 0}
-            label={t('home_stat_published', 'Published posts')}
-            tone="green"
-            icon={icons.check}
-            href="/launches"
+          <FlowStep
+            step={2}
+            title={t('home_step_schedule', 'Zamanla')}
+            value={scheduled.length}
+            hint={t('home_step_schedule_hint', 'zamanlanmış (7 gün)')}
+            lines={scheduled.slice(0, 2).map(label)}
+            action={{
+              label: t('home_open_calendar', 'Open calendar'),
+              href: '/launches',
+            }}
           />
         ) : (
-          <Stat
+          <FlowStep
+            step={2}
+            title={t('home_step_approval', 'Onaya gönder')}
             value={waitingPlans.length}
-            label={t('home_stat_waiting', 'Plans waiting for clients')}
-            tone="green"
-            icon={icons.check}
-            href="/launches"
+            hint={t('home_step_approval_hint', 'plan yanıt bekliyor')}
+            lines={waitingPlans
+              .slice(0, 2)
+              .map(
+                (plan) =>
+                  plan.customerName ||
+                  t('approval_plan_all_channels', 'All channels')
+              )}
+            action={{
+              label: t('home_open_plans', 'Open plans'),
+              href: '/launches',
+            }}
+            highlight={waitingPlans.length > 0}
           />
         )}
-        <Stat
-          value={(products || []).length}
-          label={t('home_stat_products', 'New store products')}
-          tone="amber"
-          icon={icons.bag}
-          href="/launches"
-        />
-      </div>
-
-      {/* Hızlı işlemler */}
-      <div className="grid grid-cols-3 mobile:grid-cols-1 gap-[12px]">
-        <QuickAction
-          href="/agents"
-          tone="coral"
-          icon={icons.spark}
-          title={t('home_create_ai', 'Create with the assistant')}
-          text={t(
-            'home_create_ai_text',
-            'Tell it what you need; it prepares the text, the image and the video and puts them on the calendar.'
-          )}
-        />
-        <QuickAction
-          href="/media"
-          tone="green"
-          icon={icons.media}
-          title={t('home_media', 'Upload images and video')}
-          text={t(
-            'home_media_text',
-            'Keep your photos and videos in the media library and use them in any post.'
-          )}
-        />
-        <QuickAction
-          href="/launches"
-          tone="amber"
-          icon={icons.calendar}
-          title={t('home_plan_month', 'Plan the month')}
-          text={t(
-            'home_plan_month_text',
-            'Open the calendar, place the posts and see special days already marked.'
-          )}
+        <FlowStep
+          step={3}
+          title={t('home_step_publish', 'Yayınla')}
+          value={business ? publishedData?.total || 0 : scheduled.length}
+          hint={
+            business
+              ? t('home_step_published_hint', 'yayında')
+              : t('home_step_publish_hint', 'zamanlanmış (7 gün)')
+          }
+          lines={(business ? published || [] : scheduled).slice(0, 2).map(label)}
+          action={{
+            label: t('home_open_calendar', 'Open calendar'),
+            href: '/launches',
+          }}
         />
       </div>
 
@@ -529,8 +498,7 @@ export const HomeComponent: FC = () => {
                     <DateTile date={post.publishDate} language={language} />
                     <span className="flex-1 min-w-0 flex flex-col">
                       <span className="text-[14px] font-[600] truncate">
-                        {plainText(post.content) ||
-                          t('home_post_no_text', 'Post without text')}
+                        {label(post)}
                       </span>
                       <span className="text-[12px] text-textItemBlur truncate">
                         {time(post.publishDate)}
@@ -571,8 +539,7 @@ export const HomeComponent: FC = () => {
                     <DateTile date={post.publishDate} language={language} />
                     <span className="flex-1 min-w-0 flex flex-col">
                       <span className="text-[14px] font-[600] truncate">
-                        {plainText(post.content) ||
-                          t('home_post_no_text', 'Post without text')}
+                        {label(post)}
                       </span>
                       <span className="text-[12px] text-textItemBlur truncate">
                         {post.integration?.name || ''}
@@ -627,7 +594,7 @@ export const HomeComponent: FC = () => {
                           </span>
                         </span>
                         {!!item.note && (
-                          <span className="text-[13px] bg-[#FFF3D9] text-[#6B4300] rounded-[10px] px-[10px] py-[6px]">
+                          <span className="text-[13px] bg-[#FFF6E0] text-[#6B4300] rounded-[10px] px-[10px] py-[6px]">
                             “{item.note}”
                           </span>
                         )}
@@ -663,9 +630,9 @@ export const HomeComponent: FC = () => {
                         )}
                       </span>
                     </span>
-                    <span className="flex h-[7px] rounded-full overflow-hidden bg-[#EEEAE1]">
+                    <span className="flex h-[7px] rounded-full overflow-hidden bg-[#E3F1ED]">
                       <span
-                        className="bg-[#12B76A]"
+                        className="bg-[#0A7F72]"
                         style={{
                           width: plan.total
                             ? `${(plan.approved / plan.total) * 100}%`
@@ -673,7 +640,7 @@ export const HomeComponent: FC = () => {
                         }}
                       />
                       <span
-                        className="bg-[#F5A524]"
+                        className="bg-[#FFB224]"
                         style={{
                           width: plan.total
                             ? `${(plan.changes / plan.total) * 100}%`
@@ -704,7 +671,7 @@ export const HomeComponent: FC = () => {
                       href={`/launches?new=1&date=${day.date}&text=${encodeURIComponent(
                         day.draft
                       )}`}
-                      className="h-[32px] px-[10px] rounded-[9px] bg-[#14172B] text-white text-[12px] font-[600] flex items-center whitespace-nowrap hover:opacity-90"
+                      className="h-[32px] px-[10px] rounded-[9px] bg-[#0A7F72] text-white text-[12px] font-[600] flex items-center whitespace-nowrap hover:opacity-90"
                     >
                       {t('home_special_day_draft', 'Prepare draft')}
                     </Link>
