@@ -116,6 +116,41 @@ function largestObjectArray(node: unknown, depth = 0): Record<string, unknown>[]
   return best;
 }
 
+// Fiyat metnini sayıya çevirir: "1.299,90 TL", "1299.90 TRY", "1,299.90" biçimlerini okur.
+// Okunamayan değer için null döner (fiyat karşılaştırması o ürün için atlanır).
+export function parsePrice(value: string | null | undefined): number | null {
+  if (!value) {
+    return null;
+  }
+  const cleaned = value.replace(/[^\d.,]/g, '');
+  if (!/\d/.test(cleaned)) {
+    return null;
+  }
+  const lastDot = cleaned.lastIndexOf('.');
+  const lastComma = cleaned.lastIndexOf(',');
+  let normalized: string;
+  if (lastDot >= 0 && lastComma >= 0) {
+    // İkisi de varsa sondaki ayraç ondalıktır, öbürü binlik ayracıdır.
+    const decimal = lastDot > lastComma ? '.' : ',';
+    const thousand = decimal === '.' ? ',' : '.';
+    normalized = cleaned.split(thousand).join('').replace(decimal, '.');
+  } else if (lastComma >= 0) {
+    // Tek virgül: iki haneden kısa kuyruk ondalıktır ("12,5"), üç haneli binliktir ("1,299").
+    normalized = /,\d{1,2}$/.test(cleaned) && cleaned.split(',').length === 2
+      ? cleaned.replace(',', '.')
+      : cleaned.split(',').join('');
+  } else if (lastDot >= 0) {
+    // Tek nokta: tam üç haneli kuyruk Türkçe binlik ayracı sayılır ("1.299").
+    normalized = /\.\d{3}$/.test(cleaned) || cleaned.split('.').length > 2
+      ? cleaned.split('.').join('')
+      : cleaned;
+  } else {
+    normalized = cleaned;
+  }
+  const number = Number(normalized);
+  return Number.isFinite(number) && number > 0 ? number : null;
+}
+
 const isHttpUrl = (value: string | null) =>
   !!value && /^https?:\/\/[^\s"'<>]+$/i.test(value);
 

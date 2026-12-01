@@ -1932,6 +1932,9 @@ model ProductFeedItem {
   link           String?
   isNew          Boolean   @default(false)
   dismissedAt    DateTime?
+  // Fiyat düşünce ürün yeniden öneri olur: previousPrice eski, price yeni fiyattır.
+  previousPrice  String?
+  priceChangedAt DateTime?
   createdAt      DateTime  @default(now())
 
   @@unique([feedId, externalId])

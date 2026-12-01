@@ -1018,6 +1018,8 @@
   "feeds_added": "Mağaza bağlandı, bulunan ürün:",
   "feeds_add_failed": "Adres okunamadı. Herkese açık, https ile başlayan bir ürün XML adresi olmalı.",
   "feeds_synced": "Mağaza kontrol edildi, yeni ürün:",
+  "feeds_synced_discounted": "fiyatı düşen:",
+  "feeds_discount": "İndirim",
   "feeds_sync_failed": "Mağaza okunamadı",
   "iyzico_per_month": "/ ay",
   "iyzico_per_year": "/ yıl",

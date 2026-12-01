@@ -1,6 +1,9 @@
 import { BadRequestException, Injectable, OnModuleInit } from '@nestjs/common';
 import { ProductFeedRepository } from '@gitroom/nestjs-libraries/database/prisma/feeds/product.feed.repository';
-import { parseProductFeed } from '@gitroom/nestjs-libraries/database/prisma/feeds/product.feed.parser';
+import {
+  parsePrice,
+  parseProductFeed,
+} from '@gitroom/nestjs-libraries/database/prisma/feeds/product.feed.parser';
 import { CreateProductFeedDto } from '@gitroom/nestjs-libraries/dtos/feeds/product.feed.dto';
 import { isSafePublicHttpsUrl } from '@gitroom/nestjs-libraries/dtos/webhooks/webhook.url.validator';
 import { getSsrfSafeDispatcher } from '@gitroom/nestjs-libraries/dtos/webhooks/ssrf.safe.dispatcher';
@@ -17,6 +20,10 @@ const AUTO_SYNC_PER_REQUEST = 3;
 const BACKGROUND_EVERY_MS = 60 * 60 * 1000;
 const BACKGROUND_STALE_MS = 6 * 60 * 60 * 1000;
 const BACKGROUND_PER_RUN = 20;
+// Fiyat düşüşü önerisi: en az yüzde 5 ve bir ürün için en çok haftada bir; bir okumada en çok 50 öneri.
+const MIN_DROP_RATIO = 0.05;
+const PRICE_SUGGEST_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
+const MAX_DROPS_PER_SYNC = 50;
 
 let backgroundTimer: NodeJS.Timeout | null = null;
 
@@ -54,12 +61,24 @@ export class ProductFeedService implements OnModuleInit {
           ) {
             continue;
           }
-          const { added } = await this.syncFeed(feed.organizationId, feed.id);
+          const { added, discounted } = await this.syncFeed(
+            feed.organizationId,
+            feed.id
+          );
           if (added) {
             await this._notificationService.inAppNotification(
               feed.organizationId,
               `${feed.name}: ${added} yeni ürün`,
               `${feed.name} mağazasına ${added} yeni ürün eklendi. Takvimdeki "Mağaza" düğmesinden taslak gönderi oluşturabilirsiniz.`,
+              true,
+              true
+            );
+          }
+          if (discounted) {
+            await this._notificationService.inAppNotification(
+              feed.organizationId,
+              `${feed.name}: ${discounted} üründe indirim`,
+              `${feed.name} mağazasında ${discounted} ürünün fiyatı düştü. Takvimdeki "Mağaza" düğmesinden indirim gönderisi hazırlayabilirsiniz.`,
               true,
               true
             );
@@ -205,18 +224,46 @@ export class ProductFeedService implements OnModuleInit {
     }
 
     const products = await this.readProducts(feed.url);
-    const known = new Set(
-      (await this._feedRepository.getKnownExternalIds(feed.id)).map(
-        (item) => item.externalId
+    const known = new Map(
+      (await this._feedRepository.getKnownItems(feed.id)).map(
+        (item) => [item.externalId, item] as const
       )
     );
     const fresh = products.filter((p) => !known.has(p.externalId));
     if (fresh.length) {
       await this._feedRepository.addItems(organizationId, feed.id, fresh, true);
     }
+
+    // Bilinen ürünlerde fiyat düştüyse ürün yeniden öneri olur.
+    let discounted = 0;
+    for (const product of products) {
+      const item = known.get(product.externalId);
+      if (!item || product.price === item.price) {
+        continue;
+      }
+      const before = parsePrice(item.price);
+      const now = parsePrice(product.price);
+      const dropped =
+        before !== null && now !== null && now <= before * (1 - MIN_DROP_RATIO);
+      const cooledDown =
+        !item.priceChangedAt ||
+        Date.now() - item.priceChangedAt.getTime() > PRICE_SUGGEST_COOLDOWN_MS;
+      if (dropped && cooledDown && discounted < MAX_DROPS_PER_SYNC) {
+        // Önerisi hâlâ açık olan ürünün ilk (en yüksek) fiyatı korunur.
+        const pending = item.isNew && !item.dismissedAt && item.previousPrice;
+        await this._feedRepository.markPriceDrop(
+          item.id,
+          pending ? item.previousPrice : item.price,
+          product.price
+        );
+        discounted++;
+      } else {
+        await this._feedRepository.updatePrice(item.id, product.price);
+      }
+    }
     await this._feedRepository.markChecked(feed.id);
 
-    return { added: fresh.length };
+    return { added: fresh.length, discounted };
   }
 
   async listNewItems(organizationId: string) {

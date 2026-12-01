@@ -29,6 +29,7 @@ interface NewItem {
   feedName: string;
   title: string;
   price: string | null;
+  previousPrice: string | null;
   image: string | null;
   link: string | null;
 }
@@ -55,8 +56,14 @@ const useNewItems = () => {
 // Taslak gönderinin başlangıç metni; ajans düzenler.
 const draftText = (item: NewItem) =>
   [
-    `Yeni ürün: ${item.title}`,
-    item.price ? `Fiyat: ${item.price}` : '',
+    item.previousPrice
+      ? `İndirim: ${item.title}`
+      : `Yeni ürün: ${item.title}`,
+    item.previousPrice && item.price
+      ? `Eski fiyat: ${item.previousPrice}\nYeni fiyat: ${item.price}`
+      : item.price
+      ? `Fiyat: ${item.price}`
+      : '',
     item.link || '',
   ]
     .filter(Boolean)
@@ -127,10 +134,13 @@ const ProductFeedsModal: FC<{
         if (!response.ok) {
           throw new Error(String(response.status));
         }
-        const { added } = await response.json();
+        const { added, discounted } = await response.json();
         await Promise.all([mutateFeeds(), mutateItems()]);
         toast.show(
-          `${t('feeds_synced', 'Store checked, new products:')} ${added}`,
+          `${t('feeds_synced', 'Store checked, new products:')} ${added}, ${t(
+            'feeds_synced_discounted',
+            'price drops:'
+          )} ${discounted || 0}`,
           'success'
         );
       } catch (err) {
@@ -256,10 +266,21 @@ const ProductFeedsModal: FC<{
             )}
             <div className="flex-1 min-w-0">
               <div className="text-[14px] font-[600] truncate">
+                {item.previousPrice && (
+                  <span className="me-[6px] px-[6px] py-[1px] rounded-[6px] bg-[#FF6B4A] text-white text-[11px] font-bold">
+                    {t('feeds_discount', 'Discount')}
+                  </span>
+                )}
                 {item.title}
               </div>
               <div className="text-[13px] text-textItemBlur truncate">
-                {[item.price, item.feedName].filter(Boolean).join(' · ')}
+                {item.previousPrice && item.price ? (
+                  <>
+                    <s>{item.previousPrice}</s> → {item.price} · {item.feedName}
+                  </>
+                ) : (
+                  [item.price, item.feedName].filter(Boolean).join(' · ')
+                )}
               </div>
             </div>
             <Button

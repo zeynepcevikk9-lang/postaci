@@ -109,10 +109,42 @@ export class ProductFeedRepository {
     });
   }
 
-  getKnownExternalIds(feedId: string) {
+  getKnownItems(feedId: string) {
     return this._items.model.productFeedItem.findMany({
       where: { feedId },
-      select: { externalId: true },
+      select: {
+        id: true,
+        externalId: true,
+        price: true,
+        isNew: true,
+        dismissedAt: true,
+        previousPrice: true,
+        priceChangedAt: true,
+      },
+    });
+  }
+
+  // Fiyatı düşen ürün yeniden öneri olur; eski fiyat önerinin içinde kalır.
+  markPriceDrop(id: string, previousPrice: string | null, price: string | null) {
+    return this._items.model.productFeedItem.update({
+      where: { id },
+      data: {
+        previousPrice,
+        price,
+        priceChangedAt: new Date(),
+        isNew: true,
+        dismissedAt: null,
+      },
+      select: { id: true },
+    });
+  }
+
+  // Düşüş olmayan fiyat değişiklikleri sessizce güncellenir (sonraki düşüş bununla kıyaslanır).
+  updatePrice(id: string, price: string | null) {
+    return this._items.model.productFeedItem.update({
+      where: { id },
+      data: { price },
+      select: { id: true },
     });
   }
 
@@ -144,6 +176,7 @@ export class ProductFeedRepository {
         feedId: true,
         title: true,
         price: true,
+        previousPrice: true,
         image: true,
         link: true,
         createdAt: true,
