@@ -120,7 +120,13 @@ node araclar/postaci-marka.mjs
 - [x] E-ticaret bağlantısı, 2. adım: "Taslak oluştur" ürün görselini medya kütüphanesine alıp taslağa
       ekler; mağazalar arka planda saatte bir kontrol edilir (altı saattir okunmamış olanlar) ve
       yeni ürün gelince hesaba bildirim düşer
-- [ ] E-ticaret bağlantısı, 3. adım: indirim/fiyat değişikliği, Trendyol satıcı API bağlantısı
+- [x] E-ticaret bağlantısı, 3. adım (indirim): mağaza her okunduğunda bilinen ürünün fiyatı en az yüzde 5
+      düştüyse ürün yeniden öneri olur ("İndirim" rozeti, eski → yeni fiyat, taslak metni "İndirim: ...
+      Eski fiyat / Yeni fiyat"); bir ürün için haftada en çok bir öneri, okuma başına en çok 50; hesaba
+      "N üründe indirim" bildirimi. Fiyat artışı sessizce güncellenir. Şema: `ProductFeedItem.previousPrice`,
+      `priceChangedAt` (`pnpm run prisma-db-push`). Fiyat metni `parsePrice` ile okunur ("1.299,90 TL",
+      "1299.90 TRY"); okunamayan fiyat için karşılaştırma atlanır.
+- [ ] E-ticaret bağlantısı, 4. adım: Trendyol satıcı API bağlantısı, stok bitti/geldi önerisi
 - [x] TL ile abonelik tahsilatı, 1. adım: iyzico sağlayıcısı (plan seçme ekranı, iyzico ödeme formu,
       deneme süresi, yenileme ve başarısız ödeme bildirimi, dönem sonuna kadar kullanımla iptal,
       ödeme geçmişi). Yalnızca depodaki sahte iyzico sunucusuyla denendi.
